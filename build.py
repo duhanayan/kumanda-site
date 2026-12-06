@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 
 # Full origin of the live site, e.g. "https://kumanda.example". Leave empty until the domain
 # exists: canonical/hreflang tags need absolute URLs, so they are only written when this is set.
-SITE_URL = ""
+SITE_URL = "https://kumanda.tr"
 
 RELEASES = "https://github.com/duhanayan/kumanda-server/releases/latest/download"
 WINDOWS_URL = f"{RELEASES}/Kumanda-windows.zip"
@@ -103,6 +103,7 @@ def head(t, title, desc, pre, lang_alts=""):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="{SITE_URL}/img/og-icon.png">
 <link rel="icon" href="{pre}img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="{pre}img/apple-touch-icon.png">
 <link rel="preload" href="{pre}fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
@@ -331,6 +332,18 @@ def main():
         out.write_text(landing(t), encoding="utf-8")
         for kind in ("privacy", "terms", "support"):
             legal(kind, t)
+    if SITE_URL:
+        urls = []
+        for page in ("", "privacy.html", "terms.html", "support.html"):
+            for t in LANGS:
+                loc = f'{SITE_URL}/{t["path"] + "/" if t["path"] else ""}{page}'
+                urls.append(f"<url><loc>{loc}</loc></url>")
+        (ROOT / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n",
+            encoding="utf-8")
+        (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+        (ROOT / "CNAME").write_text(SITE_URL.split("://", 1)[1] + "\n", encoding="utf-8")
     print(f"built {len(LANGS)} languages: landing page + 3 legal pages each")
 
 
