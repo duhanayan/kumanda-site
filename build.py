@@ -170,7 +170,7 @@ def landing(t):
                      f'<span class="txt">{esc(t[key])}</span></li>')
     canonical = f'<link rel="canonical" href="{SITE_URL}/{t["path"] + "/" if t["path"] else ""}">\n' if SITE_URL else ""
     redirect = redirect_js(t, "")
-    return f"""{head(t, t['title'], t['lead'], pre, canonical + alternates())}
+    return f"""{head(t, "Kumanda", t['lead'], pre, canonical + alternates())}
 <body>
 <div class="page">
 {header(t, pre)}
@@ -343,7 +343,6 @@ def main():
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n",
             encoding="utf-8")
         (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
-        (ROOT / "CNAME").write_text(SITE_URL.split("://", 1)[1] + "\n", encoding="utf-8")
     print(f"built {len(LANGS)} languages: landing page + 3 legal pages each")
 
 
