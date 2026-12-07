@@ -24,9 +24,9 @@
 </header>
 <main class="doc">
 <h1 id="gizlilik-politikası">Gizlilik Politikası</h1>
-<p>Yürürlük tarihi: <strong>2026-12-05</strong></p>
+<p>Yürürlük tarihi: <strong>2026-12-07</strong></p>
 <h2 id="özet">Özet</h2>
-<p>Kumanda hiçbir kişisel veri toplamaz, satmaz veya paylaşmaz. Hesap, analiz, reklam, izleme ve Kumanda&#x27;ya ait bulut sunucusu yoktur. Her şey yerel ağında, telefonun ile kendi bilgisayarın arasında kalır.</p>
+<p>Kumanda hiçbir kişisel veri toplamaz, satmaz veya paylaşmaz. Hesap, analiz, reklam, izleme ve Kumanda&#x27;ya ait bulut sunucusu yoktur. Oyun verilerin yerel ağında, telefonun ile kendi bilgisayarın arasında kalır.</p>
 <h2 id="kumanda-nasıl-çalışır">Kumanda nasıl çalışır</h2>
 <ul><li><strong>Masaüstü uygulaması</strong> kendi bilgisayarında çalışır. Aynı bilgisayarda açık olan League of Legends istemcisiyle (istemcinin <code>127.0.0.1</code> üzerindeki yerel API&#x27;si aracılığıyla) konuşur ve Kumanda arayüzünü yerel ağında sunar.</li><li><strong>Telefon uygulaması</strong> ve <strong>web arayüzü</strong> bu masaüstü uygulamasına yerel ağ (Wi-Fi) üzerinden doğrudan bağlanır. Hiçbir şey geliştiricinin işlettiği bir sunucudan geçmez.</li></ul>
 <h2 id="topladığımız-veriler">Topladığımız veriler</h2>
@@ -34,18 +34,22 @@
 <h2 id="kendi-cihazlarında-işlenen-veriler">Kendi cihazlarında işlenen veriler</h2>
 <p>Kumanda&#x27;nın çalışması için bazı veriler yerel olarak işlenir. Bu veriler, aşağıdaki &quot;Anlık bildirimler&quot; bölümünde anlatılan durum dışında cihazlarından veya ağından çıkmaz:</p>
 <ul><li><strong>League istemcisi verileri</strong> (lobi, şampiyon seçimi, arkadaşlar, sohbet, maç bilgileri) bilgisayarındaki istemciden okunur ve telefonunda gösterilir. Telefon uygulaması bunları göstermek için gerekenin ötesinde saklamaz.</li><li><strong>Erişim kodu:</strong> eşleştirme rastgele bir erişim kodu üretir; kod bilgisayarında (<code>.kumanda_key</code>) ve telefonunda saklanır, böylece masaüstü uygulamasını yalnız eşlediğin cihazlar yönetebilir.</li><li><strong>Ayarlar</strong> (dil, bilgisayarın adresi, otomatik mod ayarları) telefonunda veya bilgisayarında yerel olarak saklanır.</li><li><strong>İsteğe bağlı hata ayıklama kayıtları</strong> (varsa) yalnız bilgisayarındaki Kumanda veri klasörüne yazılır, hiçbir yere yüklenmez.</li></ul>
+<h2 id="masaüstü-uygulamasının-internet-bağlantıları">Masaüstü uygulamasının internet bağlantıları</h2>
+<p>Masaüstü uygulaması herkese açık birkaç sunucuya istek gönderir. Bunların hiçbiri Riot ID&#x27;ni, oyun verilerini, erişim kodunu veya başka bir kişisel veriyi içermez; her web isteği gibi, bağlanılan sunucu IP adresini görür:</p>
+<ul><li><strong>Güncellemeler:</strong> paketlenmiş uygulama açılışta ve 2 saatte bir GitHub&#x27;da (<code>api.github.com</code>) yeni bir Kumanda sürümü olup olmadığına bakar ve yeni sürümü GitHub&#x27;dan indirir. Kaynak koddan çalıştırmak veya <code>KUMANDA_NO_UPDATE=1</code> ayarlamak bunu kapatır.</li><li><strong>Oyun modu adları:</strong> oyun modu adlarının resmî çevirileri, telefonunun dili için League of Legends oyun verilerinin herkese açık bir kopyası olan CommunityDragon&#x27;dan (<code>raw.communitydragon.org</code>) indirilir.</li></ul>
+<p>Telefon uygulaması ve web arayüzü yalnız kendi bilgisayarına bağlanır; yazı tipleri uygulamayla gelir, oyun görselleri bilgisayarından alınır. Tek istisna telefon uygulamasının demo modudur: şampiyon ve simge görsellerini CommunityDragon&#x27;dan yükler.</p>
 <h2 id="izinler">İzinler</h2>
 <ul><li><strong>Kamera:</strong> yalnız masaüstü uygulamasının gösterdiği eşleştirme QR kodunu okumak için kullanılır. Fotoğraf veya video çekilmez, saklanmaz, gönderilmez.</li><li><strong>Yerel ağ:</strong> kendi ağındaki Kumanda masaüstü uygulamasını bulmak ve ona bağlanmak için kullanılır.</li><li><strong>Bildirimler (isteğe bağlı):</strong> maç bulunduğunda veya seçim/yasaklama sırası sana geldiğinde haber vermek için kullanılır. İstediğin zaman reddedebilir veya kapatabilirsin.</li></ul>
 <h2 id="anlık-bildirimler-isteğe-bağlı-iphone">Anlık bildirimler (isteğe bağlı, iPhone)</h2>
 <p>iPhone&#x27;da bildirimleri açarsan uygulama Apple anlık bildirim jetonunu <strong>kendi</strong> masaüstü uygulamana kaydeder. Jeton yalnız bilgisayarında (Kumanda veri klasöründe) saklanır. Bildirimler bilgisayarından, <strong>senin</strong> sağladığın APNs anahtarıyla Apple Push Notification service (APNs) üzerinden gönderilir. Geliştiricinin jetona veya bildirimlere erişimi yoktur. Android&#x27;de bildirimleri uygulamanın kendisi üretir; anlık bildirim servisi kullanılmaz.</p>
 <h2 id="üçüncü-taraflar">Üçüncü taraflar</h2>
-<p>Kumanda&#x27;da üçüncü taraf analiz, reklam veya izleme SDK&#x27;sı yoktur. Kumanda yalnız bilgisayarındaki League istemcisiyle, oyunun yerel Live Client Data API&#x27;siyle ve (yalnız sen ayarlarsan) Apple APNs ile iletişim kurar. League of Legends kullanımın Riot Games&#x27;in kendi koşullarına ve gizlilik politikasına tabidir.</p>
+<p>Kumanda&#x27;da üçüncü taraf analiz, reklam veya izleme SDK&#x27;sı yoktur. Kumanda yalnız bilgisayarındaki League istemcisiyle, oyunun yerel Live Client Data API&#x27;siyle, GitHub ve CommunityDragon ile (yukarıdaki &quot;internet bağlantıları&quot; bölümüne bak) ve (yalnız sen ayarlarsan) Apple APNs ile iletişim kurar. League of Legends kullanımın Riot Games&#x27;in kendi koşullarına ve gizlilik politikasına tabidir.</p>
 <h2 id="çocuklar">Çocuklar</h2>
 <p>Kumanda, çocuklar dahil hiç kimseden bilerek veri toplamaz.</p>
 <h2 id="değişiklikler">Değişiklikler</h2>
 <p>Bu politika değişirse güncel sürüm yeni yürürlük tarihiyle bu adreste yayımlanır.</p>
 <h2 id="iletişim">İletişim</h2>
-<p>Soru ve talepler için: <a href="https://github.com/duhanayan/kumanda-server/issues">https://github.com/duhanayan/kumanda-server/issues</a> adresinde bir issue aç.</p>
+<p>Soru ve talepler için: <a href="https://github.com/duhanayan/kumanda-server/issues">https://github.com/duhanayan/kumanda-server/issues</a> adresinde bir issue aç. Bu politikanın güncel sürümü: <a href="https://kumanda.site/tr/privacy.html">https://kumanda.site/tr/privacy.html</a>.</p>
 <p><em>Kumanda, Riot Games tarafından onaylanmamıştır ve Riot Games&#x27;in ya da Riot Games mülklerinin üretimi veya yönetiminde resmî olarak yer alan herhangi birinin görüşlerini yansıtmaz. Riot Games ve ilişkili tüm mülkler, Riot Games, Inc.&#x27;in ticari markaları veya tescilli ticari markalarıdır.</em></p>
 </main>
 <footer class="foot"><div class="in">
