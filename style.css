@@ -94,3 +94,5 @@ h1 em{font-style:normal;color:var(--gold)}
 @media (max-width:360px){.btn{font-size:14px;padding:10px 10px;gap:8px}.btn svg{width:22px;height:22px}.btn-gold{letter-spacing:.4px}.brand span{font-size:17px;letter-spacing:3px}}
 html{scrollbar-gutter:stable}
 .doc .en-only{margin:0 0 24px;padding:12px 16px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);font-size:14px}
+.sign{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+.sign a{color:var(--text2)}

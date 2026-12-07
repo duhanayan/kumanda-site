@@ -153,7 +153,7 @@ def header(t, pre, page=""):
 def footer(t, pre):
     return f"""<footer class="foot"><div class="in">
 <p lang="en" dir="ltr">{esc(RIOT_NOTICE)}</p>
-<nav><a href="privacy.html">{esc(t['privacy'])}</a><a href="terms.html">{esc(t['terms'])}</a><a href="support.html">{esc(t['support'])}</a><a href="{GITHUB_URL}">GitHub</a></nav>
+<nav><a href="privacy.html">{esc(t['privacy'])}</a><a href="terms.html">{esc(t['terms'])}</a><a href="support.html">{esc(t['support'])}</a><a href="{pre}code-signing.html" lang="en">Code signing</a><a href="{GITHUB_URL}">GitHub</a></nav>
 </div></footer>"""
 
 
@@ -202,6 +202,7 @@ def landing(t):
 {store_button(APP_STORE_URL, ICON_APPLE, 'App Store', t['soon'])}
 {store_button(PLAY_STORE_URL, ICON_PLAY, 'Google Play', t['soon'])}
 </div>
+<p class="sign" lang="en" dir="ltr">Windows code signing: free certificate from <a href="https://signpath.io">SignPath.io</a>, provided by <a href="https://signpath.org">SignPath Foundation</a> (application in progress). <a href="{pre}code-signing.html">Code signing policy</a></p>
 </div>
 </div>
 <div class="phones">
@@ -337,6 +338,27 @@ def legal(kind, t):
     out.write_text(html_page, encoding="utf-8")
 
 
+def code_signing():
+    """English-only code signing policy page at the site root (linked from every language)."""
+    t = LANGS[0]
+    title = "Code signing policy — Kumanda"
+    body = markdown((ROOT / "content" / "code-signing.md").read_text(encoding="utf-8"))
+    html_page = f"""{head(t, title, title, "")}
+<body>
+<div class="page">
+{header(t, "")}
+<main class="doc">
+{body}
+</main>
+{footer(t, "")}
+</div>
+{REMEMBER_JS}
+</body>
+</html>
+"""
+    (ROOT / "code-signing.html").write_text(html_page, encoding="utf-8")
+
+
 def main():
     for t in LANGS:
         out = ROOT / t["path"] / "index.html" if t["path"] else ROOT / "index.html"
@@ -344,12 +366,14 @@ def main():
         out.write_text(landing(t), encoding="utf-8")
         for kind in ("privacy", "terms", "support"):
             legal(kind, t)
+    code_signing()
     if SITE_URL:
         urls = []
         for page in ("", "privacy.html", "terms.html", "support.html"):
             for t in LANGS:
                 loc = f'{SITE_URL}/{t["path"] + "/" if t["path"] else ""}{page}'
                 urls.append(f"<url><loc>{loc}</loc></url>")
+        urls.append(f"<url><loc>{SITE_URL}/code-signing.html</loc></url>")
         (ROOT / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n",

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code signing policy — Kumanda</title>
+<meta name="description" content="Code signing policy — Kumanda">
+<meta name="theme-color" content="#0B1220">
+<meta property="og:title" content="Code signing policy — Kumanda">
+<meta property="og:description" content="Code signing policy — Kumanda">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kumanda.site/img/og-icon.png">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className+=" js"</script>
+</head>
+<body>
+<div class="page">
+<header class="top">
+<a class="brand" href="./"><img src="img/logo.svg" alt="" width="40" height="40"><span>KUMANDA</span></a>
+<details class="langmenu"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg><span>English</span></summary><ul><li><a href="./" lang="en" hreflang="en" data-lang="" aria-current="true">English</a></li><li><a href="tr/" lang="tr" hreflang="tr" data-lang="tr">Türkçe</a></li><li><a href="de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="es/" lang="es" hreflang="es" data-lang="es">Español (España)</a></li><li><a href="es-419/" lang="es-419" hreflang="es-419" data-lang="es-419">Español (Latinoamérica)</a></li><li><a href="it/" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="pt-br/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="pl/" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li><li><a href="ro/" lang="ro" hreflang="ro" data-lang="ro">Română</a></li><li><a href="hu/" lang="hu" hreflang="hu" data-lang="hu">Magyar</a></li><li><a href="cs/" lang="cs" hreflang="cs" data-lang="cs">Čeština</a></li><li><a href="el/" lang="el" hreflang="el" data-lang="el">Ελληνικά</a></li><li><a href="ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li><li><a href="ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li><li><a href="ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li><li><a href="zh-cn/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-cn">简体中文</a></li><li><a href="zh-tw/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-tw">繁體中文</a></li><li><a href="th/" lang="th" hreflang="th" data-lang="th">ไทย</a></li><li><a href="vi/" lang="vi" hreflang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="id/" lang="id" hreflang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="ar/" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li></ul></details>
+</header>
+<main class="doc">
+<h1 id="code-signing-policy">Code signing policy</h1>
+<p>Effective date: <strong>December 7, 2026</strong></p>
+<p>Kumanda&#x27;s Windows desktop app is being set up for free code signing by <a href="https://signpath.io">SignPath.io</a>, with a certificate from <a href="https://signpath.org">SignPath Foundation</a>. The application is in progress; until it is approved, Windows releases are unsigned and Windows may show a SmartScreen warning. Once approved, Windows releases will carry this notice:</p>
+<p><strong>Free code signing provided by <a href="https://signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>.</strong></p>
+<h2 id="what-gets-signed">What gets signed</h2>
+<p>Only release builds of the desktop app from the public <a href="https://github.com/duhanayan/kumanda-server">kumanda-server</a> repository are signed. They are built by GitHub Actions from a version tag, so every signed file can be traced back to the exact source code it was built from. Builds made on a developer&#x27;s own computer are never signed.</p>
+<h2 id="team-roles">Team roles</h2>
+<ul><li><strong>Committers and reviewers:</strong> <a href="https://github.com/duhanayan">Duhan Ayan</a></li><li><strong>Approvers:</strong> <a href="https://github.com/duhanayan">Duhan Ayan</a></li></ul>
+<p>Every signing request is approved by hand before a release is signed. Everyone with these roles uses multi-factor authentication on GitHub and SignPath.</p>
+<h2 id="privacy">Privacy</h2>
+<p>This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it, with the exceptions listed in the <a href="privacy.html#internet-connections-made-by-the-desktop-app">privacy policy</a>: checking GitHub for updates and downloading game mode names from CommunityDragon. Neither request contains personal data.</p>
+<h2 id="reporting-a-problem">Reporting a problem</h2>
+<p>If you find a signed file that you think wasn&#x27;t built from this project&#x27;s source, or another problem with the signing, please open an issue on <a href="https://github.com/duhanayan/kumanda-server/issues">GitHub</a>.</p>
+</main>
+<footer class="foot"><div class="in">
+<p lang="en" dir="ltr">Kumanda isn&#x27;t endorsed by Riot Games and doesn&#x27;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+<nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms of use</a><a href="support.html">Support</a><a href="code-signing.html" lang="en">Code signing</a><a href="https://github.com/duhanayan/kumanda-server">GitHub</a></nav>
+</div></footer>
+</div>
+<script>
+document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){
+try{localStorage.setItem('kumandaLang',a.getAttribute('data-lang'))}catch(e){}})});
+</script>
+</body>
+</html>
