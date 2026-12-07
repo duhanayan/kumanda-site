@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 
 # Full origin of the live site, e.g. "https://kumanda.example". Leave empty until the domain
 # exists: canonical/hreflang tags need absolute URLs, so they are only written when this is set.
-SITE_URL = "https://kumanda.tr"
+SITE_URL = "https://kumanda.site"
 
 RELEASES = "https://github.com/duhanayan/kumanda-server/releases/latest/download"
 WINDOWS_URL = f"{RELEASES}/Kumanda-windows.zip"
