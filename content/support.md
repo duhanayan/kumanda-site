@@ -9,7 +9,7 @@ A Turkish version is provided at the end: [Türkçe](#destek).
    - **Mac:** unzip, move `Kumanda.app` to Applications and, on first launch, right-click it and choose **Open**.
 2. Open the League of Legends client and sign in.
 3. Make sure your phone and computer are on the **same Wi-Fi**.
-4. Scan the QR code in the Kumanda window with the phone app. You can also scan it with your phone's camera to use Kumanda in the browser without installing an app.
+4. Open the phone app. If your computer appears under **Found on this network**, tap **Pair**, check that the code in the window that opens on your computer matches the one on your phone and choose **Allow**. Or scan the QR code in the Kumanda window. You can also scan the QR code with your phone's camera to use Kumanda in the browser without installing an app.
 
 ## Common problems
 
@@ -33,7 +33,7 @@ Report a problem or ask a question by opening an issue on [GitHub](https://githu
    - **Mac:** zip'i aç, `Kumanda.app`'i Uygulamalar klasörüne taşı ve ilk açılışta sağ tıklayıp **Aç**'ı seç.
 2. League of Legends istemcisini aç ve giriş yap.
 3. Telefonun ve bilgisayarın **aynı Wi-Fi** ağında olduğundan emin ol.
-4. Kumanda penceresindeki QR kodu telefon uygulamasıyla tara. Uygulama kurmadan tarayıcıda kullanmak için kodu telefonun kamerasıyla da tarayabilirsin.
+4. Telefon uygulamasını aç. Bilgisayarın **Aynı ağda bulundu** altında görünürse **Eşle**'ye dokun, bilgisayarında açılan penceredeki kodun telefondakiyle aynı olduğunu kontrol et ve **İzin ver**'i seç. Ya da Kumanda penceresindeki QR kodu tara. Uygulama kurmadan tarayıcıda kullanmak için QR kodu telefonun kamerasıyla da tarayabilirsin.
 
 ### Sık karşılaşılan sorunlar
 
