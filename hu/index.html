@@ -55,8 +55,8 @@
 <ol class="steps"><li><span class="mark"><span class="dia"><b>1</b></span><span class="bar"></span></span><span class="txt">Telepítsd az asztali alkalmazást</span></li><li><span class="mark"><span class="dia"><b>2</b></span><span class="bar"></span></span><span class="txt">Olvasd be a QR-kódot a telefonos alkalmazással</span></li><li><span class="mark"><span class="dia"><b>3</b></span></span><span class="txt">Játssz</span></li></ol>
 <div class="dl">
 <div class="row">
-<a class="btn btn-gold" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.5L21 3.2v8.4h-9.6zM3 12.4h7.4v7L3 18.4zM11.4 12.4H21v8.4l-9.6-1.3z"/></svg>Letöltés Windowsra</a>
-<a class="btn btn-gold" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>Letöltés macOS-re</a>
+<a class="btn btn-gold" data-os="win" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.5L21 3.2v8.4h-9.6zM3 12.4h7.4v7L3 18.4zM11.4 12.4H21v8.4l-9.6-1.3z"/></svg>Letöltés Windowsra</a>
+<a class="btn btn-gold" data-os="mac" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>Letöltés macOS-re</a>
 </div>
 <div class="row">
 <span class="btn btn-ghost" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>App Store</span>
@@ -75,6 +75,13 @@
 </div></footer>
 </div>
 <script>
+(function(){var w=document.querySelector('[data-os=win]'),m=document.querySelector('[data-os=mac]');if(!w||!m)return;
+var p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||'').toLowerCase();
+var os=/^win|windows/.test(p)?'win':(/mac/.test(p)&&!(navigator.maxTouchPoints>1))?'mac':null;
+if(!os)return;var main=os==='win'?w:m,other=os==='win'?m:w;
+other.classList.remove('btn-gold');other.classList.add('btn-ghost');
+main.parentNode.insertBefore(main,main.parentNode.firstChild)})();
+</script><script>
 (function(){var dl=document.querySelector('.dl');if(!dl)return;
 function fit(){dl.classList.remove('stack');
 var over=[].some.call(dl.querySelectorAll('.btn'),function(b){return b.scrollWidth>b.clientWidth+1});

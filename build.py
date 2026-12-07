@@ -77,6 +77,18 @@ fit();if(document.fonts)document.fonts.ready.then(fit);
 var t;addEventListener('resize',function(){cancelAnimationFrame(t);t=requestAnimationFrame(fit)})})();
 </script>"""
 
+# On a Windows or Mac computer, that system's download comes first and stays gold; the other one
+# turns into a plain button. Phones, tablets (iPadOS reports itself as a Mac, so touch is checked),
+# Linux and visitors without JavaScript keep both gold.
+OS_JS = """<script>
+(function(){var w=document.querySelector('[data-os=win]'),m=document.querySelector('[data-os=mac]');if(!w||!m)return;
+var p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||'').toLowerCase();
+var os=/^win|windows/.test(p)?'win':(/mac/.test(p)&&!(navigator.maxTouchPoints>1))?'mac':null;
+if(!os)return;var main=os==='win'?w:m,other=os==='win'?m:w;
+other.classList.remove('btn-gold');other.classList.add('btn-ghost');
+main.parentNode.insertBefore(main,main.parentNode.firstChild)})();
+</script>"""
+
 REMEMBER_JS = """<script>
 document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){
 try{localStorage.setItem('kumandaLang',a.getAttribute('data-lang'))}catch(e){}})});
@@ -183,8 +195,8 @@ def landing(t):
 <ol class="steps">{''.join(steps)}</ol>
 <div class="dl">
 <div class="row">
-<a class="btn btn-gold" href="{WINDOWS_URL}">{ICON_WINDOWS}{esc(t['win'])}</a>
-<a class="btn btn-gold" href="{MAC_URL}">{ICON_APPLE}{esc(t['mac'])}</a>
+<a class="btn btn-gold" data-os="win" href="{WINDOWS_URL}">{ICON_WINDOWS}{esc(t['win'])}</a>
+<a class="btn btn-gold" data-os="mac" href="{MAC_URL}">{ICON_APPLE}{esc(t['mac'])}</a>
 </div>
 <div class="row">
 {store_button(APP_STORE_URL, ICON_APPLE, 'App Store', t['soon'])}
@@ -199,7 +211,7 @@ def landing(t):
 </main>
 {footer(t, pre)}
 </div>
-{redirect}{FIT_JS}{REMEMBER_JS}
+{redirect}{OS_JS}{FIT_JS}{REMEMBER_JS}
 </body>
 </html>
 """
