@@ -116,6 +116,7 @@ def head(t, title, desc, pre, lang_alts="", html_attrs=""):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="theme-color" content="#070B15">
+<meta name="apple-itunes-app" content="app-id=6844142869">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
