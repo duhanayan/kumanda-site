@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacidad — Kumanda</title>
 <meta name="description" content="Privacidad — Kumanda">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#070B15">
 <meta property="og:title" content="Privacidad — Kumanda">
 <meta property="og:description" content="Privacidad — Kumanda">
 <meta property="og:type" content="website">
@@ -14,54 +14,67 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<script>document.documentElement.className+=" js"</script>
+<script>
+(function(){var d=document.documentElement,n=navigator,ua=n.userAgent||'',
+p=((n.userAgentData&&n.userAgentData.platform)||n.platform||'').toLowerCase(),os='other';
+if(/android/i.test(ua))os='android';
+else if(/iphone|ipad|ipod/i.test(ua)||(/mac/.test(p)&&n.maxTouchPoints>1))os='ios';
+else if(/^win|windows/.test(p)||/windows/i.test(ua))os='win';
+else if(/mac/.test(p))os='mac';
+d.className+=' js os-'+os})();
+</script>
 </head>
 <body>
-<div class="page">
-<header class="top">
-<a class="brand" href="../es/"><img src="../img/logo.svg" alt="" width="40" height="40"><span>KUMANDA</span></a>
+<div class="page-sub">
+<header class="nav"><div class="wrap">
+<a class="brand" href="../es/"><img src="../img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+
 <details class="langmenu"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg><span>Español (España)</span></summary><ul><li><a href="../privacy.html" lang="en" hreflang="en" data-lang="">English</a></li><li><a href="../tr/privacy.html" lang="tr" hreflang="tr" data-lang="tr">Türkçe</a></li><li><a href="../de/privacy.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../fr/privacy.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../es/privacy.html" lang="es" hreflang="es" data-lang="es" aria-current="true">Español (España)</a></li><li><a href="../es-419/privacy.html" lang="es-419" hreflang="es-419" data-lang="es-419">Español (Latinoamérica)</a></li><li><a href="../it/privacy.html" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="../pt-br/privacy.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="../pl/privacy.html" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li><li><a href="../ro/privacy.html" lang="ro" hreflang="ro" data-lang="ro">Română</a></li><li><a href="../hu/privacy.html" lang="hu" hreflang="hu" data-lang="hu">Magyar</a></li><li><a href="../cs/privacy.html" lang="cs" hreflang="cs" data-lang="cs">Čeština</a></li><li><a href="../el/privacy.html" lang="el" hreflang="el" data-lang="el">Ελληνικά</a></li><li><a href="../ru/privacy.html" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li><li><a href="../ja/privacy.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li><li><a href="../ko/privacy.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li><li><a href="../zh-cn/privacy.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-cn">简体中文</a></li><li><a href="../zh-tw/privacy.html" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-tw">繁體中文</a></li><li><a href="../th/privacy.html" lang="th" hreflang="th" data-lang="th">ไทย</a></li><li><a href="../vi/privacy.html" lang="vi" hreflang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../id/privacy.html" lang="id" hreflang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="../ar/privacy.html" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li></ul></details>
-</header>
+<a class="btn btn-gold btn-sm" href="../es/#get">Consigue Kumanda</a>
+</div></header>
 <main class="doc">
-<p class="en-only">Esta página solo está disponible en inglés.</p>
-<div lang="en" dir="ltr"><h1 id="privacy-policy">Privacy Policy</h1>
-<p><strong>Kumanda</strong> — League of Legends phone remote (desktop app, iOS/Android app and web interface)</p>
-<p>Effective date: <strong>2026-12-07</strong></p>
-<h2 id="summary">Summary</h2>
-<p>Kumanda does not collect, sell or share any personal data. There are no accounts, no analytics, no advertising, no tracking and no Kumanda cloud servers. Your game data stays between your phone and your own computer on your local network.</p>
-<h2 id="how-kumanda-works">How Kumanda works</h2>
-<ul><li>The <strong>desktop app</strong> runs on your own computer. It talks to the League of Legends client that is running on the same computer (via the client&#x27;s local API on <code>127.0.0.1</code>) and serves the Kumanda interface on your local network.</li><li>The <strong>phone app</strong> and the <strong>web interface</strong> connect directly to that desktop app over your local network (Wi-Fi). Nothing is routed through servers operated by the developer.</li></ul>
-<h2 id="data-we-collect">Data we collect</h2>
-<p><strong>None.</strong> The developer does not receive any data from Kumanda: no names, no Riot IDs, no match data, no device identifiers, no usage statistics and no crash reports.</p>
-<h2 id="data-processed-on-your-own-devices">Data processed on your own devices</h2>
-<p>To work, Kumanda handles some data locally. This data never leaves your devices or network, except as described under &quot;Push notifications&quot; below:</p>
-<ul><li><strong>League client data</strong> (lobby, champion select, friends, chat, match information) is read from the League client on your computer and shown on your phone. It is not stored by the phone app beyond what is needed to display it.</li><li><strong>Access key:</strong> pairing creates a random access key that is stored on your computer (<code>.kumanda_key</code>) and on your phone, so only your paired devices can control the desktop app.</li><li><strong>Settings</strong> such as language, the computer&#x27;s address and autopilot presets are stored locally on your phone or computer.</li><li><strong>Optional debug logs</strong> (if present) are written only to your computer&#x27;s Kumanda data folder and are never uploaded.</li></ul>
-<h2 id="internet-connections-made-by-the-desktop-app">Internet connections made by the desktop app</h2>
-<p>The desktop app makes a few requests to public servers. None of them contains your Riot ID, game data, access key or any other personal data; like any web request, they reveal your IP address to the server you connect to:</p>
-<ul><li><strong>Updates:</strong> the packaged app checks GitHub (<code>api.github.com</code>) for a newer Kumanda release at start and every 2 hours, and downloads it from GitHub. Running from source or setting <code>KUMANDA_NO_UPDATE=1</code> turns this off.</li><li><strong>Game mode names:</strong> official translations of game mode names are downloaded from CommunityDragon (<code>raw.communitydragon.org</code>), a public mirror of League of Legends game data, for your phone&#x27;s language.</li></ul>
-<p>The phone app and the web interface connect only to your own computer; fonts are bundled and game images come from your computer. The only exception is the phone app&#x27;s demo mode, which loads champion and icon images from CommunityDragon.</p>
-<h2 id="permissions">Permissions</h2>
-<ul><li><strong>Camera:</strong> used only to scan the pairing QR code shown by the desktop app. No photos or videos are taken, stored or sent.</li><li><strong>Local network:</strong> used to find and connect to the Kumanda desktop app on your own network.</li><li><strong>Notifications (optional):</strong> used to alert you when a match is found or when it is your turn to pick or ban. You can deny or revoke this at any time.</li></ul>
-<h2 id="push-notifications-optional-iphone">Push notifications (optional, iPhone)</h2>
-<p>If you enable notifications on iPhone, the app registers an Apple push token with <strong>your own</strong> desktop app. The token is stored only on your computer (in the Kumanda data folder). Notifications are sent from your computer through Apple Push Notification service (APNs), using an APNs key that <strong>you</strong> provide. The developer has no access to the token or the notifications. On Android, notifications are generated by the app itself; no push service is used. While notifications are on, a background service keeps the connection to your own computer open so the app can notice a match or your turn; it connects only to your computer.</p>
-<h2 id="third-parties">Third parties</h2>
-<p>Kumanda does not include third-party analytics, advertising or tracking SDKs. Kumanda communicates only with the League client on your computer, the game&#x27;s local Live Client Data API, GitHub and CommunityDragon (see &quot;Internet connections&quot; above), and (only if you configure it) Apple APNs. Your use of League of Legends is governed by Riot Games&#x27; own terms and privacy policy.</p>
-<h2 id="children">Children</h2>
-<p>Kumanda does not knowingly collect any data from anyone, including children.</p>
-<h2 id="changes">Changes</h2>
-<p>If this policy changes, the updated version will be published at this address with a new effective date.</p>
-<h2 id="contact">Contact</h2>
-<p>Questions or requests: open an issue at <a href="https://github.com/duhanayan/kumanda-server/issues">https://github.com/duhanayan/kumanda-server/issues</a>. The current version of this policy is at <a href="https://kumanda.site/privacy.html">https://kumanda.site/privacy.html</a>.</p>
-<p><em>Kumanda isn&#x27;t endorsed by Riot Games and doesn&#x27;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</em></p></div>
+<h1 id="política-de-privacidad">Política de privacidad</h1>
+<p><strong>Kumanda</strong>: mando a distancia en el móvil para League of Legends (aplicación de escritorio, aplicación para iOS/Android e interfaz web)</p>
+<p>Fecha de entrada en vigor: <strong>2026-12-07</strong></p>
+<p><em>Esta es una traducción. Si difiere de la <a href="../privacy.html" hreflang="en" data-lang="">versión en inglés</a>, prevalece la versión en inglés.</em></p>
+<h2 id="resumen">Resumen</h2>
+<p>Kumanda no recopila, vende ni comparte ningún dato personal. No hay cuentas, ni analíticas, ni publicidad, ni seguimiento, ni servidores en la nube de Kumanda. Tus datos de juego se quedan entre tu móvil y tu propio ordenador, en tu red local.</p>
+<h2 id="cómo-funciona-kumanda">Cómo funciona Kumanda</h2>
+<ul><li>La <strong>aplicación de escritorio</strong> se ejecuta en tu propio ordenador. Se comunica con el cliente de League of Legends que se ejecuta en ese mismo ordenador (a través de la API local del cliente en <code>127.0.0.1</code>) y ofrece la interfaz de Kumanda en tu red local.</li><li>La <strong>aplicación móvil</strong> y la <strong>interfaz web</strong> se conectan directamente a esa aplicación de escritorio a través de tu red local (wifi). Nada pasa por servidores gestionados por el desarrollador.</li></ul>
+<h2 id="datos-que-recopilamos">Datos que recopilamos</h2>
+<p><strong>Ninguno.</strong> El desarrollador no recibe ningún dato de Kumanda: ni nombres, ni Riot IDs, ni datos de partidas, ni identificadores de dispositivo, ni estadísticas de uso, ni informes de errores.</p>
+<h2 id="datos-tratados-en-tus-propios-dispositivos">Datos tratados en tus propios dispositivos</h2>
+<p>Para funcionar, Kumanda maneja algunos datos de forma local. Estos datos nunca salen de tus dispositivos ni de tu red, salvo en lo descrito más abajo en &quot;Notificaciones push&quot;:</p>
+<ul><li>Los <strong>datos del cliente de League</strong> (sala, selección de campeones, amigos, chat, información de la partida) se leen del cliente de League en tu ordenador y se muestran en tu móvil. La aplicación móvil no los guarda más allá de lo necesario para mostrarlos.</li><li><strong>Clave de acceso:</strong> la vinculación crea una clave de acceso aleatoria que se guarda en tu ordenador (<code>.kumanda_key</code>) y en tu móvil, para que solo tus dispositivos vinculados puedan controlar la aplicación de escritorio.</li><li>Los <strong>ajustes</strong>, como el idioma, la dirección del ordenador y los preajustes del piloto automático, se guardan localmente en tu móvil o en tu ordenador.</li><li>Los <strong>registros de depuración opcionales</strong> (si existen) se escriben solo en la carpeta de datos de Kumanda de tu ordenador y nunca se suben.</li></ul>
+<h2 id="conexiones-a-internet-de-la-aplicación-de-escritorio">Conexiones a Internet de la aplicación de escritorio</h2>
+<p>La aplicación de escritorio realiza algunas solicitudes a servidores públicos. Ninguna contiene tu Riot ID, tus datos de juego, tu clave de acceso ni ningún otro dato personal; como cualquier solicitud web, revelan tu dirección IP al servidor al que te conectas:</p>
+<ul><li><strong>Actualizaciones:</strong> la aplicación empaquetada comprueba en GitHub (<code>api.github.com</code>) si hay una versión más reciente de Kumanda al iniciarse y cada 2 horas, y la descarga desde GitHub. Ejecutarla desde el código fuente o establecer <code>KUMANDA_NO_UPDATE=1</code> desactiva esta función.</li><li><strong>Nombres de los modos de juego:</strong> las traducciones oficiales de los nombres de los modos de juego se descargan de CommunityDragon (<code>raw.communitydragon.org</code>), un espejo público de los datos de juego de League of Legends, en el idioma de tu móvil.</li></ul>
+<p>La aplicación móvil y la interfaz web se conectan solo a tu propio ordenador; las fuentes van incluidas y las imágenes del juego vienen de tu ordenador. La única excepción es el modo demo de la aplicación móvil, que carga imágenes de campeones e iconos desde CommunityDragon.</p>
+<h2 id="permisos">Permisos</h2>
+<ul><li><strong>Cámara:</strong> se usa solo para escanear el código QR de vinculación que muestra la aplicación de escritorio. No se toman, guardan ni envían fotos ni vídeos.</li><li><strong>Red local:</strong> se usa para encontrar la aplicación de escritorio de Kumanda en tu propia red y conectarse a ella.</li><li><strong>Notificaciones (opcional):</strong> se usan para avisarte cuando se encuentra una partida o cuando te toca elegir o vetar. Puedes denegar o retirar este permiso en cualquier momento.</li></ul>
+<h2 id="notificaciones-push-opcional-iphone">Notificaciones push (opcional, iPhone)</h2>
+<p>Si activas las notificaciones en el iPhone, la aplicación registra un token push de Apple en <strong>tu propia</strong> aplicación de escritorio. El token se guarda solo en tu ordenador (en la carpeta de datos de Kumanda). Las notificaciones se envían desde tu ordenador a través del servicio Apple Push Notification (APNs), usando una clave APNs que proporcionas <strong>tú</strong>. El desarrollador no tiene acceso al token ni a las notificaciones. En Android, las notificaciones las genera la propia aplicación; no se usa ningún servicio push. Mientras las notificaciones están activadas, un servicio en segundo plano mantiene abierta la conexión con tu propio ordenador para que la aplicación pueda detectar una partida o tu turno; solo se conecta a tu ordenador.</p>
+<h2 id="terceros">Terceros</h2>
+<p>Kumanda no incluye SDK de terceros de analítica, publicidad ni seguimiento. Kumanda se comunica solo con el cliente de League en tu ordenador, la Live Client Data API local del juego, GitHub y CommunityDragon (consulta &quot;Conexiones a Internet&quot; más arriba), y (solo si lo configuras) Apple APNs. Tu uso de League of Legends se rige por los términos y la política de privacidad propios de Riot Games.</p>
+<h2 id="menores">Menores</h2>
+<p>Kumanda no recopila a sabiendas datos de nadie, incluidos los menores.</p>
+<h2 id="cambios">Cambios</h2>
+<p>Si esta política cambia, la versión actualizada se publicará en esta dirección con una nueva fecha de entrada en vigor.</p>
+<h2 id="contacto">Contacto</h2>
+<p>Preguntas o solicitudes: abre una issue en <a href="https://github.com/duhanayan/kumanda-server/issues">https://github.com/duhanayan/kumanda-server/issues</a>. La versión actual de esta política está en <a href="https://kumanda.site/privacy.html">https://kumanda.site/privacy.html</a>.</p>
+<p><em>Kumanda no cuenta con el respaldo de Riot Games y no refleja los puntos de vista ni las opiniones de Riot Games ni de nadie que participe oficialmente en la producción o gestión de las propiedades de Riot Games. Riot Games y todas las propiedades asociadas son marcas comerciales o marcas registradas de Riot Games, Inc.</em></p>
 </main>
-<footer class="foot"><div class="in">
+<footer class="foot"><div class="wrap">
+<a class="brand" href="../es/"><img src="../img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<nav><a href="privacy.html">Privacidad</a><a href="terms.html">Condiciones de uso</a><a href="support.html">Soporte</a><a href="https://github.com/duhanayan/kumanda-server">GitHub</a></nav>
 <p lang="en" dir="ltr">Kumanda isn&#x27;t endorsed by Riot Games and doesn&#x27;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
-<nav><a href="privacy.html">Privacidad</a><a href="terms.html">Condiciones de uso</a><a href="support.html">Soporte</a><a href="../code-signing.html" lang="en">Code signing</a><a href="https://github.com/duhanayan/kumanda-server">GitHub</a></nav>
 </div></footer>
 </div>
 <script>
 document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){
 try{localStorage.setItem('kumandaLang',a.getAttribute('data-lang'))}catch(e){}})});
+document.addEventListener('click',function(e){document.querySelectorAll('details.langmenu[open]').forEach(function(m){if(!m.contains(e.target))m.open=false})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.langmenu[open]').forEach(function(m){m.open=false;m.querySelector('summary').focus()})});
 </script>
 </body>
 </html>

@@ -1,20 +1,28 @@
 <!doctype html>
-<html lang="vi" dir="ltr">
+<html lang="vi" dir="ltr" data-img="../img/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kumanda</title>
-<meta name="description" content="Chấp nhận trận, chọn tướng và chỉnh bảng ngọc ngay trên điện thoại. Không cần ngồi trước máy tính.">
-<meta name="theme-color" content="#0B1220">
-<meta property="og:title" content="Kumanda">
-<meta property="og:description" content="Chấp nhận trận, chọn tướng và chỉnh bảng ngọc ngay trên điện thoại. Không cần ngồi trước máy tính.">
+<title>Kumanda: điều khiển Liên Minh Huyền Thoại từ điện thoại</title>
+<meta name="description" content="Chấp nhận trận, khóa tướng, chọn trang phục và chỉnh bảng ngọc ngay trên điện thoại. Miễn phí, không quảng cáo, không cần tài khoản.">
+<meta name="theme-color" content="#070B15">
+<meta property="og:title" content="Kumanda: điều khiển Liên Minh Huyền Thoại từ điện thoại">
+<meta property="og:description" content="Chấp nhận trận, khóa tướng, chọn trang phục và chỉnh bảng ngọc ngay trên điện thoại. Miễn phí, không quảng cáo, không cần tài khoản.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kumanda.site/img/og-icon.png">
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<script>document.documentElement.className+=" js"</script>
+<script>
+(function(){var d=document.documentElement,n=navigator,ua=n.userAgent||'',
+p=((n.userAgentData&&n.userAgentData.platform)||n.platform||'').toLowerCase(),os='other';
+if(/android/i.test(ua))os='android';
+else if(/iphone|ipad|ipod/i.test(ua)||(/mac/.test(p)&&n.maxTouchPoints>1))os='ios';
+else if(/^win|windows/.test(p)||/windows/i.test(ua))os='win';
+else if(/mac/.test(p))os='mac';
+d.className+=' js os-'+os})();
+</script>
 <link rel="canonical" href="https://kumanda.site/vi/">
 <link rel="alternate" hreflang="en" href="https://kumanda.site/">
 <link rel="alternate" hreflang="tr" href="https://kumanda.site/tr/">
@@ -41,57 +49,105 @@
 <link rel="alternate" hreflang="x-default" href="https://kumanda.site/">
 </head>
 <body>
-<div class="page">
-<header class="top">
-<a class="brand" href="../vi/"><img src="../img/logo.svg" alt="" width="40" height="40"><span>KUMANDA</span></a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../vi/"><img src="../img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<nav><a href="#features">Tính năng</a><a href="#how">Cách dùng</a><a href="#safe">An toàn</a><a href="#faq">Hỏi đáp</a></nav>
 <details class="langmenu"><summary aria-label="Ngôn ngữ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg><span>Tiếng Việt</span></summary><ul><li><a href="../" lang="en" hreflang="en" data-lang="">English</a></li><li><a href="../tr/" lang="tr" hreflang="tr" data-lang="tr">Türkçe</a></li><li><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../es/" lang="es" hreflang="es" data-lang="es">Español (España)</a></li><li><a href="../es-419/" lang="es-419" hreflang="es-419" data-lang="es-419">Español (Latinoamérica)</a></li><li><a href="../it/" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="../pl/" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li><li><a href="../ro/" lang="ro" hreflang="ro" data-lang="ro">Română</a></li><li><a href="../hu/" lang="hu" hreflang="hu" data-lang="hu">Magyar</a></li><li><a href="../cs/" lang="cs" hreflang="cs" data-lang="cs">Čeština</a></li><li><a href="../el/" lang="el" hreflang="el" data-lang="el">Ελληνικά</a></li><li><a href="../ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li><li><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li><li><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li><li><a href="../zh-cn/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-cn">简体中文</a></li><li><a href="../zh-tw/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-tw">繁體中文</a></li><li><a href="../th/" lang="th" hreflang="th" data-lang="th">ไทย</a></li><li><a href="../vi/" lang="vi" hreflang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="../id/" lang="id" hreflang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="../ar/" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li></ul></details>
-</header>
-<main class="hero">
+<a class="btn btn-gold btn-sm" href="#get">Tải Kumanda</a>
+</div></header>
+<main>
+<section class="hero">
+<div class="art"></div><div class="shade"></div>
+<img class="emblem" src="../img/logo.svg" alt="">
+<div class="wrap">
 <div class="copy">
-<div>
-<h1>Điều khiển từ xa trên điện thoại<br><em>cho client Liên Minh của bạn.</em></h1>
-<p class="lead">Chấp nhận trận, chọn tướng và chỉnh bảng ngọc ngay trên điện thoại. Không cần ngồi trước máy tính.</p>
+<span class="eyebrow"><i>Điều khiển Liên Minh Huyền Thoại từ điện thoại</i></span>
+<h1>Không bao giờ<br><em class="g">lỡ trận nữa.</em></h1>
+<p class="lead">Chấp nhận trận, khóa tướng, chọn trang phục và chỉnh bảng ngọc <b>ngay trên điện thoại</b>, ở bất cứ đâu trong nhà.</p>
+<div class="pair2" id="get">
+<div class="pick pc"><span class="lbl"><b><i class="n-d">1</i><i class="n-m">2</i></b>Trên máy tính</span><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip" data-show="win other"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.5L21 3.2v8.4h-9.6zM3 12.4h7.4v7L3 18.4zM11.4 12.4H21v8.4l-9.6-1.3z"/></svg>Tải cho Windows</a><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip" data-show="mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>Tải cho macOS</a><span class="pcfar" data-show="ios android">Tải ứng dụng máy tính trên máy tính của bạn:<span><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span></span><span class="note" data-show="win other">Có cả cho <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span><span class="note" data-show="mac">Có cả cho <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a></span></div>
+<span class="plus" aria-hidden="true">+</span>
+<div class="pick ph"><span class="lbl"><b><i class="n-d">2</i><i class="n-m">1</i></b>Trên điện thoại</span><span class="s-qrwrap" data-show="win mac other ios"><a class="btn s-badge" href="https://apps.apple.com/app/id6844142869"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg><span class="two"><small>Tải về trên</small><b>App Store</b></span></a><span class="s-qr" tabindex="0" data-show="win mac other"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" role="img" aria-label="Mã QR của Kumanda trên App Store"><path fill="#f3ead3" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#070b15" d="M2 2.5h7m2 0h5m1 0h6m1 0h7m-29 1h1m5 0h1m2 0h2m4 0h2m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m2 0h1m2 0h1m3 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h3m2 0h1m1 0h4m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m5 0h1m1 0h1m1 0h1m-22 1h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h4m1 0h1m2 0h1m-29 1h2m1 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h2m1 0h3m1 0h3m-28 1h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m4 0h3m3 0h2m-26 1h1m1 0h4m6 0h1m2 0h1m2 0h4m1 0h1m1 0h2m-28 1h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h6m-20 1h2m1 0h2m1 0h4m4 0h3m3 0h7m-29 1h1m1 0h4m1 0h2m1 0h4m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m-23 1h2m2 0h3m1 0h2m1 0h3m1 0h2m1 0h1m3 0h1m-26 1h2m1 0h1m1 0h6m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m-29 1h1m5 0h6m1 0h1m2 0h2m4 0h1m1 0h1m2 0h2m-27 1h1m1 0h2m3 0h2m2 0h1m1 0h1m1 0h2m1 0h4m3 0h2m-29 1h1m1 0h7m1 0h2m2 0h1m5 0h5m1 0h1m-19 1h1m1 0h1m1 0h2m5 0h2m3 0h1m1 0h3m-29 1h7m2 0h6m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h1m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h2m4 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h3m1 0h1m-29 1h1m5 0h1m5 0h2m2 0h2m1 0h3m5 0h1m-28 1h7m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m3 0h2m1 0h1"/></svg></span></span><span class="btn s-badge off" role="link" aria-disabled="true" data-show="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.6v16.8c0 .6.6.9 1.1.6l14.2-8.4c.5-.3.5-1 0-1.3L6.1 3c-.5-.3-1.1 0-1.1.6zM5.3 3.3l9.6 9.6M5.3 20.7l9.6-9.6"/></svg><span class="two"><small>Sắp có trên</small><b>Google Play</b></span></span><span class="note" data-show="win mac other"><span class="qrhint">Quét mã bằng iPhone của bạn.</span>Android sắp ra mắt</span><span class="note" data-show="android">Trong lúc chờ, hãy dùng Kumanda trên trình duyệt điện thoại.</span></div>
 </div>
-<ol class="steps"><li><span class="mark"><span class="dia"><b>1</b></span><span class="bar"></span></span><span class="txt">Cài ứng dụng máy tính</span></li><li><span class="mark"><span class="dia"><b>2</b></span><span class="bar"></span></span><span class="txt">Quét mã QR bằng ứng dụng điện thoại</span></li><li><span class="mark"><span class="dia"><b>3</b></span></span><span class="txt">Chơi</span></li></ol>
-<div class="dl">
-<div class="row">
-<a class="btn btn-gold" data-os="win" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.5L21 3.2v8.4h-9.6zM3 12.4h7.4v7L3 18.4zM11.4 12.4H21v8.4l-9.6-1.3z"/></svg>Tải cho Windows</a>
-<a class="btn btn-gold" data-os="mac" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>Tải cho macOS</a>
+<div class="trust"><span>Miễn phí</span><span>Không quảng cáo</span><span>Không cần tài khoản</span><span>Mã nguồn mở</span></div>
 </div>
-<div class="row">
-<span class="btn btn-ghost" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>App Store</span>
-<span class="btn btn-ghost" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.6v16.8c0 .6.6.9 1.1.6l14.2-8.4c.5-.3.5-1 0-1.3L6.1 3c-.5-.3-1.1 0-1.1.6zM5.3 3.3l9.6 9.6M5.3 20.7l9.6-9.6"/></svg>Google Play</span>
+<div class="stage" data-scene="hero" role="img" aria-label="Kumanda trên điện thoại khi chọn tướng" data-turn="Đến lượt bạn" data-selected="Đã chọn"></div>
 </div>
-<p class="sign" lang="en" dir="ltr">Windows code signing: free certificate from <a href="https://signpath.io">SignPath.io</a>, provided by <a href="https://signpath.org">SignPath Foundation</a> (application in progress). <a href="../code-signing.html">Code signing policy</a></p>
+</section>
+
+<section class="strip"><div class="wrap"><div class="it" data-reveal style="--d:0.00s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/></svg></span><span><b>Chỉ trong Wi-Fi nhà bạn</b><small>Điện thoại và máy tính kết nối trực tiếp. Không đám mây, không theo dõi.</small></span></div><div class="it" data-reveal style="--d:0.08s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H4zM9 20h6M12 16v4"/></svg></span><span><b>Chỉ các menu</b><small>Không bao giờ can thiệp vào trận đấu. Luôn chơi sòng phẳng.</small></span></div><div class="it" data-reveal style="--d:0.16s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span><b>Miễn phí, không quảng cáo</b><small>Không thuê bao, không tài khoản, không cần mua gì.</small></span></div><div class="it" data-reveal style="--d:0.24s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg></span><span><b>22 ngôn ngữ</b><small>Từ Tiếng Việt, <bdi>English</bdi> đến <bdi>日本語</bdi> và <bdi>العربية</bdi>.</small></span></div></div></section>
+
+<section class="sec" id="how"><div class="wrap">
+<div class="sec-head" data-reveal><span class="eyebrow"><i>Cách dùng</i></span><h2>Xong trong <em class="g">hai phút</em></h2><p>Ba bước nhanh gọn là điện thoại thành điều khiển. Miễn phí, không cần tài khoản.</p></div>
+<div class="steps"><div class="step" data-reveal>
+<div class="head"><div class="num"><b>1</b></div><h3>Cài lên máy tính</h3></div>
+<p>Ứng dụng nhỏ gọn, miễn phí, chạy song song với Liên Minh Huyền Thoại. Hỗ trợ Windows 10/11 và macOS.</p>
+<div class="act"><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip" data-show="win other"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.5L21 3.2v8.4h-9.6zM3 12.4h7.4v7L3 18.4zM11.4 12.4H21v8.4l-9.6-1.3z"/></svg>Tải cho Windows</a><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip" data-show="mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>Tải cho macOS</a><span class="pcfar" data-show="ios android">Tải ứng dụng máy tính trên máy tính của bạn:<span><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span></span><span class="sub" data-show="win other">Có cả cho <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span><span class="sub" data-show="mac">Có cả cho <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a></span></div>
+</div>
+<div class="step" data-reveal style="--d:.1s">
+<div class="head"><div class="num"><b>2</b></div><h3>Tải ứng dụng điện thoại</h3></div>
+<p>Miễn phí trên iPhone. Hỗ trợ 22 ngôn ngữ và không cần tài khoản.</p>
+<div class="act"><span class="s-qrwrap" data-show="win mac other ios"><a class="btn s-badge" href="https://apps.apple.com/app/id6844142869"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg><span class="two"><small>Tải về trên</small><b>App Store</b></span></a><span class="s-qr" tabindex="0" data-show="win mac other"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" role="img" aria-label="Mã QR của Kumanda trên App Store"><path fill="#f3ead3" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#070b15" d="M2 2.5h7m2 0h5m1 0h6m1 0h7m-29 1h1m5 0h1m2 0h2m4 0h2m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m2 0h1m2 0h1m3 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h3m2 0h1m1 0h4m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m5 0h1m1 0h1m1 0h1m-22 1h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h4m1 0h1m2 0h1m-29 1h2m1 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h2m1 0h3m1 0h3m-28 1h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m4 0h3m3 0h2m-26 1h1m1 0h4m6 0h1m2 0h1m2 0h4m1 0h1m1 0h2m-28 1h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h6m-20 1h2m1 0h2m1 0h4m4 0h3m3 0h7m-29 1h1m1 0h4m1 0h2m1 0h4m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m-23 1h2m2 0h3m1 0h2m1 0h3m1 0h2m1 0h1m3 0h1m-26 1h2m1 0h1m1 0h6m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m-29 1h1m5 0h6m1 0h1m2 0h2m4 0h1m1 0h1m2 0h2m-27 1h1m1 0h2m3 0h2m2 0h1m1 0h1m1 0h2m1 0h4m3 0h2m-29 1h1m1 0h7m1 0h2m2 0h1m5 0h5m1 0h1m-19 1h1m1 0h1m1 0h2m5 0h2m3 0h1m1 0h3m-29 1h7m2 0h6m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h1m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h2m4 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h3m1 0h1m-29 1h1m5 0h1m5 0h2m2 0h2m1 0h3m5 0h1m-28 1h7m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m3 0h2m1 0h1"/></svg></span></span><span class="btn s-badge off" role="link" aria-disabled="true" data-show="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.6v16.8c0 .6.6.9 1.1.6l14.2-8.4c.5-.3.5-1 0-1.3L6.1 3c-.5-.3-1.1 0-1.1.6zM5.3 3.3l9.6 9.6M5.3 20.7l9.6-9.6"/></svg><span class="two"><small>Sắp có trên</small><b>Google Play</b></span></span><span class="sub" data-show="win mac other"><span class="qrhint">Quét mã bằng iPhone của bạn.</span>Android sắp ra mắt</span><span class="sub" data-show="android">Trong lúc chờ, hãy dùng Kumanda trên trình duyệt điện thoại.</span></div>
+</div>
+<div class="step" data-reveal style="--d:.2s">
+<div class="head"><div class="num"><b>3</b></div><h3>Quét và chơi</h3></div>
+<p>Quét mã QR trong cửa sổ Kumanda, rồi chơi ngay từ ghế sofa.</p>
+<div class="act"><a class="btn btn-ghost" href="#features">Xem tính năng<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><span class="sub">Ghép nối chỉ vài giây</span></div>
+</div></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<div class="feat">
+<div class="txt" data-reveal><span class="eyebrow"><i>Chấp nhận trận</i></span><h2>Đi lấy đồ ăn,<br><em class="g">vẫn giữ chỗ.</em></h2><p>Trận vừa tìm thấy, điện thoại sáng lên, bạn chạm Chấp nhận. Không còn phải chạy về bàn hay bị phạt vì né trận.</p><ul><li>Chấp nhận hoặc từ chối ở bất cứ đâu trong nhà</li><li>Đồng hồ hàng chờ trực tiếp trên điện thoại</li><li>Tự động chấp nhận (tùy chọn)</li></ul></div>
+<div class="stage" data-reveal data-scene="ready" role="img" aria-label="Màn hình tìm thấy trận với nút Chấp nhận" data-turn="Đến lượt bạn" data-selected="Đã chọn"></div>
+</div>
+<div class="feat rev">
+<div class="txt" data-reveal><span class="eyebrow"><i>Chọn tướng</i></span><h2>Khóa tướng<br><em class="g">ngay trên sofa.</em></h2><p>Chọn trước, cấm và khóa tướng với đầy đủ danh sách tướng. Xem lựa chọn và vị trí của đồng đội theo thời gian thực.</p><ul><li>Chọn, cấm và đổi tướng với đồng đội</li><li>Phép bổ trợ và hàng ghế dự bị ARAM</li><li>Trò chuyện trong phòng khi chọn tướng</li></ul></div>
+<div class="stage" data-reveal data-scene="champ" role="img" aria-label="Màn hình chọn tướng trên điện thoại" data-turn="Đến lượt bạn" data-selected="Đã chọn"></div>
+</div>
+<div class="feat">
+<div class="txt" data-reveal><span class="eyebrow"><i>Trang phục &amp; ngọc</i></span><h2>Ngoại hình đẹp,<br><em class="g">lối chơi sắc.</em></h2><p>Xem mọi trang phục bạn sở hữu với ảnh lớn, rồi áp dụng bảng ngọc đề xuất chỉ với một chạm hoặc tự tinh chỉnh bảng ngọc của riêng bạn.</p><ul><li>Trang phục và đa sắc bạn sở hữu</li><li>Bảng ngọc đề xuất</li><li>Trình chỉnh sửa ngọc đầy đủ</li></ul></div>
+<div class="stage" data-reveal data-scene="skins" role="img" aria-label="Màn hình chọn trang phục với K/DA Ahri đang được chọn" data-turn="Đến lượt bạn" data-selected="Đã chọn"></div>
+</div>
+<div class="sec-head" data-reveal style="margin-top:80px"><span class="eyebrow"><i>Và còn nữa</i></span><h2>Cả client, <em class="g">gọn trong túi</em></h2></div>
+<div class="grid4"><div class="mini" data-reveal style="--d:0.00s"><div class="shot" style="background-image:url(../img/app/06-analysis.jpg)"></div><h3>Soi cả hai đội</h3><p>Rank, tỉ lệ thắng và điểm thông thạo của cả mười người chơi.</p></div><div class="mini" data-reveal style="--d:0.08s"><div class="shot" style="background-image:url(../img/app/07-auto-mode.jpg)"></div><h3>Chế độ tự động</h3><p>Tự động chấp nhận, chọn và cấm theo danh sách ưu tiên của bạn.</p></div><div class="mini" data-reveal style="--d:0.16s"><div class="shot" style="background-image:url(../img/app/02-lobby.jpg)"></div><h3>Phòng chờ &amp; hàng chờ</h3><p>Mọi chế độ, vị trí và lời mời. Rồi bấm Tìm trận.</p></div><div class="mini" data-reveal style="--d:0.24s"><div class="shot" style="background-image:url(../img/app/09-friends.jpg)"></div><h3>Bạn bè &amp; trò chuyện</h3><p>Xem ai đang online và nhắn tin mà không cần mở client.</p></div></div>
+</div></section>
+
+<section class="sec" id="safe"><div class="wrap">
+<div class="safe" data-reveal>
+<div class="shield" aria-hidden="true"><span class="d"></span><span class="d d2"></span><img src="../img/logo.svg" alt=""></div>
+<div><span class="eyebrow"><i>An toàn &amp; sòng phẳng</i></span><h2>Chơi <em class="g">đúng luật</em></h2><div class="checks"><div><b>Chỉ những gì bạn tự bấm được</b><small>Phòng chờ, hàng chờ, chọn tướng, ngọc, bạn bè. Không bao giờ vào trong trận.</small></div><div><b>Không lộ thông tin ẩn</b><small>Tên bị ẩn vẫn được giữ ẩn. Không né trận, không đếm giờ phép đối thủ.</small></div><div><b>Dữ liệu ở lại nhà bạn</b><small>Không tài khoản, không phân tích, không quảng cáo. Mọi thứ nằm trong Wi-Fi của bạn.</small></div><div><b>Mã nguồn mở</b><small>Mã nguồn ứng dụng máy tính công khai trên GitHub và được build trực tiếp từ đó.</small></div></div></div>
+</div>
+</div></section>
+
+<section class="cta">
+<div class="art"></div><div class="shade"></div>
+<div class="wrap" data-reveal>
+<h2>Trận tiếp theo<br><em class="g">báo ngay trên điện thoại.</em></h2>
+<p>Miễn phí trên iPhone. Ứng dụng máy tính cho Windows và macOS.</p>
+<div class="pair2">
+<div class="pick pc"><span class="lbl"><b><i class="n-d">1</i><i class="n-m">2</i></b>Trên máy tính</span><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip" data-show="win other"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.5L21 3.2v8.4h-9.6zM3 12.4h7.4v7L3 18.4zM11.4 12.4H21v8.4l-9.6-1.3z"/></svg>Tải cho Windows</a><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip" data-show="mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>Tải cho macOS</a><span class="pcfar" data-show="ios android">Tải ứng dụng máy tính trên máy tính của bạn:<span><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span></span><span class="note" data-show="win other">Có cả cho <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span><span class="note" data-show="mac">Có cả cho <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a></span></div>
+<span class="plus" aria-hidden="true">+</span>
+<div class="pick ph"><span class="lbl"><b><i class="n-d">2</i><i class="n-m">1</i></b>Trên điện thoại</span><span class="s-qrwrap" data-show="win mac other ios"><a class="btn s-badge" href="https://apps.apple.com/app/id6844142869"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg><span class="two"><small>Tải về trên</small><b>App Store</b></span></a><span class="s-qr" tabindex="0" data-show="win mac other"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" role="img" aria-label="Mã QR của Kumanda trên App Store"><path fill="#f3ead3" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#070b15" d="M2 2.5h7m2 0h5m1 0h6m1 0h7m-29 1h1m5 0h1m2 0h2m4 0h2m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m2 0h1m2 0h1m3 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h3m2 0h1m1 0h4m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m5 0h1m1 0h1m1 0h1m-22 1h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h4m1 0h1m2 0h1m-29 1h2m1 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h2m1 0h3m1 0h3m-28 1h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m4 0h3m3 0h2m-26 1h1m1 0h4m6 0h1m2 0h1m2 0h4m1 0h1m1 0h2m-28 1h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h6m-20 1h2m1 0h2m1 0h4m4 0h3m3 0h7m-29 1h1m1 0h4m1 0h2m1 0h4m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m-23 1h2m2 0h3m1 0h2m1 0h3m1 0h2m1 0h1m3 0h1m-26 1h2m1 0h1m1 0h6m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m-29 1h1m5 0h6m1 0h1m2 0h2m4 0h1m1 0h1m2 0h2m-27 1h1m1 0h2m3 0h2m2 0h1m1 0h1m1 0h2m1 0h4m3 0h2m-29 1h1m1 0h7m1 0h2m2 0h1m5 0h5m1 0h1m-19 1h1m1 0h1m1 0h2m5 0h2m3 0h1m1 0h3m-29 1h7m2 0h6m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h1m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h2m4 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h3m1 0h1m-29 1h1m5 0h1m5 0h2m2 0h2m1 0h3m5 0h1m-28 1h7m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m3 0h2m1 0h1"/></svg></span></span><span class="btn s-badge off" role="link" aria-disabled="true" data-show="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.6v16.8c0 .6.6.9 1.1.6l14.2-8.4c.5-.3.5-1 0-1.3L6.1 3c-.5-.3-1.1 0-1.1.6zM5.3 3.3l9.6 9.6M5.3 20.7l9.6-9.6"/></svg><span class="two"><small>Sắp có trên</small><b>Google Play</b></span></span><span class="note" data-show="win mac other"><span class="qrhint">Quét mã bằng iPhone của bạn.</span>Android sắp ra mắt</span><span class="note" data-show="android">Trong lúc chờ, hãy dùng Kumanda trên trình duyệt điện thoại.</span></div>
 </div>
 </div>
-<div class="phones">
-<img class="back" src="../img/ready-check.jpg" alt="Màn hình tìm thấy trận trên điện thoại" width="560" height="1212">
-<img class="front" src="../img/champ-select.jpg" alt="Màn hình chọn tướng trên điện thoại" width="560" height="1212">
-</div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:110px"><div class="wrap">
+<div class="sec-head" data-reveal><span class="eyebrow"><i>Hỏi đáp</i></span><h2>Câu hỏi</h2></div>
+<div class="faq" data-reveal><details open><summary>Kumanda có miễn phí không?</summary><p>Có. Kumanda miễn phí, không quảng cáo, không thuê bao và không cần tài khoản.</p></details><details><summary>Dùng có bị khóa tài khoản không?</summary><p>Kumanda chỉ làm những gì bạn tự bấm được trong client Liên Minh Huyền Thoại, và không bao giờ can thiệp vào trận đấu. Ứng dụng không hiển thị thông tin ẩn hay mang lại lợi thế không công bằng.</p></details><details><summary>Máy tính có cần bật không?</summary><p>Có. Kumanda là điều khiển từ xa: client Liên Minh Huyền Thoại chạy trên máy tính, còn điện thoại điều khiển nó qua Wi-Fi.</p></details><details><summary>Điện thoại và máy tính có cần dùng chung Wi-Fi không?</summary><p>Có. Chúng kết nối trực tiếp trong mạng nhà bạn, nên không có gì đi qua internet.</p></details><details><summary>Có dùng được trên Android không?</summary><p>Ứng dụng Android sắp ra mắt. Trong lúc chờ, điện thoại Android có thể dùng Kumanda trên trình duyệt: dùng camera quét mã QR trình duyệt trong cửa sổ Kumanda.</p></details></div>
+</div></section>
 </main>
-<footer class="foot"><div class="in">
+<footer class="foot"><div class="wrap">
+<a class="brand" href="../vi/"><img src="../img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<nav><a href="privacy.html">Quyền riêng tư</a><a href="terms.html">Điều khoản sử dụng</a><a href="support.html">Hỗ trợ</a><a href="https://github.com/duhanayan/kumanda-server">GitHub</a></nav>
 <p lang="en" dir="ltr">Kumanda isn&#x27;t endorsed by Riot Games and doesn&#x27;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
-<nav><a href="privacy.html">Quyền riêng tư</a><a href="terms.html">Điều khoản sử dụng</a><a href="support.html">Hỗ trợ</a><a href="../code-signing.html" lang="en">Code signing</a><a href="https://github.com/duhanayan/kumanda-server">GitHub</a></nav>
 </div></footer>
-</div>
-<script>
-(function(){var w=document.querySelector('[data-os=win]'),m=document.querySelector('[data-os=mac]');if(!w||!m)return;
-var p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||'').toLowerCase();
-var os=/^win|windows/.test(p)?'win':(/mac/.test(p)&&!(navigator.maxTouchPoints>1))?'mac':null;
-if(!os)return;var main=os==='win'?w:m,other=os==='win'?m:w;
-other.classList.remove('btn-gold');other.classList.add('btn-ghost');
-main.parentNode.insertBefore(main,main.parentNode.firstChild)})();
-</script><script>
-(function(){var dl=document.querySelector('.dl');if(!dl)return;
-function fit(){dl.classList.remove('stack');
-var over=[].some.call(dl.querySelectorAll('.btn'),function(b){return b.scrollWidth>b.clientWidth+1});
-if(over)dl.classList.add('stack')}
-fit();if(document.fonts)document.fonts.ready.then(fit);
-var t;addEventListener('resize',function(){cancelAnimationFrame(t);t=requestAnimationFrame(fit)})})();
-</script><script>
+<script src="../site.js" defer></script><script>
 document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){
 try{localStorage.setItem('kumandaLang',a.getAttribute('data-lang'))}catch(e){}})});
+document.addEventListener('click',function(e){document.querySelectorAll('details.langmenu[open]').forEach(function(m){if(!m.contains(e.target))m.open=false})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.langmenu[open]').forEach(function(m){m.open=false;m.querySelector('summary').focus()})});
 </script>
 </body>
 </html>

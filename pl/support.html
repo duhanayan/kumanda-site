@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pomoc — Kumanda</title>
 <meta name="description" content="Pomoc — Kumanda">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#070B15">
 <meta property="og:title" content="Pomoc — Kumanda">
 <meta property="og:description" content="Pomoc — Kumanda">
 <meta property="og:type" content="website">
@@ -14,32 +14,44 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<script>document.documentElement.className+=" js"</script>
+<script>
+(function(){var d=document.documentElement,n=navigator,ua=n.userAgent||'',
+p=((n.userAgentData&&n.userAgentData.platform)||n.platform||'').toLowerCase(),os='other';
+if(/android/i.test(ua))os='android';
+else if(/iphone|ipad|ipod/i.test(ua)||(/mac/.test(p)&&n.maxTouchPoints>1))os='ios';
+else if(/^win|windows/.test(p)||/windows/i.test(ua))os='win';
+else if(/mac/.test(p))os='mac';
+d.className+=' js os-'+os})();
+</script>
 </head>
 <body>
-<div class="page">
-<header class="top">
-<a class="brand" href="../pl/"><img src="../img/logo.svg" alt="" width="40" height="40"><span>KUMANDA</span></a>
+<div class="page-sub">
+<header class="nav"><div class="wrap">
+<a class="brand" href="../pl/"><img src="../img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+
 <details class="langmenu"><summary aria-label="Język"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg><span>Polski</span></summary><ul><li><a href="../support.html" lang="en" hreflang="en" data-lang="">English</a></li><li><a href="../tr/support.html" lang="tr" hreflang="tr" data-lang="tr">Türkçe</a></li><li><a href="../de/support.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../fr/support.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../es/support.html" lang="es" hreflang="es" data-lang="es">Español (España)</a></li><li><a href="../es-419/support.html" lang="es-419" hreflang="es-419" data-lang="es-419">Español (Latinoamérica)</a></li><li><a href="../it/support.html" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="../pt-br/support.html" lang="pt-BR" hreflang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="../pl/support.html" lang="pl" hreflang="pl" data-lang="pl" aria-current="true">Polski</a></li><li><a href="../ro/support.html" lang="ro" hreflang="ro" data-lang="ro">Română</a></li><li><a href="../hu/support.html" lang="hu" hreflang="hu" data-lang="hu">Magyar</a></li><li><a href="../cs/support.html" lang="cs" hreflang="cs" data-lang="cs">Čeština</a></li><li><a href="../el/support.html" lang="el" hreflang="el" data-lang="el">Ελληνικά</a></li><li><a href="../ru/support.html" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li><li><a href="../ja/support.html" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li><li><a href="../ko/support.html" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li><li><a href="../zh-cn/support.html" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-cn">简体中文</a></li><li><a href="../zh-tw/support.html" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-tw">繁體中文</a></li><li><a href="../th/support.html" lang="th" hreflang="th" data-lang="th">ไทย</a></li><li><a href="../vi/support.html" lang="vi" hreflang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../id/support.html" lang="id" hreflang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="../ar/support.html" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li></ul></details>
-</header>
+<a class="btn btn-gold btn-sm" href="../pl/#get">Pobierz Kumandę</a>
+</div></header>
 <main class="doc">
-<p class="en-only">Ta strona jest dostępna tylko po angielsku.</p>
-<div lang="en" dir="ltr"><h1 id="support">Support</h1>
-<h2 id="getting-started">Getting started</h2>
-<ol><li>Download Kumanda for <strong>Windows</strong> or <strong>macOS</strong> and open it.<ul><li><strong>Windows:</strong> extract the zip and run <code>Kumanda.exe</code>. If you see &quot;Windows protected your PC&quot;, choose <strong>More info → Run anyway</strong>. If the firewall asks, choose <strong>Allow access</strong> for <strong>Private networks</strong>.</li><li><strong>Mac:</strong> unzip, move <code>Kumanda.app</code> to Applications and, on first launch, right-click it and choose <strong>Open</strong>.</li></ul></li><li>Open the League of Legends client and sign in.</li><li>Make sure your phone and computer are on the <strong>same Wi-Fi</strong>.</li><li>Open the phone app. If your computer appears under <strong>Found on this network</strong>, tap <strong>Pair</strong>, check that the code in the window that opens on your computer matches the one on your phone and choose <strong>Allow</strong>. Or scan the QR code in the Kumanda window. You can also scan the QR code with your phone&#x27;s camera to use Kumanda in the browser without installing an app.</li></ol>
-<h2 id="common-problems">Common problems</h2>
-<ul><li><strong>The phone can&#x27;t find the computer:</strong> check that both are on the same Wi-Fi network. Guest networks and some routers block devices from seeing each other. On Windows, Kumanda must be allowed through the firewall on private networks.</li><li><strong>The address changed:</strong> if you switch between Wi-Fi and cable, the app tries the other addresses from the QR code on its own. If it still can&#x27;t connect, scan the QR code again.</li><li><strong>Kumanda doesn&#x27;t open on Windows:</strong> send the <code>%APPDATA%\Kumanda\crash.log</code> file with your report.</li><li><strong>A new pairing code was generated:</strong> older codes stop working right away; scan the new QR code.</li></ul>
-<h2 id="contact">Contact</h2>
-<p>Report a problem or ask a question by opening an issue on <a href="https://github.com/duhanayan/kumanda-server/issues">GitHub</a>. Please include your operating system, the Kumanda version shown at the bottom of the window and what you were doing.</p></div>
+<h1 id="pomoc">Pomoc</h1>
+<h2 id="pierwsze-kroki">Pierwsze kroki</h2>
+<ol><li>Pobierz Kumanda na <strong>Windows</strong> lub <strong>macOS</strong> i uruchom.<ul><li><strong>Windows:</strong> rozpakuj plik zip i uruchom <code>Kumanda.exe</code>. Jeśli zobaczysz „System Windows ochronił ten komputer”, wybierz <strong>Więcej informacji → Uruchom mimo to</strong>. Jeśli zapora zapyta, wybierz <strong>Zezwalaj na dostęp</strong> dla <strong>Sieci prywatne</strong>.</li><li><strong>Mac:</strong> rozpakuj, przenieś <code>Kumanda.app</code> do folderu Aplikacje i przy pierwszym uruchomieniu kliknij go prawym przyciskiem myszy i wybierz <strong>Otwórz</strong>.</li></ul></li><li>Otwórz klienta League of Legends i zaloguj się.</li><li>Upewnij się, że telefon i komputer są w <strong>tej samej sieci Wi-Fi</strong>.</li><li>Otwórz aplikację na telefonie. Jeśli twój komputer pojawi się w sekcji <strong>Znaleziono w tej sieci</strong>, stuknij <strong>Sparuj</strong>, sprawdź, czy kod w oknie, które otworzy się na komputerze, jest taki sam jak na telefonie, i wybierz <strong>Zezwól</strong>. Możesz też zeskanować kod QR w oknie Kumanda. Kod QR możesz również zeskanować aparatem telefonu, aby korzystać z Kumanda w przeglądarce bez instalowania aplikacji.</li></ol>
+<h2 id="częste-problemy">Częste problemy</h2>
+<ul><li><strong>Telefon nie znajduje komputera:</strong> sprawdź, czy oba urządzenia są w tej samej sieci Wi-Fi. Sieci dla gości i niektóre routery blokują wzajemną widoczność urządzeń. W systemie Windows Kumanda musi mieć zezwolenie w zaporze dla sieci prywatnych.</li><li><strong>Zmienił się adres:</strong> jeśli przełączasz się między Wi-Fi a kablem, aplikacja sama próbuje innych adresów z kodu QR. Jeśli nadal nie może się połączyć, zeskanuj kod QR ponownie.</li><li><strong>Kumanda nie uruchamia się w systemie Windows:</strong> dołącz do zgłoszenia plik <code>%APPDATA%\Kumanda\crash.log</code>.</li><li><strong>Wygenerowano nowy kod parowania:</strong> starsze kody od razu przestają działać; zeskanuj nowy kod QR.</li></ul>
+<h2 id="kontakt">Kontakt</h2>
+<p>Zgłoś problem lub zadaj pytanie, otwierając zgłoszenie (issue) na <a href="https://github.com/duhanayan/kumanda-server/issues">GitHubie</a>. Podaj system operacyjny, wersję Kumanda widoczną na dole okna i opisz, co robiłeś lub robiłaś w tym momencie.</p>
 </main>
-<footer class="foot"><div class="in">
+<footer class="foot"><div class="wrap">
+<a class="brand" href="../pl/"><img src="../img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<nav><a href="privacy.html">Prywatność</a><a href="terms.html">Warunki korzystania</a><a href="support.html">Pomoc</a><a href="https://github.com/duhanayan/kumanda-server">GitHub</a></nav>
 <p lang="en" dir="ltr">Kumanda isn&#x27;t endorsed by Riot Games and doesn&#x27;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
-<nav><a href="privacy.html">Prywatność</a><a href="terms.html">Warunki korzystania</a><a href="support.html">Pomoc</a><a href="../code-signing.html" lang="en">Code signing</a><a href="https://github.com/duhanayan/kumanda-server">GitHub</a></nav>
 </div></footer>
 </div>
 <script>
 document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){
 try{localStorage.setItem('kumandaLang',a.getAttribute('data-lang'))}catch(e){}})});
+document.addEventListener('click',function(e){document.querySelectorAll('details.langmenu[open]').forEach(function(m){if(!m.contains(e.target))m.open=false})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.langmenu[open]').forEach(function(m){m.open=false;m.querySelector('summary').focus()})});
 </script>
 </body>
 </html>

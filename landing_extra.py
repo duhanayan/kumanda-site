@@ -1,0 +1,26 @@
+# Platform-specific download texts for the landing page (Android / phone visitors), per site folder.
+# play_small: first line of the "Google Play" badge while the app is not out yet.
+EXTRA = {
+    "en": ("Coming soon on", "Until then, use Kumanda in your phone's browser.", "Get the desktop app on your computer:"),
+    "tr": ("Yakında", "O zamana kadar Kumanda'yı telefonunun tarayıcısında kullan.", "Bilgisayar uygulamasını bilgisayarından indir:"),
+    "de": ("Demnächst bei", "Bis dahin nutzt du Kumanda im Browser deines Handys.", "Hol dir die Desktop-App auf deinem Computer:"),
+    "fr": ("Bientôt sur", "En attendant, utilisez Kumanda dans le navigateur de votre téléphone.", "Téléchargez l'application de bureau sur votre ordinateur :"),
+    "es": ("Próximamente en", "Mientras tanto, usa Kumanda en el navegador del móvil.", "Descarga la app de escritorio en tu ordenador:"),
+    "es-419": ("Próximamente en", "Mientras tanto, usa Kumanda en el navegador de tu celular.", "Descarga la app de escritorio en tu computadora:"),
+    "it": ("Presto su", "Nel frattempo usa Kumanda nel browser del telefono.", "Scarica l'app desktop sul tuo computer:"),
+    "pt-br": ("Em breve no", "Até lá, use o Kumanda no navegador do celular.", "Baixe o app para desktop no seu computador:"),
+    "pl": ("Wkrótce w", "Do tego czasu korzystaj z Kumandy w przeglądarce telefonu.", "Pobierz aplikację na komputer:"),
+    "ro": ("În curând pe", "Până atunci, folosește Kumanda în browserul telefonului.", "Descarcă aplicația desktop pe computer:"),
+    "hu": ("Hamarosan a", "Addig használd a Kumandát a telefonod böngészőjében.", "Töltsd le az asztali alkalmazást a számítógépedre:"),
+    "cs": ("Brzy na", "Do té doby používej Kumandu v prohlížeči telefonu.", "Stáhni si aplikaci do počítače:"),
+    "el": ("Σύντομα στο", "Μέχρι τότε, χρησιμοποίησε το Kumanda στον browser του κινητού.", "Κατέβασε την εφαρμογή στον υπολογιστή σου:"),
+    "ru": ("Скоро в", "А пока пользуйся Kumanda в браузере телефона.", "Скачай приложение на компьютер:"),
+    "ja": ("近日公開", "それまではスマホのブラウザでKumandaを使えます。", "PCでデスクトップアプリをダウンロード:"),
+    "ko": ("출시 예정", "그때까지는 휴대폰 브라우저에서 Kumanda를 사용하세요.", "컴퓨터에서 데스크톱 앱을 받으세요:"),
+    "zh-cn": ("即将登陆", "在此之前，可以在手机浏览器中使用 Kumanda。", "请在电脑上下载桌面应用："),
+    "zh-tw": ("即將登陸", "在此之前，可以在手機瀏覽器中使用 Kumanda。", "請在電腦上下載桌面應用程式："),
+    "th": ("เร็ว ๆ นี้บน", "ระหว่างนี้ใช้ Kumanda ผ่านเบราว์เซอร์ในมือถือได้เลย", "ดาวน์โหลดแอปเดสก์ท็อปบนคอมพิวเตอร์:"),
+    "vi": ("Sắp có trên", "Trong lúc chờ, hãy dùng Kumanda trên trình duyệt điện thoại.", "Tải ứng dụng máy tính trên máy tính của bạn:"),
+    "id": ("Segera di", "Sementara itu, pakai Kumanda di browser ponselmu.", "Unduh aplikasi desktop di komputermu:"),
+    "ar": ("قريبًا على", "حتى ذلك الحين، استخدم Kumanda في متصفح هاتفك.", "حمّل تطبيق سطح المكتب على حاسوبك:"),
+}

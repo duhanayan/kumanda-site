@@ -1,0 +1,21 @@
+# Support
+
+## Erste Schritte
+
+1. Lade Kumanda für **Windows** oder **macOS** herunter und öffne es.
+   - **Windows:** Entpacke die ZIP-Datei und starte `Kumanda.exe`. Wenn „Der Computer wurde durch Windows geschützt“ erscheint, wähle **Weitere Informationen → Trotzdem ausführen**. Wenn die Firewall nachfragt, wähle **Zugriff zulassen** für **Private Netzwerke**.
+   - **Mac:** Entpacke die Datei, verschiebe `Kumanda.app` in den Ordner „Programme“ und klicke beim ersten Start mit der rechten Maustaste darauf und wähle **Öffnen**.
+2. Öffne den League of Legends Client und melde dich an.
+3. Stelle sicher, dass dein Handy und dein Computer im **selben WLAN** sind.
+4. Öffne die Handy-App. Wenn dein Computer unter **In diesem Netzwerk gefunden** erscheint, tippe auf **Koppeln**, prüfe, ob der Code im Fenster, das sich auf deinem Computer öffnet, mit dem auf deinem Handy übereinstimmt, und wähle **Erlauben**. Oder scanne den QR-Code im Kumanda-Fenster. Du kannst den QR-Code auch mit der Kamera deines Handys scannen, um Kumanda ohne App-Installation im Browser zu nutzen.
+
+## Häufige Probleme
+
+- **Das Handy findet den Computer nicht:** Prüfe, ob beide im selben WLAN sind. Gastnetzwerke und manche Router verhindern, dass sich Geräte gegenseitig sehen. Unter Windows muss Kumanda in privaten Netzwerken durch die Firewall zugelassen sein.
+- **Die Adresse hat sich geändert:** Wenn du zwischen WLAN und Kabel wechselst, probiert die App selbstständig die anderen Adressen aus dem QR-Code. Wenn sie trotzdem keine Verbindung herstellen kann, scanne den QR-Code erneut.
+- **Kumanda öffnet sich unter Windows nicht:** Sende die Datei `%APPDATA%\Kumanda\crash.log` mit deiner Meldung.
+- **Ein neuer Kopplungscode wurde erstellt:** Ältere Codes funktionieren sofort nicht mehr; scanne den neuen QR-Code.
+
+## Kontakt
+
+Melde ein Problem oder stelle eine Frage, indem du ein Issue auf [GitHub](https://github.com/duhanayan/kumanda-server/issues) erstellst. Gib bitte dein Betriebssystem, die unten im Fenster angezeigte Kumanda-Version und an, was du gerade gemacht hast.

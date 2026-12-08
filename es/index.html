@@ -1,20 +1,28 @@
 <!doctype html>
-<html lang="es" dir="ltr">
+<html lang="es" dir="ltr" data-img="../img/">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kumanda</title>
-<meta name="description" content="Acepta partidas, elige campeón y ajusta tus runas desde el móvil. No hace falta estar delante del ordenador.">
-<meta name="theme-color" content="#0B1220">
-<meta property="og:title" content="Kumanda">
-<meta property="og:description" content="Acepta partidas, elige campeón y ajusta tus runas desde el móvil. No hace falta estar delante del ordenador.">
+<title>Kumanda: mando desde el móvil para League of Legends</title>
+<meta name="description" content="Acepta la partida, fija a tu campeón, elige un aspecto y ajusta tus runas desde el móvil. Gratis, sin anuncios y sin cuenta.">
+<meta name="theme-color" content="#070B15">
+<meta property="og:title" content="Kumanda: mando desde el móvil para League of Legends">
+<meta property="og:description" content="Acepta la partida, fija a tu campeón, elige un aspecto y ajusta tus runas desde el móvil. Gratis, sin anuncios y sin cuenta.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kumanda.site/img/og-icon.png">
 <link rel="icon" href="../img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<script>document.documentElement.className+=" js"</script>
+<script>
+(function(){var d=document.documentElement,n=navigator,ua=n.userAgent||'',
+p=((n.userAgentData&&n.userAgentData.platform)||n.platform||'').toLowerCase(),os='other';
+if(/android/i.test(ua))os='android';
+else if(/iphone|ipad|ipod/i.test(ua)||(/mac/.test(p)&&n.maxTouchPoints>1))os='ios';
+else if(/^win|windows/.test(p)||/windows/i.test(ua))os='win';
+else if(/mac/.test(p))os='mac';
+d.className+=' js os-'+os})();
+</script>
 <link rel="canonical" href="https://kumanda.site/es/">
 <link rel="alternate" hreflang="en" href="https://kumanda.site/">
 <link rel="alternate" hreflang="tr" href="https://kumanda.site/tr/">
@@ -41,57 +49,105 @@
 <link rel="alternate" hreflang="x-default" href="https://kumanda.site/">
 </head>
 <body>
-<div class="page">
-<header class="top">
-<a class="brand" href="../es/"><img src="../img/logo.svg" alt="" width="40" height="40"><span>KUMANDA</span></a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="../es/"><img src="../img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<nav><a href="#features">Funciones</a><a href="#how">Cómo funciona</a><a href="#safe">Seguridad</a><a href="#faq">Preguntas</a></nav>
 <details class="langmenu"><summary aria-label="Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg><span>Español (España)</span></summary><ul><li><a href="../" lang="en" hreflang="en" data-lang="">English</a></li><li><a href="../tr/" lang="tr" hreflang="tr" data-lang="tr">Türkçe</a></li><li><a href="../de/" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="../fr/" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="../es/" lang="es" hreflang="es" data-lang="es" aria-current="true">Español (España)</a></li><li><a href="../es-419/" lang="es-419" hreflang="es-419" data-lang="es-419">Español (Latinoamérica)</a></li><li><a href="../it/" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="../pt-br/" lang="pt-BR" hreflang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="../pl/" lang="pl" hreflang="pl" data-lang="pl">Polski</a></li><li><a href="../ro/" lang="ro" hreflang="ro" data-lang="ro">Română</a></li><li><a href="../hu/" lang="hu" hreflang="hu" data-lang="hu">Magyar</a></li><li><a href="../cs/" lang="cs" hreflang="cs" data-lang="cs">Čeština</a></li><li><a href="../el/" lang="el" hreflang="el" data-lang="el">Ελληνικά</a></li><li><a href="../ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a></li><li><a href="../ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></li><li><a href="../ko/" lang="ko" hreflang="ko" data-lang="ko">한국어</a></li><li><a href="../zh-cn/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-cn">简体中文</a></li><li><a href="../zh-tw/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-tw">繁體中文</a></li><li><a href="../th/" lang="th" hreflang="th" data-lang="th">ไทย</a></li><li><a href="../vi/" lang="vi" hreflang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="../id/" lang="id" hreflang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="../ar/" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li></ul></details>
-</header>
-<main class="hero">
+<a class="btn btn-gold btn-sm" href="#get">Consigue Kumanda</a>
+</div></header>
+<main>
+<section class="hero">
+<div class="art"></div><div class="shade"></div>
+<img class="emblem" src="../img/logo.svg" alt="">
+<div class="wrap">
 <div class="copy">
-<div>
-<h1>El mando en tu móvil<br><em>para tu cliente de League.</em></h1>
-<p class="lead">Acepta partidas, elige campeón y ajusta tus runas desde el móvil. No hace falta estar delante del ordenador.</p>
+<span class="eyebrow"><i>Mando desde el móvil para League of Legends</i></span>
+<h1>No te pierdas<br><em class="g">ninguna partida.</em></h1>
+<p class="lead">Acepta la partida, fija a tu campeón, elige un aspecto y ajusta tus runas <b>desde tu móvil</b>, estés donde estés en casa.</p>
+<div class="pair2" id="get">
+<div class="pick pc"><span class="lbl"><b><i class="n-d">1</i><i class="n-m">2</i></b>En tu ordenador</span><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip" data-show="win other"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.5L21 3.2v8.4h-9.6zM3 12.4h7.4v7L3 18.4zM11.4 12.4H21v8.4l-9.6-1.3z"/></svg>Descargar para Windows</a><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip" data-show="mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>Descargar para macOS</a><span class="pcfar" data-show="ios android">Descarga la app de escritorio en tu ordenador:<span><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span></span><span class="note" data-show="win other">También para <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span><span class="note" data-show="mac">También para <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a></span></div>
+<span class="plus" aria-hidden="true">+</span>
+<div class="pick ph"><span class="lbl"><b><i class="n-d">2</i><i class="n-m">1</i></b>En tu móvil</span><span class="s-qrwrap" data-show="win mac other ios"><a class="btn s-badge" href="https://apps.apple.com/app/id6844142869"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg><span class="two"><small>Descargar en el</small><b>App Store</b></span></a><span class="s-qr" tabindex="0" data-show="win mac other"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" role="img" aria-label="Código QR de Kumanda en el App Store"><path fill="#f3ead3" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#070b15" d="M2 2.5h7m2 0h5m1 0h6m1 0h7m-29 1h1m5 0h1m2 0h2m4 0h2m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m2 0h1m2 0h1m3 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h3m2 0h1m1 0h4m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m5 0h1m1 0h1m1 0h1m-22 1h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h4m1 0h1m2 0h1m-29 1h2m1 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h2m1 0h3m1 0h3m-28 1h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m4 0h3m3 0h2m-26 1h1m1 0h4m6 0h1m2 0h1m2 0h4m1 0h1m1 0h2m-28 1h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h6m-20 1h2m1 0h2m1 0h4m4 0h3m3 0h7m-29 1h1m1 0h4m1 0h2m1 0h4m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m-23 1h2m2 0h3m1 0h2m1 0h3m1 0h2m1 0h1m3 0h1m-26 1h2m1 0h1m1 0h6m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m-29 1h1m5 0h6m1 0h1m2 0h2m4 0h1m1 0h1m2 0h2m-27 1h1m1 0h2m3 0h2m2 0h1m1 0h1m1 0h2m1 0h4m3 0h2m-29 1h1m1 0h7m1 0h2m2 0h1m5 0h5m1 0h1m-19 1h1m1 0h1m1 0h2m5 0h2m3 0h1m1 0h3m-29 1h7m2 0h6m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h1m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h2m4 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h3m1 0h1m-29 1h1m5 0h1m5 0h2m2 0h2m1 0h3m5 0h1m-28 1h7m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m3 0h2m1 0h1"/></svg></span></span><span class="btn s-badge off" role="link" aria-disabled="true" data-show="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.6v16.8c0 .6.6.9 1.1.6l14.2-8.4c.5-.3.5-1 0-1.3L6.1 3c-.5-.3-1.1 0-1.1.6zM5.3 3.3l9.6 9.6M5.3 20.7l9.6-9.6"/></svg><span class="two"><small>Próximamente en</small><b>Google Play</b></span></span><span class="note" data-show="win mac other"><span class="qrhint">Escanea el código con tu iPhone.</span>Android, próximamente</span><span class="note" data-show="android">Mientras tanto, usa Kumanda en el navegador del móvil.</span></div>
 </div>
-<ol class="steps"><li><span class="mark"><span class="dia"><b>1</b></span><span class="bar"></span></span><span class="txt">Instala la aplicación de escritorio</span></li><li><span class="mark"><span class="dia"><b>2</b></span><span class="bar"></span></span><span class="txt">Escanea el código QR con la app del móvil</span></li><li><span class="mark"><span class="dia"><b>3</b></span></span><span class="txt">Juega</span></li></ol>
-<div class="dl">
-<div class="row">
-<a class="btn btn-gold" data-os="win" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.5L21 3.2v8.4h-9.6zM3 12.4h7.4v7L3 18.4zM11.4 12.4H21v8.4l-9.6-1.3z"/></svg>Descargar para Windows</a>
-<a class="btn btn-gold" data-os="mac" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>Descargar para macOS</a>
+<div class="trust"><span>Gratis</span><span>Sin anuncios</span><span>Sin cuenta</span><span>Código abierto</span></div>
 </div>
-<div class="row">
-<span class="btn btn-ghost" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>App Store</span>
-<span class="btn btn-ghost" role="link" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.6v16.8c0 .6.6.9 1.1.6l14.2-8.4c.5-.3.5-1 0-1.3L6.1 3c-.5-.3-1.1 0-1.1.6zM5.3 3.3l9.6 9.6M5.3 20.7l9.6-9.6"/></svg>Google Play</span>
+<div class="stage" data-scene="hero" role="img" aria-label="Kumanda en un móvil durante la selección de campeón" data-turn="Tu turno" data-selected="Seleccionado"></div>
 </div>
-<p class="sign" lang="en" dir="ltr">Windows code signing: free certificate from <a href="https://signpath.io">SignPath.io</a>, provided by <a href="https://signpath.org">SignPath Foundation</a> (application in progress). <a href="../code-signing.html">Code signing policy</a></p>
+</section>
+
+<section class="strip"><div class="wrap"><div class="it" data-reveal style="--d:0.00s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/></svg></span><span><b>Se queda en tu wifi</b><small>El móvil y el ordenador hablan directamente. Sin nube, sin rastreo.</small></span></div><div class="it" data-reveal style="--d:0.08s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v10H4zM9 20h6M12 16v4"/></svg></span><span><b>Solo menús</b><small>Nunca toca el juego en sí. Juego limpio, siempre.</small></span></div><div class="it" data-reveal style="--d:0.16s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span><b>Gratis, sin anuncios</b><small>Sin suscripción, sin cuenta, nada que comprar.</small></span></div><div class="it" data-reveal style="--d:0.24s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg></span><span><b>22 idiomas</b><small>Desde <bdi>English</bdi> y <bdi>Türkçe</bdi> hasta <bdi>日本語</bdi> y <bdi>العربية</bdi>.</small></span></div></div></section>
+
+<section class="sec" id="how"><div class="wrap">
+<div class="sec-head" data-reveal><span class="eyebrow"><i>Cómo funciona</i></span><h2>Listo en <em class="g">dos minutos</em></h2><p>Tres pasos rápidos y tu móvil se convierte en un mando. Gratis y sin cuentas.</p></div>
+<div class="steps"><div class="step" data-reveal>
+<div class="head"><div class="num"><b>1</b></div><h3>Instálala en tu ordenador</h3></div>
+<p>Una pequeña app gratuita que funciona junto a League. Windows 10/11 y macOS.</p>
+<div class="act"><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip" data-show="win other"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.5L21 3.2v8.4h-9.6zM3 12.4h7.4v7L3 18.4zM11.4 12.4H21v8.4l-9.6-1.3z"/></svg>Descargar para Windows</a><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip" data-show="mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>Descargar para macOS</a><span class="pcfar" data-show="ios android">Descarga la app de escritorio en tu ordenador:<span><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span></span><span class="sub" data-show="win other">También para <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span><span class="sub" data-show="mac">También para <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a></span></div>
+</div>
+<div class="step" data-reveal style="--d:.1s">
+<div class="head"><div class="num"><b>2</b></div><h3>Descarga la app del móvil</h3></div>
+<p>Gratis en iPhone. Funciona en 22 idiomas y no necesita cuenta.</p>
+<div class="act"><span class="s-qrwrap" data-show="win mac other ios"><a class="btn s-badge" href="https://apps.apple.com/app/id6844142869"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg><span class="two"><small>Descargar en el</small><b>App Store</b></span></a><span class="s-qr" tabindex="0" data-show="win mac other"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" role="img" aria-label="Código QR de Kumanda en el App Store"><path fill="#f3ead3" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#070b15" d="M2 2.5h7m2 0h5m1 0h6m1 0h7m-29 1h1m5 0h1m2 0h2m4 0h2m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m2 0h1m2 0h1m3 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h3m2 0h1m1 0h4m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m5 0h1m1 0h1m1 0h1m-22 1h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h4m1 0h1m2 0h1m-29 1h2m1 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h2m1 0h3m1 0h3m-28 1h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m4 0h3m3 0h2m-26 1h1m1 0h4m6 0h1m2 0h1m2 0h4m1 0h1m1 0h2m-28 1h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h6m-20 1h2m1 0h2m1 0h4m4 0h3m3 0h7m-29 1h1m1 0h4m1 0h2m1 0h4m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m-23 1h2m2 0h3m1 0h2m1 0h3m1 0h2m1 0h1m3 0h1m-26 1h2m1 0h1m1 0h6m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m-29 1h1m5 0h6m1 0h1m2 0h2m4 0h1m1 0h1m2 0h2m-27 1h1m1 0h2m3 0h2m2 0h1m1 0h1m1 0h2m1 0h4m3 0h2m-29 1h1m1 0h7m1 0h2m2 0h1m5 0h5m1 0h1m-19 1h1m1 0h1m1 0h2m5 0h2m3 0h1m1 0h3m-29 1h7m2 0h6m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h1m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h2m4 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h3m1 0h1m-29 1h1m5 0h1m5 0h2m2 0h2m1 0h3m5 0h1m-28 1h7m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m3 0h2m1 0h1"/></svg></span></span><span class="btn s-badge off" role="link" aria-disabled="true" data-show="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.6v16.8c0 .6.6.9 1.1.6l14.2-8.4c.5-.3.5-1 0-1.3L6.1 3c-.5-.3-1.1 0-1.1.6zM5.3 3.3l9.6 9.6M5.3 20.7l9.6-9.6"/></svg><span class="two"><small>Próximamente en</small><b>Google Play</b></span></span><span class="sub" data-show="win mac other"><span class="qrhint">Escanea el código con tu iPhone.</span>Android, próximamente</span><span class="sub" data-show="android">Mientras tanto, usa Kumanda en el navegador del móvil.</span></div>
+</div>
+<div class="step" data-reveal style="--d:.2s">
+<div class="head"><div class="num"><b>3</b></div><h3>Escanea y juega</h3></div>
+<p>Escanea el código QR de la ventana de Kumanda y juega desde el sofá.</p>
+<div class="act"><a class="btn btn-ghost" href="#features">Mira lo que hace<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><span class="sub">La vinculación tarda segundos</span></div>
+</div></div>
+</div></section>
+
+<section id="features"><div class="wrap">
+<div class="feat">
+<div class="txt" data-reveal><span class="eyebrow"><i>Partida encontrada</i></span><h2>Ve a por algo de picar.<br><em class="g">No pierdes tu sitio.</em></h2><p>Salta la partida, tu móvil se ilumina y tocas Aceptar. Se acabó correr al escritorio o comerte una penalización de cola.</p><ul><li>Acepta o rechaza desde cualquier lugar de casa</li><li>Temporizador de cola en directo en tu móvil</li><li>Aceptación automática opcional</li></ul></div>
+<div class="stage" data-reveal data-scene="ready" role="img" aria-label="Pantalla de partida encontrada con el botón Aceptar" data-turn="Tu turno" data-selected="Seleccionado"></div>
+</div>
+<div class="feat rev">
+<div class="txt" data-reveal><span class="eyebrow"><i>Selección de campeón</i></span><h2>Fija tu campeón<br><em class="g">desde el sofá.</em></h2><p>Marca, prohíbe y fija con la cuadrícula completa de campeones. Mira las elecciones y roles de tu equipo en tiempo real.</p><ul><li>Elige, prohíbe e intercambia con tu equipo</li><li>Hechizos de invocador y banquillo de ARAM</li><li>Chat de la sala en la selección de campeón</li></ul></div>
+<div class="stage" data-reveal data-scene="champ" role="img" aria-label="Selección de campeón en el móvil" data-turn="Tu turno" data-selected="Seleccionado"></div>
+</div>
+<div class="feat">
+<div class="txt" data-reveal><span class="eyebrow"><i>Aspectos y runas</i></span><h2>Luce bien,<br><em class="g">juega fino.</em></h2><p>Explora todos tus aspectos con ilustraciones grandes y aplica una página de runas recomendada con un toque o ajusta la tuya al detalle.</p><ul><li>Tus aspectos y cromas</li><li>Páginas de runas recomendadas</li><li>Editor de runas completo</li></ul></div>
+<div class="stage" data-reveal data-scene="skins" role="img" aria-label="Selector de aspectos con K/DA Ahri seleccionada" data-turn="Tu turno" data-selected="Seleccionado"></div>
+</div>
+<div class="sec-head" data-reveal style="margin-top:80px"><span class="eyebrow"><i>Y más</i></span><h2>Todo tu cliente, <em class="g">en el bolsillo</em></h2></div>
+<div class="grid4"><div class="mini" data-reveal style="--d:0.00s"><div class="shot" style="background-image:url(../img/app/06-analysis.jpg)"></div><h3>Analiza ambos equipos</h3><p>Rangos, tasas de victoria y maestría de los diez jugadores.</p></div><div class="mini" data-reveal style="--d:0.08s"><div class="shot" style="background-image:url(../img/app/07-auto-mode.jpg)"></div><h3>Modo automático</h3><p>Acepta, elige y prohíbe automáticamente según tus listas de prioridad.</p></div><div class="mini" data-reveal style="--d:0.16s"><div class="shot" style="background-image:url(../img/app/02-lobby.jpg)"></div><h3>Sala y cola</h3><p>Todas las colas, roles e invitaciones. Luego, Buscar partida.</p></div><div class="mini" data-reveal style="--d:0.24s"><div class="shot" style="background-image:url(../img/app/09-friends.jpg)"></div><h3>Amigos y chat</h3><p>Mira quién está en línea y chatea sin abrir el cliente.</p></div></div>
+</div></section>
+
+<section class="sec" id="safe"><div class="wrap">
+<div class="safe" data-reveal>
+<div class="shield" aria-hidden="true"><span class="d"></span><span class="d d2"></span><img src="../img/logo.svg" alt=""></div>
+<div><span class="eyebrow"><i>Seguro y justo</i></span><h2>Hecho para jugar <em class="g">según las reglas</em></h2><div class="checks"><div><b>Solo lo que podrías pulsar tú</b><small>Sala, cola, selección de campeón, runas, amigos. Nunca dentro de la partida.</small></div><div><b>Sin información oculta</b><small>Los nombres ocultos siguen ocultos. Sin esquivar partidas, sin temporizadores enemigos.</small></div><div><b>Tus datos se quedan en casa</b><small>Sin cuentas, analíticas ni anuncios. Todo se queda en tu wifi.</small></div><div><b>Código abierto</b><small>El código de la app de escritorio es público en GitHub y se compila directamente desde ahí.</small></div></div></div>
+</div>
+</div></section>
+
+<section class="cta">
+<div class="art"></div><div class="shade"></div>
+<div class="wrap" data-reveal>
+<h2>Tu próxima partida<br><em class="g">está en tu móvil.</em></h2>
+<p>Gratis en iPhone. App de escritorio para Windows y macOS.</p>
+<div class="pair2">
+<div class="pick pc"><span class="lbl"><b><i class="n-d">1</i><i class="n-m">2</i></b>En tu ordenador</span><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip" data-show="win other"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.6l7.4-1v7H3zM11.4 4.5L21 3.2v8.4h-9.6zM3 12.4h7.4v7L3 18.4zM11.4 12.4H21v8.4l-9.6-1.3z"/></svg>Descargar para Windows</a><a class="btn btn-gold dlwin" href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip" data-show="mac"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>Descargar para macOS</a><span class="pcfar" data-show="ios android">Descarga la app de escritorio en tu ordenador:<span><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a><a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span></span><span class="note" data-show="win other">También para <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-macos.zip">macOS</a></span><span class="note" data-show="mac">También para <a href="https://github.com/duhanayan/kumanda-server/releases/latest/download/Kumanda-windows.zip">Windows</a></span></div>
+<span class="plus" aria-hidden="true">+</span>
+<div class="pick ph"><span class="lbl"><b><i class="n-d">2</i><i class="n-m">1</i></b>En tu móvil</span><span class="s-qrwrap" data-show="win mac other ios"><a class="btn s-badge" href="https://apps.apple.com/app/id6844142869"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.4 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg><span class="two"><small>Descargar en el</small><b>App Store</b></span></a><span class="s-qr" tabindex="0" data-show="win mac other"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" role="img" aria-label="Código QR de Kumanda en el App Store"><path fill="#f3ead3" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#070b15" d="M2 2.5h7m2 0h5m1 0h6m1 0h7m-29 1h1m5 0h1m2 0h2m4 0h2m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h2m2 0h1m2 0h1m3 0h1m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h3m2 0h1m1 0h4m-21 1h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m5 0h1m1 0h1m1 0h1m-22 1h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h4m1 0h1m2 0h1m-29 1h2m1 0h1m1 0h2m1 0h2m2 0h3m1 0h1m1 0h2m1 0h3m1 0h3m-28 1h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h1m4 0h3m3 0h2m-26 1h1m1 0h4m6 0h1m2 0h1m2 0h4m1 0h1m1 0h2m-28 1h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h6m-20 1h2m1 0h2m1 0h4m4 0h3m3 0h7m-29 1h1m1 0h4m1 0h2m1 0h4m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m-23 1h2m2 0h3m1 0h2m1 0h3m1 0h2m1 0h1m3 0h1m-26 1h2m1 0h1m1 0h6m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m-29 1h1m5 0h6m1 0h1m2 0h2m4 0h1m1 0h1m2 0h2m-27 1h1m1 0h2m3 0h2m2 0h1m1 0h1m1 0h2m1 0h4m3 0h2m-29 1h1m1 0h7m1 0h2m2 0h1m5 0h5m1 0h1m-19 1h1m1 0h1m1 0h2m5 0h2m3 0h1m1 0h3m-29 1h7m2 0h6m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m-28 1h1m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m3 0h2m1 0h1m2 0h5m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h2m4 0h1m1 0h4m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3m2 0h3m1 0h1m-29 1h1m5 0h1m5 0h2m2 0h2m1 0h3m5 0h1m-28 1h7m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m3 0h2m1 0h1"/></svg></span></span><span class="btn s-badge off" role="link" aria-disabled="true" data-show="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.6v16.8c0 .6.6.9 1.1.6l14.2-8.4c.5-.3.5-1 0-1.3L6.1 3c-.5-.3-1.1 0-1.1.6zM5.3 3.3l9.6 9.6M5.3 20.7l9.6-9.6"/></svg><span class="two"><small>Próximamente en</small><b>Google Play</b></span></span><span class="note" data-show="win mac other"><span class="qrhint">Escanea el código con tu iPhone.</span>Android, próximamente</span><span class="note" data-show="android">Mientras tanto, usa Kumanda en el navegador del móvil.</span></div>
 </div>
 </div>
-<div class="phones">
-<img class="back" src="../img/ready-check.jpg" alt="Pantalla de partida encontrada en el móvil" width="560" height="1212">
-<img class="front" src="../img/champ-select.jpg" alt="Selección de campeón en el móvil" width="560" height="1212">
-</div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:110px"><div class="wrap">
+<div class="sec-head" data-reveal><span class="eyebrow"><i>Preguntas</i></span><h2>Preguntas frecuentes</h2></div>
+<div class="faq" data-reveal><details open><summary>¿Kumanda es gratis?</summary><p>Sí. Kumanda es gratis, sin anuncios, sin suscripción y sin cuenta.</p></details><details><summary>¿Me pueden banear por usarlo?</summary><p>Kumanda solo hace lo que tú mismo podrías hacer en el cliente de League y nunca toca el juego. No muestra información oculta ni da ventajas injustas.</p></details><details><summary>¿Mi ordenador tiene que estar encendido?</summary><p>Sí. Kumanda es un mando: el cliente de League se ejecuta en tu ordenador y tu móvil lo controla a través de tu wifi.</p></details><details><summary>¿El móvil y el ordenador tienen que estar en la misma red wifi?</summary><p>Sí. Se comunican directamente en tu red doméstica, así que nada pasa por internet.</p></details><details><summary>¿Funciona en Android?</summary><p>La app de Android llegará pronto. Mientras tanto, los móviles Android pueden usar Kumanda en el navegador: escanea con la cámara el código QR del navegador que aparece en la ventana de Kumanda.</p></details></div>
+</div></section>
 </main>
-<footer class="foot"><div class="in">
+<footer class="foot"><div class="wrap">
+<a class="brand" href="../es/"><img src="../img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<nav><a href="privacy.html">Privacidad</a><a href="terms.html">Condiciones de uso</a><a href="support.html">Soporte</a><a href="https://github.com/duhanayan/kumanda-server">GitHub</a></nav>
 <p lang="en" dir="ltr">Kumanda isn&#x27;t endorsed by Riot Games and doesn&#x27;t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
-<nav><a href="privacy.html">Privacidad</a><a href="terms.html">Condiciones de uso</a><a href="support.html">Soporte</a><a href="../code-signing.html" lang="en">Code signing</a><a href="https://github.com/duhanayan/kumanda-server">GitHub</a></nav>
 </div></footer>
-</div>
-<script>
-(function(){var w=document.querySelector('[data-os=win]'),m=document.querySelector('[data-os=mac]');if(!w||!m)return;
-var p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||'').toLowerCase();
-var os=/^win|windows/.test(p)?'win':(/mac/.test(p)&&!(navigator.maxTouchPoints>1))?'mac':null;
-if(!os)return;var main=os==='win'?w:m,other=os==='win'?m:w;
-other.classList.remove('btn-gold');other.classList.add('btn-ghost');
-main.parentNode.insertBefore(main,main.parentNode.firstChild)})();
-</script><script>
-(function(){var dl=document.querySelector('.dl');if(!dl)return;
-function fit(){dl.classList.remove('stack');
-var over=[].some.call(dl.querySelectorAll('.btn'),function(b){return b.scrollWidth>b.clientWidth+1});
-if(over)dl.classList.add('stack')}
-fit();if(document.fonts)document.fonts.ready.then(fit);
-var t;addEventListener('resize',function(){cancelAnimationFrame(t);t=requestAnimationFrame(fit)})})();
-</script><script>
+<script src="../site.js" defer></script><script>
 document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){
 try{localStorage.setItem('kumandaLang',a.getAttribute('data-lang'))}catch(e){}})});
+document.addEventListener('click',function(e){document.querySelectorAll('details.langmenu[open]').forEach(function(m){if(!m.contains(e.target))m.open=false})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.langmenu[open]').forEach(function(m){m.open=false;m.querySelector('summary').focus()})});
 </script>
 </body>
 </html>

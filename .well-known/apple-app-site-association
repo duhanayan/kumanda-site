@@ -1,0 +1,31 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "Q6W9UH774Z.com.duhanayan.kumanda"
+        ],
+        "components": [
+          {
+            "/": "/pair",
+            "comment": "pairing QR code"
+          },
+          {
+            "/": "/pair/",
+            "comment": "pairing QR code"
+          },
+          {
+            "/": "/pair.html",
+            "comment": "pairing QR code"
+          }
+        ],
+        "appID": "Q6W9UH774Z.com.duhanayan.kumanda",
+        "paths": [
+          "/pair",
+          "/pair/",
+          "/pair.html"
+        ]
+      }
+    ]
+  }
+}

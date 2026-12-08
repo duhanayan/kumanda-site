@@ -1,0 +1,21 @@
+# Soporte
+
+## Primeros pasos
+
+1. Descarga Kumanda para **Windows** o **macOS** y ábrelo.
+   - **Windows:** extrae el zip y ejecuta `Kumanda.exe`. Si ves "Windows protegió su PC", elige **Más información → Ejecutar de todas formas**. Si el firewall te pregunta, elige **Permitir acceso** para **Redes privadas**.
+   - **Mac:** descomprímelo, mueve `Kumanda.app` a Aplicaciones y, la primera vez que lo abras, haz clic derecho sobre él y elige **Abrir**.
+2. Abre el cliente de League of Legends e inicia sesión.
+3. Asegúrate de que tu celular y tu computadora estén en la **misma red Wi-Fi**.
+4. Abre la app para celular. Si tu computadora aparece en **Encontrada en esta red**, toca **Vincular**, comprueba que el código de la ventana que se abre en tu computadora coincida con el de tu celular y elige **Permitir**. También puedes escanear el código QR de la ventana de Kumanda. O escanea el código QR con la cámara de tu celular para usar Kumanda en el navegador sin instalar ninguna app.
+
+## Problemas comunes
+
+- **El celular no encuentra la computadora:** comprueba que ambos estén en la misma red Wi-Fi. Las redes de invitados y algunos routers impiden que los dispositivos se vean entre sí. En Windows, Kumanda debe estar permitido en el firewall para redes privadas.
+- **La dirección cambió:** si cambias entre Wi-Fi y cable, la app prueba por sí sola las otras direcciones del código QR. Si aun así no se conecta, vuelve a escanear el código QR.
+- **Kumanda no abre en Windows:** envía el archivo `%APPDATA%\Kumanda\crash.log` junto con tu reporte.
+- **Se generó un nuevo código de vinculación:** los códigos anteriores dejan de funcionar de inmediato; escanea el nuevo código QR.
+
+## Contacto
+
+Reporta un problema o haz una pregunta abriendo un issue en [GitHub](https://github.com/duhanayan/kumanda-server/issues). Incluye tu sistema operativo, la versión de Kumanda que aparece en la parte inferior de la ventana y lo que estabas haciendo.

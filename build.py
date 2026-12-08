@@ -6,10 +6,12 @@ are meant to be committed (GitHub Pages serves them as they are).
 """
 
 import html
+import json
 import re
 from pathlib import Path
 
 from i18n import EN_ONLY, LANGS
+from landing_extra import EXTRA
 
 ROOT = Path(__file__).resolve().parent
 
@@ -21,9 +23,19 @@ RELEASES = "https://github.com/duhanayan/kumanda-server/releases/latest/download
 WINDOWS_URL = f"{RELEASES}/Kumanda-windows.zip"
 MAC_URL = f"{RELEASES}/Kumanda-macos.zip"
 # Store listings: set to the store URL once the app is live; None shows a "coming soon" button.
-APP_STORE_URL = None
+APP_STORE_URL = "https://apps.apple.com/app/id6844142869"
 PLAY_STORE_URL = None
 GITHUB_URL = "https://github.com/duhanayan/kumanda-server"
+
+# Pairing link in the desktop app's QR code: https://kumanda.site/pair#v=1&hosts=...&key=...
+# With the app installed, iOS (Universal Link) and Android (App Link) open it directly; otherwise
+# /pair.html loads and offers the stores. The details sit after "#", so they never reach the server.
+APPLE_APP_ID = "Q6W9UH774Z.com.duhanayan.kumanda"
+ANDROID_PACKAGE = "com.duhanayan.kumanda"
+# SHA-256 fingerprints of the Android app signing certificate (Play Console → App integrity).
+# Empty until the Play listing exists: no assetlinks.json is written, so Android falls back to
+# the page, which hands the link to the app through an intent:// URL.
+ANDROID_CERT_SHA256 = []
 
 # Riot's required legal notice, kept in its original English wording on every page.
 RIOT_NOTICE = (
@@ -66,32 +78,24 @@ for(var i=0;i<ls.length;i++){var p=pick(ls[i]);if(p===null)continue;if(p!=='en')
 }catch(e){}})();
 </script>"""
 
-# Download buttons sit two per row at equal width; when any label would not fit on one line,
-# every button goes full width (one per row) so they all stay the same size.
-FIT_JS = """<script>
-(function(){var dl=document.querySelector('.dl');if(!dl)return;
-function fit(){dl.classList.remove('stack');
-var over=[].some.call(dl.querySelectorAll('.btn'),function(b){return b.scrollWidth>b.clientWidth+1});
-if(over)dl.classList.add('stack')}
-fit();if(document.fonts)document.fonts.ready.then(fit);
-var t;addEventListener('resize',function(){cancelAnimationFrame(t);t=requestAnimationFrame(fit)})})();
-</script>"""
-
-# On a Windows or Mac computer, that system's download comes first and stays gold; the other one
-# turns into a plain button. Phones, tablets (iPadOS reports itself as a Mac, so touch is checked),
-# Linux and visitors without JavaScript keep both gold.
-OS_JS = """<script>
-(function(){var w=document.querySelector('[data-os=win]'),m=document.querySelector('[data-os=mac]');if(!w||!m)return;
-var p=((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||'').toLowerCase();
-var os=/^win|windows/.test(p)?'win':(/mac/.test(p)&&!(navigator.maxTouchPoints>1))?'mac':null;
-if(!os)return;var main=os==='win'?w:m,other=os==='win'?m:w;
-other.classList.remove('btn-gold');other.classList.add('btn-ghost');
-main.parentNode.insertBefore(main,main.parentNode.firstChild)})();
+# Runs in <head> before anything is drawn: marks JavaScript as available and the visitor's system
+# (os-win / os-mac / os-ios / os-android / os-other), so only the matching downloads show.
+# iPadOS reports itself as a Mac, so touch support tells the two apart.
+PLATFORM_JS = """<script>
+(function(){var d=document.documentElement,n=navigator,ua=n.userAgent||'',
+p=((n.userAgentData&&n.userAgentData.platform)||n.platform||'').toLowerCase(),os='other';
+if(/android/i.test(ua))os='android';
+else if(/iphone|ipad|ipod/i.test(ua)||(/mac/.test(p)&&n.maxTouchPoints>1))os='ios';
+else if(/^win|windows/.test(p)||/windows/i.test(ua))os='win';
+else if(/mac/.test(p))os='mac';
+d.className+=' js os-'+os})();
 </script>"""
 
 REMEMBER_JS = """<script>
 document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(){
 try{localStorage.setItem('kumandaLang',a.getAttribute('data-lang'))}catch(e){}})});
+document.addEventListener('click',function(e){document.querySelectorAll('details.langmenu[open]').forEach(function(m){if(!m.contains(e.target))m.open=false})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.langmenu[open]').forEach(function(m){m.open=false;m.querySelector('summary').focus()})});
 </script>"""
 
 
@@ -103,15 +107,15 @@ def prefix_for(path):
     return "" if path == "" else "../"
 
 
-def head(t, title, desc, pre, lang_alts=""):
+def head(t, title, desc, pre, lang_alts="", html_attrs=""):
     return f"""<!doctype html>
-<html lang="{t['code']}" dir="{t.get('dir', 'ltr')}">
+<html lang="{t['code']}" dir="{t.get('dir', 'ltr')}"{html_attrs}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#070B15">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
@@ -120,7 +124,7 @@ def head(t, title, desc, pre, lang_alts=""):
 <link rel="apple-touch-icon" href="{pre}img/apple-touch-icon.png">
 <link rel="preload" href="{pre}fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}style.css">
-<script>document.documentElement.className+=" js"</script>
+{PLATFORM_JS}
 {lang_alts}</head>"""
 
 
@@ -142,18 +146,31 @@ def lang_menu(current, pre, page=""):
             f'<span>{esc(current["name"])}</span></summary><ul>{"".join(items)}</ul></details>')
 
 
-def header(t, pre, page=""):
+def header(t, pre, page="", L=None):
+    """Top bar. On the landing page (L given) it links to the page sections; elsewhere just home."""
     home = pre + (t["path"] + "/" if t["path"] else "")
-    return f"""<header class="top">
-<a class="brand" href="{home or './'}"><img src="{pre}img/logo.svg" alt="" width="40" height="40"><span>KUMANDA</span></a>
+    home = home or "./"
+    on_landing = L is not None
+    L = L or landing_copy(t)
+    links = ""
+    if on_landing:
+        links = (f'<nav><a href="#features">{esc(L["nav_features"])}</a><a href="#how">{esc(L["nav_how"])}</a>'
+                 f'<a href="#safe">{esc(L["nav_safe"])}</a><a href="#faq">{esc(L["nav_faq"])}</a></nav>')
+    get = "#get" if on_landing else home + "#get"
+    return f"""<header class="nav"><div class="wrap">
+<a class="brand" href="{home}"><img src="{pre}img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+{links}
 {lang_menu(t, pre, page)}
-</header>"""
+<a class="btn btn-gold btn-sm" href="{get}">{esc(L["get"])}</a>
+</div></header>"""
 
 
 def footer(t, pre):
-    return f"""<footer class="foot"><div class="in">
+    home = pre + (t["path"] + "/" if t["path"] else "")
+    return f"""<footer class="foot"><div class="wrap">
+<a class="brand" href="{home or './'}"><img src="{pre}img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<nav><a href="privacy.html">{esc(t['privacy'])}</a><a href="terms.html">{esc(t['terms'])}</a><a href="support.html">{esc(t['support'])}</a><a href="{GITHUB_URL}">GitHub</a></nav>
 <p lang="en" dir="ltr">{esc(RIOT_NOTICE)}</p>
-<nav><a href="privacy.html">{esc(t['privacy'])}</a><a href="terms.html">{esc(t['terms'])}</a><a href="support.html">{esc(t['support'])}</a><a href="{pre}code-signing.html" lang="en">Code signing</a><a href="{GITHUB_URL}">GitHub</a></nav>
 </div></footer>"""
 
 
@@ -173,46 +190,202 @@ def alternates():
     return "\n".join(out) + "\n"
 
 
+_COPY = {}
+
+
+def landing_copy(t):
+    """Landing-page texts for a language (content/landing/<folder>.json, English as fallback)."""
+    key = t["path"] or "en"
+    if key not in _COPY:
+        en = json.loads((ROOT / "content" / "landing" / "en.json").read_text(encoding="utf-8"))
+        f = ROOT / "content" / "landing" / f"{key}.json"
+        d = dict(en)
+        if f.exists():
+            d.update(json.loads(f.read_text(encoding="utf-8")))
+        d["play_small"], d["android_browser"], d["pc_far"] = EXTRA.get(key, EXTRA["en"])
+        _COPY[key] = d
+    return _COPY[key]
+
+
+def md(s):
+    """Copy markup: **bold**, *gold highlight*, \n line break."""
+    s = esc(s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"\*([^*]+)\*", r'<em class="g">\1</em>', s)
+    return s.replace("\n", "<br>")
+
+
+def bdi(s):
+    """Escape, isolating the native language names so mixed scripts keep their order."""
+    s = esc(s)
+    for name in ("العربية", "日本語", "English", "Türkçe"):
+        s = s.replace(name, f"<bdi>{name}</bdi>")
+    return s
+
+
+def eyebrow(text):
+    return f'<span class="eyebrow"><i>{esc(text)}</i></span>'
+
+
+ICON_ARROW_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'
+STRIP_ICONS = {
+    "wifi": '<path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1"/>',
+    "menus": '<path d="M4 6h16v10H4zM9 20h6M12 16v4"/>',
+    "free": '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+    "lang": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/>',
+}
+
+
+def qr_svg(L):
+    svg = (ROOT / "img" / "qr-appstore.svg").read_text(encoding="utf-8").strip()
+    return svg.replace('class="segno"', f'role="img" aria-label="{esc(L["qr_alt"])}"', 1)
+
+
+def pc_block(t, L, pre, note_cls):
+    """Desktop download for the visitor's system; phones get links to use on the computer instead."""
+    win = f'<a class="btn btn-gold dlwin" href="{WINDOWS_URL}" data-show="win other">{ICON_WINDOWS}{esc(t["win"])}</a>'
+    mac = f'<a class="btn btn-gold dlwin" href="{MAC_URL}" data-show="mac">{ICON_APPLE}{esc(t["mac"])}</a>'
+    far = (f'<span class="pcfar" data-show="ios android">{esc(L["pc_far"])}'
+           f'<span><a href="{WINDOWS_URL}">Windows</a><a href="{MAC_URL}">macOS</a></span></span>')
+    also_mac = L["also_for"].replace("{os}", f'<a href="{MAC_URL}">macOS</a>')
+    also_win = L["also_for"].replace("{os}", f'<a href="{WINDOWS_URL}">Windows</a>')
+    note = (f'<span class="{note_cls}" data-show="win other">{esc_keep(also_mac)}</span>'
+            f'<span class="{note_cls}" data-show="mac">{esc_keep(also_win)}</span>')
+    return win + mac + far + note
+
+
+def esc_keep(s):
+    """Escape a text that already contains one trusted <a> tag."""
+    parts = re.split(r"(<a [^>]+>[^<]*</a>)", s)
+    return "".join(p if p.startswith("<a ") else esc(p) for p in parts)
+
+
+def phone_block(t, L, note_cls):
+    badge = (f'<a class="btn s-badge" href="{APP_STORE_URL}">{ICON_APPLE}'
+             f'<span class="two"><small>{esc(L["store_small"])}</small><b>App Store</b></span></a>')
+    ios = f'<span class="s-qrwrap" data-show="win mac other ios">{badge}<span class="s-qr" tabindex="0" data-show="win mac other">{qr_svg(L)}</span></span>'
+    if PLAY_STORE_URL:
+        play = (f'<a class="btn s-badge" href="{PLAY_STORE_URL}" data-show="android">{ICON_PLAY}'
+                f'<span class="two"><small>Get it on</small><b>Google Play</b></span></a>')
+        notes = ""
+    else:
+        play = (f'<span class="btn s-badge off" role="link" aria-disabled="true" data-show="android">{ICON_PLAY}'
+                f'<span class="two"><small>{esc(L["play_small"])}</small><b>Google Play</b></span></span>')
+        notes = (f'<span class="{note_cls}" data-show="win mac other"><span class="qrhint">{esc(L["qr_hint"])}</span>{esc(L["android_soon"])}</span>'
+                 f'<span class="{note_cls}" data-show="android">{esc(L["android_browser"])}</span>')
+    return ios + play + notes
+
+
+def pair(t, L, pre, id_=""):
+    ida = f' id="{id_}"' if id_ else ""
+    return f"""<div class="pair2"{ida}>
+<div class="pick pc"><span class="lbl"><b><i class="n-d">1</i><i class="n-m">2</i></b>{esc(L["on_pc"])}</span>{pc_block(t, L, pre, "note")}</div>
+<span class="plus" aria-hidden="true">+</span>
+<div class="pick ph"><span class="lbl"><b><i class="n-d">2</i><i class="n-m">1</i></b>{esc(L["on_phone"])}</span>{phone_block(t, L, "note")}</div>
+</div>"""
+
+
+def scene(name, L, label_key):
+    return (f'<div class="stage" data-scene="{name}" role="img" aria-label="{esc(L[label_key])}" '
+            f'data-turn="{esc(L["tag_turn"])}" data-selected="{esc(L["tag_selected"])}"></div>')
+
+
 def landing(t):
     pre = prefix_for(t["path"])
-    steps = []
-    for i, key in enumerate(("s1", "s2", "s3"), 1):
-        bar = '<span class="bar"></span>' if i < 3 else ""
-        steps.append(f'<li><span class="mark"><span class="dia"><b>{i}</b></span>{bar}</span>'
-                     f'<span class="txt">{esc(t[key])}</span></li>')
+    L = landing_copy(t)
     canonical = f'<link rel="canonical" href="{SITE_URL}/{t["path"] + "/" if t["path"] else ""}">\n' if SITE_URL else ""
     redirect = redirect_js(t, "")
-    return f"""{head(t, "Kumanda", t['lead'], pre, canonical + alternates())}
+    strip = "".join(
+        f'<div class="it" data-reveal style="--d:{i * .08:.2f}s"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">{STRIP_ICONS[k]}</svg></span>'
+        f'<span><b>{esc(L["s_" + k + "_t"])}</b><small>{bdi(L["s_" + k + "_d"])}</small></span></div>'
+        for i, k in enumerate(("wifi", "menus", "free", "lang")))
+    steps = f"""<div class="step" data-reveal>
+<div class="head"><div class="num"><b>1</b></div><h3>{esc(L["st1_t"])}</h3></div>
+<p>{esc(L["st1_p"])}</p>
+<div class="act">{pc_block(t, L, pre, "sub")}</div>
+</div>
+<div class="step" data-reveal style="--d:.1s">
+<div class="head"><div class="num"><b>2</b></div><h3>{esc(L["st2_t"])}</h3></div>
+<p>{esc(L["st2_p"])}</p>
+<div class="act">{phone_block(t, L, "sub")}</div>
+</div>
+<div class="step" data-reveal style="--d:.2s">
+<div class="head"><div class="num"><b>3</b></div><h3>{esc(L["st3_t"])}</h3></div>
+<p>{esc(L["st3_p"])}</p>
+<div class="act"><a class="btn btn-ghost" href="#features">{esc(L["st3_btn"])}{ICON_ARROW_DOWN}</a><span class="sub">{esc(L["st3_sub"])}</span></div>
+</div>"""
+
+    def feat(n, name, rev=False):
+        lis = "".join(f"<li>{esc(L[f'f{n}_l{i}'])}</li>" for i in (1, 2, 3))
+        return f"""<div class="feat{' rev' if rev else ''}">
+<div class="txt" data-reveal>{eyebrow(L[f"f{n}_eb"])}<h2>{md(L[f"f{n}_h"])}</h2><p>{esc(L[f"f{n}_p"])}</p><ul>{lis}</ul></div>
+{scene(name, L, "stage_" + name).replace('class="stage"', 'class="stage" data-reveal')}
+</div>"""
+
+    minis = "".join(
+        f'<div class="mini" data-reveal style="--d:{(i - 1) * .08:.2f}s"><div class="shot" style="background-image:url({pre}img/app/{img})"></div>'
+        f'<h3>{esc(L[f"m{i}_t"])}</h3><p>{esc(L[f"m{i}_p"])}</p></div>'
+        for i, img in enumerate(("06-analysis.jpg", "07-auto-mode.jpg", "02-lobby.jpg", "09-friends.jpg"), 1))
+    checks = "".join(f'<div><b>{esc(L[f"c{i}_t"])}</b><small>{esc(L[f"c{i}_p"])}</small></div>' for i in (1, 2, 3, 4))
+    faq = "".join(f'<details{" open" if i == 1 else ""}><summary>{esc(L[f"q{i}"])}</summary><p>{esc(L[f"a{i}"])}</p></details>'
+                  for i in range(1, 6))
+    return f"""{head(t, L['meta_title'], L['meta_desc'], pre, canonical + alternates(), f' data-img="{pre}img/"')}
 <body>
-<div class="page">
-{header(t, pre)}
-<main class="hero">
+{header(t, pre, "", L)}
+<main>
+<section class="hero">
+<div class="art"></div><div class="shade"></div>
+<img class="emblem" src="{pre}img/logo.svg" alt="">
+<div class="wrap">
 <div class="copy">
-<div>
-<h1>{esc(t['h1a'])}<br><em>{esc(t['h1b'])}</em></h1>
-<p class="lead">{esc(t['lead'])}</p>
+{eyebrow(L["eyebrow"])}
+<h1>{md(L["h1"])}</h1>
+<p class="lead">{md(L["lead"])}</p>
+{pair(t, L, pre, "get")}
+<div class="trust"><span>{esc(L["t_free"])}</span><span>{esc(L["t_noads"])}</span><span>{esc(L["t_noaccount"])}</span><span>{esc(L["t_open"])}</span></div>
 </div>
-<ol class="steps">{''.join(steps)}</ol>
-<div class="dl">
-<div class="row">
-<a class="btn btn-gold" data-os="win" href="{WINDOWS_URL}">{ICON_WINDOWS}{esc(t['win'])}</a>
-<a class="btn btn-gold" data-os="mac" href="{MAC_URL}">{ICON_APPLE}{esc(t['mac'])}</a>
+{scene("hero", L, "stage_hero")}
 </div>
-<div class="row">
-{store_button(APP_STORE_URL, ICON_APPLE, 'App Store', t['soon'])}
-{store_button(PLAY_STORE_URL, ICON_PLAY, 'Google Play', t['soon'])}
+</section>
+
+<section class="strip"><div class="wrap">{strip}</div></section>
+
+<section class="sec" id="how"><div class="wrap">
+<div class="sec-head" data-reveal>{eyebrow(L["how_eb"])}<h2>{md(L["how_h"])}</h2><p>{esc(L["how_p"])}</p></div>
+<div class="steps">{steps}</div>
+</div></section>
+
+<section id="features"><div class="wrap">
+{feat(1, "ready")}
+{feat(2, "champ", True)}
+{feat(3, "skins")}
+<div class="sec-head" data-reveal style="margin-top:80px">{eyebrow(L["more_eb"])}<h2>{md(L["more_h"])}</h2></div>
+<div class="grid4">{minis}</div>
+</div></section>
+
+<section class="sec" id="safe"><div class="wrap">
+<div class="safe" data-reveal>
+<div class="shield" aria-hidden="true"><span class="d"></span><span class="d d2"></span><img src="{pre}img/logo.svg" alt=""></div>
+<div>{eyebrow(L["safe_eb"])}<h2>{md(L["safe_h"])}</h2><div class="checks">{checks}</div></div>
 </div>
-<p class="sign" lang="en" dir="ltr">Windows code signing: free certificate from <a href="https://signpath.io">SignPath.io</a>, provided by <a href="https://signpath.org">SignPath Foundation</a> (application in progress). <a href="{pre}code-signing.html">Code signing policy</a></p>
+</div></section>
+
+<section class="cta">
+<div class="art"></div><div class="shade"></div>
+<div class="wrap" data-reveal>
+<h2>{md(L["cta_h"])}</h2>
+<p>{esc(L["cta_p"])}</p>
+{pair(t, L, pre)}
 </div>
-</div>
-<div class="phones">
-<img class="back" src="{pre}img/ready-check.jpg" alt="{esc(t['alt_ready'])}" width="560" height="1212">
-<img class="front" src="{pre}img/champ-select.jpg" alt="{esc(t['alt_champ'])}" width="560" height="1212">
-</div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:110px"><div class="wrap">
+<div class="sec-head" data-reveal>{eyebrow(L["faq_eb"])}<h2>{md(L["faq_h"])}</h2></div>
+<div class="faq" data-reveal>{faq}</div>
+</div></section>
 </main>
 {footer(t, pre)}
-</div>
-{redirect}{OS_JS}{FIT_JS}{REMEMBER_JS}
+{redirect}<script src="{pre}site.js" defer></script>{REMEMBER_JS}
 </body>
 </html>
 """
@@ -314,8 +487,12 @@ def legal_markdown(kind, lang_code):
 def legal(kind, t):
     pre = prefix_for(t["path"])
     page = f"{kind}.html"
-    content_lang, md = legal_markdown(kind, t["code"])
-    body = markdown(md)
+    own = ROOT / "content" / "legal" / (t["path"] or "en") / f"{kind}.md"
+    if t["code"] not in ("en", "tr") and own.exists():
+        content_lang, md = t["code"].split("-")[0], own.read_text(encoding="utf-8")
+    else:
+        content_lang, md = legal_markdown(kind, t["code"])
+    body = markdown(md).replace(f'href="../{kind}.html"', f'href="../{kind}.html" hreflang="en" data-lang=""')
     note = ""
     if content_lang != t["code"].split("-")[0] and t["code"] != "en":
         note = f'<p class="en-only">{esc(EN_ONLY[t["code"]])}</p>\n'
@@ -323,7 +500,7 @@ def legal(kind, t):
     title = f'{t[kind]} — Kumanda'
     html_page = f"""{head(t, title, title, pre)}
 <body>
-<div class="page">
+<div class="page-sub">
 {header(t, pre, page)}
 <main class="doc">
 {note}{body}
@@ -338,25 +515,93 @@ def legal(kind, t):
     out.write_text(html_page, encoding="utf-8")
 
 
-def code_signing():
-    """English-only code signing policy page at the site root (linked from every language)."""
+# The pairing page reads the details from the fragment, drops them from the address bar and
+# history, then: Android hands them to the app (intent:// with a fallback to this page without
+# details); every system offers "Open Kumanda" (kumanda://pair?...) for app versions that don't
+# know the https link yet. The texts follow the language chosen on the site or the browser's.
+PAIR_JS = """<script>
+(function(){
+var T=%(texts)s,sup=Object.keys(T);
+function pick(t){t=(t||'').toLowerCase();
+if(t.indexOf('zh')===0)return /(tw|hk|mo|hant)/.test(t)?'zh-tw':'zh-cn';
+if(t.indexOf('es')===0)return(t==='es'||t==='es-es')?'es':'es-419';
+if(t.indexOf('pt')===0)return'pt-br';
+var b=t.split('-')[0];return sup.indexOf(b)>=0?b:null}
+var lang=null;try{lang=localStorage.getItem('kumandaLang')}catch(e){}
+if(lang===null||!T[lang||'en']){lang='en';var ls=navigator.languages||[navigator.language];
+for(var i=0;i<ls.length;i++){var p=pick(ls[i]);if(p!==null){lang=p;break}}}
+var t=T[lang||'en']||T.en;
+document.documentElement.lang=t.code;document.documentElement.dir=t.dir;
+document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t[el.getAttribute('data-t')]});
+var q=location.hash.replace(/^#/,'');
+if(q)try{history.replaceState(null,'',location.pathname)}catch(e){}
+var open=document.getElementById('open');
+if(!/(^|&)key=/.test(q)){open.hidden=true;return}
+open.href='kumanda://pair?'+q;
+var ua=navigator.userAgent||'';
+var app=document.querySelector('[data-store=app]'),play=document.querySelector('[data-store=play]');
+if(/Android/i.test(ua)){play.parentNode.insertBefore(play,app);
+location.replace('intent://pair?'+q+'#Intent;scheme=kumanda;package=%(pkg)s;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname)+';end')}
+})();
+</script>"""
+
+
+def pair_page():
+    """Root /pair.html: landing spot of the desktop app's pairing QR when the phone app is missing."""
     t = LANGS[0]
-    title = "Code signing policy — Kumanda"
-    body = markdown((ROOT / "content" / "code-signing.md").read_text(encoding="utf-8"))
-    html_page = f"""{head(t, title, title, "")}
+    texts = {}
+    for x in LANGS:
+        texts[x["path"] or "en"] = {"code": x["code"], "dir": x.get("dir", "ltr"), "h": x["pair_h"], "p": x["pair_p"],
+                                    "open": x["pair_open"], "soon": x["soon"]}
+    import json
+    js = PAIR_JS % {"texts": json.dumps(texts, ensure_ascii=False), "pkg": ANDROID_PACKAGE}
+    app = store_button(APP_STORE_URL, ICON_APPLE, "App Store", t["soon"]).replace("btn-ghost", "btn-gold").replace('<a ', '<a data-store="app" ', 1).replace('<span ', '<span data-store="app" ', 1)
+    play = store_button(PLAY_STORE_URL, ICON_PLAY, "Google Play", t["soon"]).replace('<a ', '<a data-store="play" ', 1).replace('<span ', '<span data-store="play" ', 1)
+    page = f"""{head(t, "Kumanda", t['pair_p'], "").replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)}
 <body>
-<div class="page">
-{header(t, "")}
-<main class="doc">
-{body}
+<div class="page-sub">
+<header class="nav"><div class="wrap">
+<a class="brand" href="./"><img src="img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+</div></header>
+<main class="doc pair">
+<h1 data-t="h">{esc(t['pair_h'])}</h1>
+<p class="lead" data-t="p">{esc(t['pair_p'])}</p>
+<div class="dl">
+<div class="row">{app}{play}</div>
+<div class="row one"><a id="open" class="btn btn-ghost" href="kumanda://pair" data-t="open">{esc(t['pair_open'])}</a></div>
+</div>
 </main>
 {footer(t, "")}
 </div>
-{REMEMBER_JS}
+{js}
 </body>
 </html>
 """
-    (ROOT / "code-signing.html").write_text(html_page, encoding="utf-8")
+    (ROOT / "pair.html").write_text(page, encoding="utf-8")
+
+
+def well_known():
+    """Files that let iOS and Android open https://kumanda.site/pair links in the app."""
+    import json
+    paths = ["/pair", "/pair/", "/pair.html"]
+    aasa = {"applinks": {"details": [{
+        "appIDs": [APPLE_APP_ID],
+        "components": [{"/": x, "comment": "pairing QR code"} for x in paths],
+        "appID": APPLE_APP_ID,
+        "paths": paths,
+    }]}}
+    d = ROOT / ".well-known"
+    d.mkdir(exist_ok=True)
+    (d / "apple-app-site-association").write_text(json.dumps(aasa, indent=2) + "\n", encoding="utf-8")
+    links = d / "assetlinks.json"
+    if ANDROID_CERT_SHA256:
+        links.write_text(json.dumps([{
+            "relation": ["delegate_permission/common.handle_all_urls"],
+            "target": {"namespace": "android_app", "package_name": ANDROID_PACKAGE,
+                       "sha256_cert_fingerprints": ANDROID_CERT_SHA256},
+        }], indent=2) + "\n", encoding="utf-8")
+    elif links.exists():
+        links.unlink()
 
 
 def main():
@@ -366,14 +611,14 @@ def main():
         out.write_text(landing(t), encoding="utf-8")
         for kind in ("privacy", "terms", "support"):
             legal(kind, t)
-    code_signing()
+    pair_page()
+    well_known()
     if SITE_URL:
         urls = []
         for page in ("", "privacy.html", "terms.html", "support.html"):
             for t in LANGS:
                 loc = f'{SITE_URL}/{t["path"] + "/" if t["path"] else ""}{page}'
                 urls.append(f"<url><loc>{loc}</loc></url>")
-        urls.append(f"<url><loc>{SITE_URL}/code-signing.html</loc></url>")
         (ROOT / "sitemap.xml").write_text(
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(urls) + "\n</urlset>\n",

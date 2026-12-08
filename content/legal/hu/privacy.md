@@ -1,0 +1,102 @@
+# Adatvédelmi irányelvek
+
+**Kumanda**: telefonos távirányító a League of Legendshez (asztali alkalmazás, iOS/Android alkalmazás és webes felület)
+
+Hatálybalépés dátuma: **2026-12-07**
+
+*Ez egy fordítás. Ha eltér az [angol változattól](../privacy.html), az angol változat az irányadó.*
+
+## Összefoglaló
+
+A Kumanda nem gyűjt, nem ad el és nem oszt meg semmilyen személyes adatot. Nincsenek fiókok, nincs analitika,
+nincs reklám, nincs követés, és nincsenek Kumanda felhőszerverek. A játékadataid a telefonod
+és a saját számítógéped között maradnak, a helyi hálózatodon.
+
+## Hogyan működik a Kumanda
+
+- Az **asztali alkalmazás** a saját számítógépeden fut. Kommunikál az ugyanazon a számítógépen futó
+  League of Legends klienssel (a kliens helyi API-ján keresztül, a `127.0.0.1` címen), és a helyi hálózatodon
+  elérhetővé teszi a Kumanda felületét.
+- A **telefonos alkalmazás** és a **webes felület** közvetlenül ehhez az asztali alkalmazáshoz csatlakozik a helyi
+  hálózatodon (Wi-Fi) keresztül. Semmi sem halad át a fejlesztő által üzemeltetett szervereken.
+
+## Az általunk gyűjtött adatok
+
+**Semmi.** A fejlesztő semmilyen adatot nem kap a Kumandától: sem neveket, sem Riot ID-ket, sem meccsadatokat,
+sem eszközazonosítókat, sem használati statisztikákat, sem összeomlási jelentéseket.
+
+## A saját eszközeiden kezelt adatok
+
+A működéshez a Kumanda bizonyos adatokat helyben kezel. Ezek az adatok soha nem hagyják el az eszközeidet vagy a hálózatodat,
+kivéve az alábbi „Push-értesítések” részben leírt eseteket:
+
+- A **League kliens adatai** (lobby, hősválasztás, barátok, chat, meccsinformációk) a számítógépeden
+  futó League kliensből kerülnek beolvasásra, és a telefonodon jelennek meg. A telefonos alkalmazás nem tárolja őket azon túl,
+  ami a megjelenítésükhöz szükséges.
+- **Hozzáférési kulcs:** a párosítás egy véletlenszerű hozzáférési kulcsot hoz létre, amely a számítógépeden (`.kumanda_key`)
+  és a telefonodon tárolódik, így csak a párosított eszközeid irányíthatják az asztali alkalmazást.
+- A **beállítások**, például a nyelv, a számítógép címe és az autopilot-előbeállítások, helyben tárolódnak
+  a telefonodon vagy a számítógépeden.
+- Az **opcionális hibakeresési naplók** (ha vannak) csak a számítógéped Kumanda adatmappájába íródnak, és
+  soha nem kerülnek feltöltésre.
+
+## Az asztali alkalmazás internetkapcsolatai
+
+Az asztali alkalmazás néhány kérést küld nyilvános szerverekre. Egyik sem tartalmazza a Riot ID-det, a
+játékadataidat, a hozzáférési kulcsodat vagy más személyes adatot; mint minden webes kérés, felfedik az IP-címedet
+annak a szervernek, amelyhez csatlakozol:
+
+- **Frissítések:** a csomagolt alkalmazás induláskor és 2 óránként ellenőrzi a GitHubon (`api.github.com`), hogy van-e újabb Kumanda
+  kiadás, és azt a GitHubról tölti le. Ha forráskódból futtatod, vagy beállítod a
+  `KUMANDA_NO_UPDATE=1` értéket, ez kikapcsol.
+- **Játékmódok nevei:** a játékmódok neveinek hivatalos fordításai a CommunityDragonról
+  (`raw.communitydragon.org`), a League of Legends játékadatainak nyilvános tükréről töltődnek le, a telefonod
+  nyelvén.
+
+A telefonos alkalmazás és a webes felület csak a saját számítógépedhez csatlakozik; a betűtípusok be vannak építve, a játékbeli
+képek pedig a számítógépedről származnak. Az egyetlen kivétel a telefonos alkalmazás demó módja, amely
+a hősök és ikonok képeit a CommunityDragonról tölti be.
+
+## Engedélyek
+
+- **Kamera:** csak az asztali alkalmazás által megjelenített párosító QR-kód beolvasására szolgál. Nem készül, nem tárolódik
+  és nem kerül elküldésre semmilyen fénykép vagy videó.
+- **Helyi hálózat:** a Kumanda asztali alkalmazás megtalálására és az ahhoz való csatlakozásra szolgál a saját hálózatodon.
+- **Értesítések (opcionális):** arra szolgálnak, hogy figyelmeztessenek, ha meccs található, vagy ha te következel
+  a választásban vagy a tiltásban. Ezt bármikor megtagadhatod vagy visszavonhatod.
+
+## Push-értesítések (opcionális, iPhone)
+
+Ha iPhone-on engedélyezed az értesítéseket, az alkalmazás egy Apple push-tokent regisztrál a **saját**
+asztali alkalmazásodnál. A token csak a számítógépeden tárolódik (a Kumanda adatmappájában). Az értesítéseket
+a számítógéped küldi az Apple Push Notification service (APNs) szolgáltatáson keresztül, egy olyan APNs-kulccsal, amelyet
+**te** adsz meg. A fejlesztő nem fér hozzá sem a tokenhez, sem az értesítésekhez. Androidon
+az értesítéseket maga az alkalmazás hozza létre; semmilyen push-szolgáltatás nincs használatban. Amíg az értesítések
+be vannak kapcsolva, egy háttérszolgáltatás nyitva tartja a kapcsolatot a saját számítógépeddel, hogy az alkalmazás észrevegye
+a meccset vagy azt, hogy te következel; csak a számítógépedhez csatlakozik.
+
+## Harmadik felek
+
+A Kumanda nem tartalmaz harmadik féltől származó analitikai, reklám- vagy követő SDK-kat. A Kumanda
+csak a számítógépeden futó League klienssel, a játék helyi Live Client Data API-jával, a GitHubbal és a
+CommunityDragonnal (lásd fent az „Internetkapcsolatok” részt), valamint (csak ha beállítod) az Apple APNs szolgáltatással kommunikál. A League of Legends használatára a Riot Games saját felhasználási feltételei
+és adatvédelmi irányelvei vonatkoznak.
+
+## Gyermekek
+
+A Kumanda tudatosan senkitől sem gyűjt adatot, a gyermekeket is beleértve.
+
+## Változások
+
+Ha ezek az irányelvek megváltoznak, a frissített változat ezen a címen jelenik meg, új hatálybalépési
+dátummal.
+
+## Kapcsolat
+
+Kérdések vagy kérések: nyiss egy issue-t itt:
+<https://github.com/duhanayan/kumanda-server/issues>. Ezen irányelvek aktuális változata itt található:
+<https://kumanda.site/privacy.html>.
+
+*A Kumandát a Riot Games nem támogatja, és nem tükrözi a Riot Games vagy a Riot Games tulajdonainak
+létrehozásában vagy kezelésében hivatalosan részt vevő bármely személy nézeteit vagy véleményét. A Riot Games és minden
+kapcsolódó tulajdon a Riot Games, Inc. védjegye vagy bejegyzett védjegye.*
