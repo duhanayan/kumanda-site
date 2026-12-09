@@ -2,15 +2,16 @@
 
 **Kumanda**: remote ponsel untuk League of Legends (aplikasi desktop, aplikasi iOS/Android, dan antarmuka web)
 
-Tanggal berlaku: **2026-12-07**
+Tanggal berlaku: **2026-12-09**
 
 *Ini adalah terjemahan. Jika terdapat perbedaan dengan [versi bahasa Inggris](../privacy.html), versi bahasa Inggris yang berlaku.*
 
 ## Ringkasan
 
 Kumanda tidak mengumpulkan, menjual, atau membagikan data pribadi apa pun. Tidak ada akun, tidak ada analitik,
-tidak ada iklan, tidak ada pelacakan, dan tidak ada server cloud Kumanda. Data game Anda tetap berada di antara ponsel Anda
-dan komputer Anda sendiri di jaringan lokal Anda.
+tidak ada iklan, dan tidak ada pelacakan. Data game Anda tetap berada di antara ponsel Anda dan komputer Anda sendiri
+di jaringan lokal Anda. Satu-satunya pengecualian adalah notifikasi iPhone opsional, yang melewati relay kecil yang
+tidak menyimpan apa pun (lihat "Notifikasi push" di bawah).
 
 ## Cara kerja Kumanda
 
@@ -18,12 +19,14 @@ dan komputer Anda sendiri di jaringan lokal Anda.
   berjalan di komputer yang sama (melalui API lokal klien di `127.0.0.1`) dan menyediakan antarmuka Kumanda
   di jaringan lokal Anda.
 - **Aplikasi ponsel** dan **antarmuka web** terhubung langsung ke aplikasi desktop tersebut melalui jaringan lokal
-  Anda (Wi-Fi). Tidak ada yang dialirkan melalui server yang dioperasikan oleh pengembang.
+  Anda (Wi-Fi). Tidak ada yang dialirkan melalui server yang dioperasikan oleh pengembang, kecuali
+  notifikasi iPhone opsional (lihat "Notifikasi push" di bawah).
 
 ## Data yang kami kumpulkan
 
-**Tidak ada.** Pengembang tidak menerima data apa pun dari Kumanda: tidak ada nama, tidak ada Riot ID, tidak ada data
-pertandingan, tidak ada pengenal perangkat, tidak ada statistik penggunaan, dan tidak ada laporan crash.
+**Tidak ada.** Pengembang tidak mengumpulkan atau menyimpan data apa pun dari Kumanda: tidak ada nama, tidak ada Riot ID, tidak ada riwayat
+pertandingan, tidak ada pengenal perangkat, tidak ada statistik penggunaan, dan tidak ada laporan crash. Relay notifikasi yang
+dijelaskan di bawah hanya meneruskan pesan ke Apple dan tidak menyimpan apa pun.
 
 ## Data yang diproses di perangkat Anda sendiri
 
@@ -68,9 +71,21 @@ gambar champion dan ikon dari CommunityDragon.
 ## Notifikasi push (opsional, iPhone)
 
 Jika Anda mengaktifkan notifikasi di iPhone, aplikasi mendaftarkan token push Apple ke aplikasi desktop **milik Anda sendiri**.
-Token tersebut hanya disimpan di komputer Anda (di folder data Kumanda). Notifikasi
-dikirim dari komputer Anda melalui Apple Push Notification service (APNs), menggunakan kunci APNs yang
-**Anda** sediakan. Pengembang tidak memiliki akses ke token maupun notifikasi tersebut. Di Android,
+Token tersebut hanya disimpan di komputer Anda (di folder data Kumanda). Saat pertandingan ditemukan, saat tiba giliran Anda, atau
+saat Live Activity di layar kunci berubah, komputer Anda mengirim permintaan singkat ke relay push Kumanda (`push.kumanda.site`),
+yang meneruskannya ke Apple Push Notification service (APNs). Apple mewajibkan kunci pengiriman tetap berada di tangan pengembang,
+itulah sebabnya relay ini ada.
+
+Setiap permintaan ke relay hanya berisi: token push, peristiwa (misalnya "pertandingan ditemukan" atau "giliran Anda"), nama antrean,
+nama champion yang Anda pilih, fase beserta timernya, dan alamat jaringan lokal komputer Anda (agar mengetuk notifikasi membuka
+komputer yang tepat). Permintaan ini tidak berisi Riot ID, nama Summoner, chat, teman, atau riwayat pertandingan Anda. Teks
+notifikasi adalah frasa tetap yang sudah tertanam di aplikasi.
+
+Relay ini bersifat stateless: relay tidak menyimpan atau mencatat permintaan dan tidak menyimpan apa pun setelah meneruskan
+notifikasi ke Apple. Relay berjalan di Deno Deploy, yang platformnya dapat menyimpan log teknis standar (seperti alamat IP)
+sesuai kebijakan privasinya sendiri. Jika Anda memasang kunci APNs Anda sendiri di komputer, notifikasi dikirim langsung dari
+komputer Anda ke Apple dan relay tidak digunakan. Mematikan notifikasi di aplikasi atau mengatur `KUMANDA_PUSH_RELAY=off`
+menghentikan semua permintaan ke relay. Di Android,
 notifikasi dibuat oleh aplikasi itu sendiri; tidak ada layanan push yang digunakan. Selama notifikasi
 aktif, sebuah layanan latar belakang menjaga koneksi ke komputer Anda sendiri tetap terbuka agar aplikasi dapat mengetahui
 pertandingan atau giliran Anda; layanan ini hanya terhubung ke komputer Anda.
@@ -79,7 +94,7 @@ pertandingan atau giliran Anda; layanan ini hanya terhubung ke komputer Anda.
 
 Kumanda tidak menyertakan SDK analitik, iklan, atau pelacakan pihak ketiga. Kumanda hanya berkomunikasi
 dengan klien League di komputer Anda, Live Client Data API lokal milik game, GitHub, dan
-CommunityDragon (lihat "Koneksi internet" di atas), serta (hanya jika Anda mengonfigurasinya) Apple APNs. Penggunaan League of Legends oleh Anda diatur oleh ketentuan
+CommunityDragon (lihat "Koneksi internet" di atas), serta, hanya jika Anda mengaktifkan notifikasi iPhone, relay push Kumanda (di-hosting di Deno Deploy) dan Apple APNs. Penggunaan League of Legends oleh Anda diatur oleh ketentuan
 dan kebijakan privasi Riot Games sendiri.
 
 ## Anak-anak

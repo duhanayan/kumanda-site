@@ -2,28 +2,32 @@
 
 **Kumanda**: pilot do League of Legends na telefonie (aplikacja na komputer, aplikacja na iOS/Android i interfejs webowy)
 
-Data wejścia w życie: **2026-12-07**
+Data wejścia w życie: **2026-12-09**
 
 *To jest tłumaczenie. Jeśli różni się od [wersji angielskiej](../privacy.html), obowiązuje wersja angielska.*
 
 ## Podsumowanie
 
-Kumanda nie zbiera, nie sprzedaje ani nie udostępnia żadnych danych osobowych. Nie ma kont, analityki,
-reklam, śledzenia ani serwerów chmurowych Kumanda. Dane z twojej gry pozostają między twoim telefonem
-a twoim własnym komputerem w twojej sieci lokalnej.
+Kumanda nie zbiera, nie sprzedaje ani nie udostępnia żadnych danych osobowych. Nie ma kont,
+analityki, reklam ani śledzenia. Dane z twojej gry pozostają między twoim telefonem a twoim własnym
+komputerem w twojej sieci lokalnej. Jedynym wyjątkiem są opcjonalne powiadomienia na iPhonie, które
+przechodzą przez mały przekaźnik niczego nieprzechowujący (zob. „Powiadomienia push” poniżej).
 
 ## Jak działa Kumanda
 
 - **Aplikacja na komputer** działa na twoim własnym komputerze. Komunikuje się z klientem League of Legends
   uruchomionym na tym samym komputerze (przez lokalne API klienta pod adresem `127.0.0.1`) i udostępnia interfejs
   Kumanda w twojej sieci lokalnej.
-- **Aplikacja na telefon** i **interfejs webowy** łączą się bezpośrednio z tą aplikacją na komputer przez twoją sieć
-  lokalną (Wi-Fi). Nic nie przechodzi przez serwery prowadzone przez dewelopera.
+- **Aplikacja na telefon** i **interfejs webowy** łączą się bezpośrednio z tą aplikacją na komputer
+  przez twoją sieć lokalną (Wi-Fi). Nic nie przechodzi przez serwery prowadzone przez dewelopera, z
+  wyjątkiem opcjonalnych powiadomień na iPhonie (zob. „Powiadomienia push” poniżej).
 
 ## Dane, które zbieramy
 
-**Żadne.** Deweloper nie otrzymuje od Kumanda żadnych danych: żadnych imion, Riot ID, danych o
-meczach, identyfikatorów urządzeń, statystyk użytkowania ani raportów o awariach.
+**Żadne.** Deweloper nie zbiera ani nie przechowuje żadnych danych z Kumanda: żadnych imion, Riot
+ID, historii meczów, identyfikatorów urządzeń, statystyk użytkowania ani raportów o awariach.
+Opisany poniżej przekaźnik powiadomień jedynie przekazuje wiadomości do Apple i niczego nie
+zachowuje.
 
 ## Dane przetwarzane na twoich własnych urządzeniach
 
@@ -67,20 +71,36 @@ obrazy bohaterów i ikon z CommunityDragon.
 
 ## Powiadomienia push (opcjonalne, iPhone)
 
-Jeśli włączysz powiadomienia na iPhonie, aplikacja rejestruje token push Apple w **twojej własnej**
-aplikacji na komputer. Token jest przechowywany tylko na twoim komputerze (w folderze danych Kumanda). Powiadomienia
-są wysyłane z twojego komputera przez usługę Apple Push Notification (APNs) przy użyciu klucza APNs, który
-podajesz **ty**. Deweloper nie ma dostępu do tokena ani do powiadomień. Na Androidzie
-powiadomienia są generowane przez samą aplikację; nie jest używana żadna usługa push. Gdy powiadomienia są
-włączone, usługa działająca w tle utrzymuje otwarte połączenie z twoim własnym komputerem, aby aplikacja mogła zauważyć
-mecz lub twoją kolej; łączy się tylko z twoim komputerem.
+Jeśli włączysz powiadomienia na iPhonie, aplikacja rejestruje tokeny push Apple w **twojej własnej**
+aplikacji na komputer. Tokeny są przechowywane tylko na twoim komputerze (w folderze danych
+Kumanda). Gdy mecz zostanie znaleziony, gdy nadejdzie twoja kolej lub gdy zmieni się aktywność na
+żywo na ekranie blokady, twój komputer wysyła krótkie żądanie do przekaźnika push Kumanda
+(`push.kumanda.site`), który przekazuje je do usługi Apple Push Notification (APNs). Apple wymaga,
+aby klucz do wysyłania pozostawał u dewelopera, i właśnie dlatego istnieje przekaźnik.
+
+Każde żądanie do przekaźnika zawiera tylko: token push, zdarzenie (na przykład „mecz znaleziony” lub
+„twoja kolej”), nazwę kolejki, nazwę wybranego przez ciebie bohatera, fazę i jej licznik czasu oraz
+adres twojego komputera w sieci lokalnej (aby dotknięcie powiadomienia otwierało właściwy komputer).
+Nie zawiera twojego Riot ID, nazwy przywoływacza, czatu, znajomych ani historii meczów. Teksty
+powiadomień to stałe frazy wbudowane w aplikację.
+
+Przekaźnik jest bezstanowy: nie przechowuje ani nie rejestruje żądań i niczego nie zachowuje po
+przekazaniu powiadomienia do Apple. Działa na Deno Deploy, którego platforma może przechowywać
+standardowe logi techniczne (takie jak adresy IP) zgodnie z własną polityką prywatności. Jeśli
+skonfigurujesz własny klucz APNs na swoim komputerze, powiadomienia trafiają bezpośrednio z twojego
+komputera do Apple, a przekaźnik nie jest używany. Wyłączenie powiadomień w aplikacji lub ustawienie
+`KUMANDA_PUSH_RELAY=off` zatrzymuje wszystkie żądania do przekaźnika. Na Androidzie powiadomienia są
+generowane przez samą aplikację; nie jest używana żadna usługa push. Gdy powiadomienia są włączone,
+usługa działająca w tle utrzymuje otwarte połączenie z twoim własnym komputerem, aby aplikacja mogła
+zauważyć mecz lub twoją kolej; łączy się tylko z twoim komputerem.
 
 ## Podmioty trzecie
 
 Kumanda nie zawiera zewnętrznych SDK do analityki, reklam ani śledzenia. Kumanda komunikuje się
 tylko z klientem League na twoim komputerze, lokalnym Live Client Data API gry, GitHubem i
-CommunityDragon (zob. „Połączenia z internetem” powyżej) oraz (tylko jeśli to skonfigurujesz) z Apple APNs. Korzystanie z League of Legends podlega własnym warunkom
-i polityce prywatności Riot Games.
+CommunityDragon (zob. „Połączenia z internetem” powyżej) oraz, tylko jeśli włączysz powiadomienia na
+iPhonie, z przekaźnikiem push Kumanda (hostowanym na Deno Deploy) i z Apple APNs. Korzystanie z
+League of Legends podlega własnym warunkom i polityce prywatności Riot Games.
 
 ## Dzieci
 

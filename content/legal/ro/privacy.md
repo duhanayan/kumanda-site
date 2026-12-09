@@ -2,28 +2,32 @@
 
 **Kumanda**: telecomandă pe telefon pentru League of Legends (aplicație desktop, aplicație iOS/Android și interfață web)
 
-Data intrării în vigoare: **2026-12-07**
+Data intrării în vigoare: **2026-12-09**
 
 *Aceasta este o traducere. Dacă diferă de [versiunea în engleză](../privacy.html), se aplică versiunea în engleză.*
 
 ## Rezumat
 
 Kumanda nu colectează, nu vinde și nu partajează date personale. Nu există conturi, analize,
-publicitate, urmărire sau servere cloud Kumanda. Datele tale de joc rămân între telefonul tău
-și propriul tău computer, în rețeaua ta locală.
+publicitate sau urmărire. Datele tale de joc rămân între telefonul tău și propriul tău computer, în
+rețeaua ta locală. Singura excepție sunt notificările opționale pe iPhone, care trec printr-un mic
+releu ce nu stochează nimic (vezi „Notificări push” mai jos).
 
 ## Cum funcționează Kumanda
 
 - **Aplicația desktop** rulează pe propriul tău computer. Comunică cu clientul League of Legends care
   rulează pe același computer (prin API-ul local al clientului, la `127.0.0.1`) și oferă interfața
   Kumanda în rețeaua ta locală.
-- **Aplicația pentru telefon** și **interfața web** se conectează direct la acea aplicație desktop prin rețeaua ta
-  locală (Wi-Fi). Nimic nu trece prin servere operate de dezvoltator.
+- **Aplicația pentru telefon** și **interfața web** se conectează direct la acea aplicație desktop
+  prin rețeaua ta locală (Wi-Fi). Nimic nu trece prin servere operate de dezvoltator, cu excepția
+  notificărilor opționale pe iPhone (vezi „Notificări push” mai jos).
 
 ## Datele pe care le colectăm
 
-**Niciunele.** Dezvoltatorul nu primește nicio dată de la Kumanda: niciun nume, niciun Riot ID, nicio dată despre
-meciuri, niciun identificator de dispozitiv, nicio statistică de utilizare și niciun raport de eroare.
+**Niciunele.** Dezvoltatorul nu colectează și nu stochează nicio dată de la Kumanda: niciun nume,
+niciun Riot ID, niciun istoric de meciuri, niciun identificator de dispozitiv, nicio statistică de
+utilizare și niciun raport de eroare. Releul de notificări descris mai jos doar transmite mesajele
+mai departe către Apple și nu păstrează nimic.
 
 ## Date prelucrate pe propriile tale dispozitive
 
@@ -67,20 +71,36 @@ imagini cu campioni și pictograme de pe CommunityDragon.
 
 ## Notificări push (opțional, iPhone)
 
-Dacă activezi notificările pe iPhone, aplicația înregistrează un token push Apple în **propria ta**
-aplicație desktop. Tokenul este stocat doar pe computerul tău (în folderul de date Kumanda). Notificările
-sunt trimise de pe computerul tău prin serviciul Apple Push Notification (APNs), folosind o cheie APNs pe care
-o furnizezi **tu**. Dezvoltatorul nu are acces la token sau la notificări. Pe Android,
-notificările sunt generate de aplicația însăși; nu se folosește niciun serviciu push. Cât timp notificările sunt
-activate, un serviciu în fundal menține deschisă conexiunea cu propriul tău computer, pentru ca aplicația să poată observa un
-meci sau rândul tău; se conectează doar la computerul tău.
+Dacă activezi notificările pe iPhone, aplicația înregistrează tokenuri push Apple în **propria ta**
+aplicație desktop. Tokenurile sunt stocate doar pe computerul tău (în folderul de date Kumanda).
+Când se găsește un meci, când îți vine rândul sau când se schimbă Activitatea live de pe ecranul de
+blocare, computerul tău trimite o cerere scurtă către releul push Kumanda (`push.kumanda.site`),
+care o redirecționează către serviciul Apple Push Notification (APNs). Apple cere ca cheia de
+trimitere să rămână la dezvoltator, de aceea există releul.
+
+Fiecare cerere către releu conține doar: tokenul push, evenimentul (de exemplu „meci găsit” sau „e
+rândul tău”), numele cozii, numele campionului ales de tine, faza și cronometrul ei, precum și
+adresa computerului tău în rețeaua locală (ca atingerea notificării să deschidă computerul
+potrivit). Nu conține Riot ID-ul tău, numele de invocator, chatul, prietenii sau istoricul
+meciurilor. Textele notificărilor sunt fraze fixe incluse în aplicație.
+
+Releul nu păstrează nicio stare: nu stochează și nu înregistrează cererile și nu păstrează nimic
+după ce transmite notificarea către Apple. Rulează pe Deno Deploy, a cărui platformă poate păstra
+jurnale tehnice standard (cum ar fi adrese IP) conform propriei politici de confidențialitate. Dacă
+îți configurezi propria cheie APNs pe computer, notificările merg direct de pe computerul tău la
+Apple și releul nu este folosit. Dezactivarea notificărilor în aplicație sau setarea
+`KUMANDA_PUSH_RELAY=off` oprește toate cererile către releu. Pe Android, notificările sunt generate
+de aplicația însăși; nu se folosește niciun serviciu push. Cât timp notificările sunt activate, un
+serviciu în fundal menține deschisă conexiunea cu propriul tău computer, pentru ca aplicația să
+poată observa un meci sau rândul tău; se conectează doar la computerul tău.
 
 ## Terți
 
-Kumanda nu include SDK-uri terțe de analiză, publicitate sau urmărire. Kumanda comunică
-doar cu clientul League de pe computerul tău, cu Live Client Data API-ul local al jocului, cu GitHub și
-cu CommunityDragon (vezi „Conexiuni la internet” mai sus) și (doar dacă îl configurezi) cu Apple APNs. Utilizarea League of Legends este guvernată de termenii
-și politica de confidențialitate proprii ale Riot Games.
+Kumanda nu include SDK-uri terțe de analiză, publicitate sau urmărire. Kumanda comunică doar cu
+clientul League de pe computerul tău, cu Live Client Data API-ul local al jocului, cu GitHub și cu
+CommunityDragon (vezi „Conexiuni la internet” mai sus) și, doar dacă activezi notificările pe
+iPhone, cu releul push Kumanda (găzduit pe Deno Deploy) și cu Apple APNs. Utilizarea League of
+Legends este guvernată de termenii și politica de confidențialitate proprii ale Riot Games.
 
 ## Copii
 

@@ -6,6 +6,7 @@
 <title>隱私權政策 — Kumanda</title>
 <meta name="description" content="隱私權政策 — Kumanda">
 <meta name="theme-color" content="#070B15">
+<meta name="apple-itunes-app" content="app-id=6844142869">
 <meta property="og:title" content="隱私權政策 — Kumanda">
 <meta property="og:description" content="隱私權政策 — Kumanda">
 <meta property="og:type" content="website">
@@ -35,14 +36,14 @@ d.className+=' js os-'+os})();
 <main class="doc">
 <h1 id="隱私權政策">隱私權政策</h1>
 <p><strong>Kumanda</strong>：英雄聯盟手機遙控器（桌面應用程式、iOS/Android 應用程式及網頁介面）</p>
-<p>生效日期：<strong>2026-12-07</strong></p>
+<p>生效日期：<strong>2026-12-09</strong></p>
 <p><em>本文為翻譯版本。如與<a href="../privacy.html" hreflang="en" data-lang="">英文版</a>有出入，以英文版為準。</em></p>
 <h2 id="摘要">摘要</h2>
-<p>Kumanda 不會收集、出售或分享任何個人資料。沒有帳號、沒有分析、沒有廣告、沒有追蹤，也沒有 Kumanda 雲端伺服器。 您的遊戲資料只會在區域網路中您的手機與您自己的電腦之間傳輸。</p>
+<p>Kumanda 不會收集、出售或分享任何個人資料。沒有帳號、沒有分析、沒有廣告，也沒有追蹤。 您的遊戲資料只會在區域網路中您的手機與您自己的電腦之間傳輸。唯一的例外是選用的 iPhone 通知，這些通知會經過一個不儲存任何 內容的小型中繼（見下方「推播通知」）。</p>
 <h2 id="kumanda-的運作方式">Kumanda 的運作方式</h2>
-<ul><li><strong>桌面應用程式</strong>在您自己的電腦上執行。它會與同一台電腦上執行中的英雄聯盟用戶端通訊（透過用戶端在 <code>127.0.0.1</code> 上的本機 API）， 並在您的區域網路中提供 Kumanda 介面。</li><li><strong>手機應用程式</strong>與<strong>網頁介面</strong>會透過您的區域網路（Wi-Fi）直接連線到該桌面應用程式。任何資料都不會經過開發者營運的伺服器。</li></ul>
+<ul><li><strong>桌面應用程式</strong>在您自己的電腦上執行。它會與同一台電腦上執行中的英雄聯盟用戶端通訊（透過用戶端在 <code>127.0.0.1</code> 上的本機 API）， 並在您的區域網路中提供 Kumanda 介面。</li><li><strong>手機應用程式</strong>與<strong>網頁介面</strong>會透過您的區域網路（Wi-Fi）直接連線到該桌面應用程式。除選用的 iPhone 通知外， 任何資料都不會經過開發者營運的伺服器（見下方「推播通知」）。</li></ul>
 <h2 id="我們收集的資料">我們收集的資料</h2>
-<p><strong>沒有。</strong> 開發者不會從 Kumanda 接收任何資料：不接收姓名、Riot ID、對戰資料、裝置識別碼、使用統計或當機報告。</p>
+<p><strong>沒有。</strong> 開發者不會從 Kumanda 收集或儲存任何資料：不收集姓名、Riot ID、對戰紀錄、裝置識別碼、使用統計或當機報告。 下方所述的通知中繼只會將訊息轉交給 Apple，不保留任何內容。</p>
 <h2 id="在您自己的裝置上處理的資料">在您自己的裝置上處理的資料</h2>
 <p>為了正常運作，Kumanda 會在本機處理部分資料。除下方「推播通知」所述情況外，這些資料絕不會離開您的裝置或網路：</p>
 <ul><li><strong>League 用戶端資料</strong>（大廳、英雄選擇、好友、聊天、對戰資訊）會從您電腦上的 League 用戶端讀取，並顯示在您的手機上。 手機應用程式不會在顯示所需範圍之外儲存這些資料。</li><li><strong>存取金鑰：</strong> 配對時會產生一組隨機存取金鑰，儲存在您的電腦（<code>.kumanda_key</code>）和手機上， 因此只有已配對的裝置能控制桌面應用程式。</li><li>語言、電腦位址、自動駕駛預設等<strong>設定</strong>會儲存在您的手機或電腦本機。</li><li><strong>選用的除錯記錄</strong>（如有）只會寫入您電腦上的 Kumanda 資料夾，絕不會上傳。</li></ul>
@@ -53,9 +54,11 @@ d.className+=' js os-'+os})();
 <h2 id="權限">權限</h2>
 <ul><li><strong>相機：</strong> 僅用於掃描桌面應用程式顯示的配對 QR 碼。不會拍攝、儲存或傳送任何照片或影片。</li><li><strong>區域網路：</strong> 用於在您自己的網路中尋找並連線到 Kumanda 桌面應用程式。</li><li><strong>通知（選用）：</strong> 用於在找到對戰或輪到您選擇或禁用英雄時提醒您。您可以隨時拒絕或撤銷此權限。</li></ul>
 <h2 id="推播通知選用iphone">推播通知（選用，iPhone）</h2>
-<p>如果您在 iPhone 上開啟通知，應用程式會將 Apple 推播權杖註冊到<strong>您自己的</strong>桌面應用程式。該權杖只會儲存在您的電腦上 （Kumanda 資料夾中）。通知會由您的電腦透過 Apple Push Notification service（APNs）傳送，使用的是<strong>您</strong>提供的 APNs 金鑰。 開發者無法存取該權杖或通知。在 Android 上，通知由應用程式本身產生，不使用任何推播服務。通知開啟期間， 背景服務會維持與您自己電腦的連線，讓應用程式能察覺對戰或輪到您的時刻；它只會連線到您的電腦。</p>
+<p>如果您在 iPhone 上開啟通知，應用程式會將 Apple 推播權杖註冊到<strong>您自己的</strong>桌面應用程式。這些權杖只會儲存在您的電腦上 （Kumanda 資料夾中）。當找到對戰、輪到您，或鎖定畫面上的即時動態有所變化時，您的電腦會向 Kumanda 推播中繼 （<code>push.kumanda.site</code>）傳送一個簡短的請求，由中繼轉發給 Apple Push Notification service（APNs）。Apple 要求傳送金鑰 由開發者保管，這就是中繼存在的原因。</p>
+<p>每個中繼請求只包含：推播權杖、事件（例如「找到對戰」或「輪到您了」）、佇列名稱、您所選英雄的名稱、目前階段及其計時器， 以及您電腦的區域網路位址（讓點按通知時能開啟正確的電腦）。請求中不包含您的 Riot ID、召喚師名稱、聊天、好友或對戰紀錄。 通知文字是應用程式內建的固定語句。</p>
+<p>中繼是無狀態的：它不儲存也不記錄請求，將通知交給 Apple 後不保留任何內容。中繼在 Deno Deploy 上執行，該平台可能會依據 其本身的隱私權政策保留標準技術記錄（例如 IP 位址）。如果您在電腦上設定了自己的 APNs 金鑰，通知會直接從您的電腦傳送到 Apple， 不會使用中繼。在應用程式中關閉通知或設定 <code>KUMANDA_PUSH_RELAY=off</code> 會停止所有中繼請求。 在 Android 上，通知由應用程式本身產生，不使用任何推播服務。通知開啟期間， 背景服務會維持與您自己電腦的連線，讓應用程式能察覺對戰或輪到您的時刻；它只會連線到您的電腦。</p>
 <h2 id="第三方">第三方</h2>
-<p>Kumanda 不包含任何第三方分析、廣告或追蹤 SDK。Kumanda 只會與您電腦上的 League 用戶端、遊戲的本機 Live Client Data API、 GitHub 與 CommunityDragon（見上方「網際網路連線」），以及（僅在您設定的情況下）Apple APNs 通訊。您對英雄聯盟的使用受 Riot Games 本身的條款與隱私權政策規範。</p>
+<p>Kumanda 不包含任何第三方分析、廣告或追蹤 SDK。Kumanda 只會與您電腦上的 League 用戶端、遊戲的本機 Live Client Data API、 GitHub 與 CommunityDragon（見上方「網際網路連線」），以及（僅在您開啟 iPhone 通知的情況下）Kumanda 推播中繼（託管於 Deno Deploy）與 Apple APNs 通訊。您對英雄聯盟的使用受 Riot Games 本身的條款與隱私權政策規範。</p>
 <h2 id="兒童">兒童</h2>
 <p>Kumanda 不會蓄意收集任何人（包括兒童）的資料。</p>
 <h2 id="變更">變更</h2>

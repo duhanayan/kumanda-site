@@ -90,7 +90,7 @@
   "q3": "Bekapcsolva kell lennie a gépemnek?",
   "a3": "Igen. A Kumanda egy távirányító: a League kliens a számítógépeden fut, a telefonod pedig a Wi-Fi-n keresztül irányítja.",
   "q4": "A telefonnak és a gépnek ugyanazon a Wi-Fi-n kell lennie?",
-  "a4": "Igen. Közvetlenül kommunikálnak az otthoni hálózatodon, így semmi sem megy át az interneten.",
+  "a4": "Igen. Közvetlenül kommunikálnak az otthoni hálózatodon, így a játékadataid soha nem mennek át az interneten. Csak az opcionális iPhone-értesítések haladnak át egy kis továbbítószerveren, amely semmit sem tárol.",
   "q5": "Működik Androidon?",
   "a5": "Az androidos alkalmazás hamarosan érkezik. Addig az androidos telefonok böngészőben használhatják a Kumandát: olvasd be a kamerával a böngészős QR-kódot a Kumanda ablakában.",
   "stage_hero": "Kumanda egy telefonon bajnokválasztás közben",

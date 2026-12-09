@@ -90,7 +90,7 @@
   "q3": "Musí být počítač zapnutý?",
   "a3": "Ano. Kumanda je dálkové ovládání: klient League běží na tvém počítači a telefon ho ovládá přes tvoji Wi-Fi.",
   "q4": "Musí být telefon a počítač ve stejné Wi-Fi?",
-  "a4": "Ano. Komunikují spolu napřímo v domácí síti, takže nic nejde přes internet.",
+  "a4": "Ano. Komunikují spolu napřímo v domácí síti, takže tvoje herní data nikdy nejdou přes internet. Jen volitelná oznámení na iPhonu procházejí malým předávacím serverem, který nic neukládá.",
   "q5": "Funguje to na Androidu?",
   "a5": "Aplikace pro Android je již brzy. Do té doby můžou telefony s Androidem používat Kumandu v prohlížeči: naskenuj fotoaparátem QR kód pro prohlížeč v okně Kumandy.",
   "stage_hero": "Kumanda v telefonu během výběru šampionů",

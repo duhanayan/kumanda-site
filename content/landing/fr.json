@@ -90,7 +90,7 @@
   "q3": "Mon PC doit-il être allumé ?",
   "a3": "Oui. Kumanda est une télécommande : le client League tourne sur votre ordinateur et votre téléphone le contrôle via votre Wi-Fi.",
   "q4": "Mon téléphone et mon PC doivent-ils être sur le même Wi-Fi ?",
-  "a4": "Oui. Ils communiquent directement sur votre réseau local, rien ne passe par Internet.",
+  "a4": "Oui. Ils communiquent directement sur votre réseau local, vos données de jeu ne passent donc jamais par Internet. Seules les notifications iPhone facultatives transitent par un petit relais qui ne stocke rien.",
   "q5": "Est-ce que ça marche sur Android ?",
   "a5": "L'application Android arrive bientôt. En attendant, les téléphones Android peuvent utiliser Kumanda dans le navigateur : scannez avec votre appareil photo le QR code navigateur affiché dans la fenêtre Kumanda.",
   "stage_hero": "Kumanda sur un téléphone pendant la sélection des champions",

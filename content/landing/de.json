@@ -90,7 +90,7 @@
   "q3": "Muss mein PC an sein?",
   "a3": "Ja. Kumanda ist eine Fernbedienung: Der League-Client läuft auf deinem Computer und dein Handy steuert ihn über dein WLAN.",
   "q4": "Müssen Handy und PC im selben WLAN sein?",
-  "a4": "Ja. Sie sprechen direkt in deinem Heimnetz miteinander, nichts läuft über das Internet.",
+  "a4": "Ja. Sie sprechen direkt in deinem Heimnetz miteinander, deine Spieldaten laufen also nie über das Internet. Nur optionale iPhone-Benachrichtigungen gehen über ein kleines Relay, das nichts speichert.",
   "q5": "Funktioniert es auf Android?",
   "a5": "Die Android-App kommt bald. Bis dahin können Android-Handys Kumanda im Browser nutzen: Scanne einfach den Browser-QR-Code im Kumanda-Fenster mit deiner Kamera.",
   "stage_hero": "Kumanda auf einem Handy während der Championauswahl",

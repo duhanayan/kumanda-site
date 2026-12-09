@@ -90,7 +90,7 @@
   "q3": "Máy tính có cần bật không?",
   "a3": "Có. Kumanda là điều khiển từ xa: client Liên Minh Huyền Thoại chạy trên máy tính, còn điện thoại điều khiển nó qua Wi-Fi.",
   "q4": "Điện thoại và máy tính có cần dùng chung Wi-Fi không?",
-  "a4": "Có. Chúng kết nối trực tiếp trong mạng nhà bạn, nên không có gì đi qua internet.",
+  "a4": "Có. Chúng kết nối trực tiếp trong mạng nhà bạn, nên dữ liệu trò chơi của bạn không bao giờ đi qua internet. Chỉ thông báo iPhone tùy chọn đi qua một máy chủ chuyển tiếp nhỏ không lưu lại gì.",
   "q5": "Có dùng được trên Android không?",
   "a5": "Ứng dụng Android sắp ra mắt. Trong lúc chờ, điện thoại Android có thể dùng Kumanda trên trình duyệt: dùng camera quét mã QR trình duyệt trong cửa sổ Kumanda.",
   "stage_hero": "Kumanda trên điện thoại khi chọn tướng",

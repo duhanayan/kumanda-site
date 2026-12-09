@@ -6,6 +6,7 @@
 <title>隐私政策 — Kumanda</title>
 <meta name="description" content="隐私政策 — Kumanda">
 <meta name="theme-color" content="#070B15">
+<meta name="apple-itunes-app" content="app-id=6844142869">
 <meta property="og:title" content="隐私政策 — Kumanda">
 <meta property="og:description" content="隐私政策 — Kumanda">
 <meta property="og:type" content="website">
@@ -35,14 +36,14 @@ d.className+=' js os-'+os})();
 <main class="doc">
 <h1 id="隐私政策">隐私政策</h1>
 <p><strong>Kumanda</strong>：英雄联盟手机遥控器（桌面应用、iOS/Android 应用和网页界面）</p>
-<p>生效日期：<strong>2026-12-07</strong></p>
+<p>生效日期：<strong>2026-12-09</strong></p>
 <p><em>本文为译文。如与<a href="../privacy.html" hreflang="en" data-lang="">英文版</a>有出入，以英文版为准。</em></p>
 <h2 id="摘要">摘要</h2>
-<p>Kumanda 不收集、出售或共享任何个人数据。没有账户、没有分析、没有广告、没有跟踪，也没有 Kumanda 云服务器。 你的游戏数据只在本地网络中你的手机和你自己的电脑之间传输。</p>
+<p>Kumanda 不收集、出售或共享任何个人数据。没有账户、没有分析、没有广告，也没有跟踪。 你的游戏数据只在本地网络中你的手机和你自己的电脑之间传输。唯一的例外是可选的 iPhone 通知，它们会经过一个不存储任何内容的 小型中继（见下文“推送通知”）。</p>
 <h2 id="kumanda-的工作方式">Kumanda 的工作方式</h2>
-<ul><li><strong>桌面应用</strong>运行在你自己的电脑上。它与同一台电脑上运行的英雄联盟客户端通信（通过客户端在 <code>127.0.0.1</code> 上的本地 API）， 并在你的本地网络中提供 Kumanda 界面。</li><li><strong>手机应用</strong>和<strong>网页界面</strong>通过你的本地网络（Wi-Fi）直接连接到该桌面应用。任何数据都不会经过开发者运营的服务器。</li></ul>
+<ul><li><strong>桌面应用</strong>运行在你自己的电脑上。它与同一台电脑上运行的英雄联盟客户端通信（通过客户端在 <code>127.0.0.1</code> 上的本地 API）， 并在你的本地网络中提供 Kumanda 界面。</li><li><strong>手机应用</strong>和<strong>网页界面</strong>通过你的本地网络（Wi-Fi）直接连接到该桌面应用。除可选的 iPhone 通知外， 任何数据都不会经过开发者运营的服务器（见下文“推送通知”）。</li></ul>
 <h2 id="我们收集的数据">我们收集的数据</h2>
-<p><strong>没有。</strong> 开发者不会从 Kumanda 接收任何数据：不接收姓名、Riot ID、对局数据、设备标识符、使用统计或崩溃报告。</p>
+<p><strong>没有。</strong> 开发者不会从 Kumanda 收集或存储任何数据：不收集姓名、Riot ID、对局历史、设备标识符、使用统计或崩溃报告。 下文所述的通知中继只会把消息转交给 Apple，不保留任何内容。</p>
 <h2 id="在你自己的设备上处理的数据">在你自己的设备上处理的数据</h2>
 <p>为了正常工作，Kumanda 会在本地处理一些数据。除下文“推送通知”中所述的情况外，这些数据绝不会离开你的设备或网络：</p>
 <ul><li><strong>League 客户端数据</strong>（大厅、英雄选择、好友、聊天、对局信息）从你电脑上的 League 客户端读取，并显示在你的手机上。 手机应用不会在显示所需之外存储这些数据。</li><li><strong>访问密钥：</strong> 配对时会生成一个随机访问密钥，保存在你的电脑（<code>.kumanda_key</code>）和手机上， 因此只有已配对的设备才能控制桌面应用。</li><li>语言、电脑地址、自动驾驶预设等<strong>设置</strong>保存在你的手机或电脑本地。</li><li><strong>可选的调试日志</strong>（如有）只写入你电脑上的 Kumanda 数据文件夹，绝不会上传。</li></ul>
@@ -53,9 +54,11 @@ d.className+=' js os-'+os})();
 <h2 id="权限">权限</h2>
 <ul><li><strong>相机：</strong> 仅用于扫描桌面应用显示的配对二维码。不会拍摄、存储或发送任何照片或视频。</li><li><strong>本地网络：</strong> 用于在你自己的网络中查找并连接 Kumanda 桌面应用。</li><li><strong>通知（可选）：</strong> 用于在找到对局或轮到你选择或禁用英雄时提醒你。你可以随时拒绝或撤销此权限。</li></ul>
 <h2 id="推送通知可选iphone">推送通知（可选，iPhone）</h2>
-<p>如果你在 iPhone 上开启通知，应用会将 Apple 推送令牌注册到<strong>你自己的</strong>桌面应用。该令牌只保存在你的电脑上 （Kumanda 数据文件夹中）。通知由你的电脑通过 Apple Push Notification service（APNs）发送，使用的是<strong>你</strong>提供的 APNs 密钥。 开发者无法访问该令牌或通知。在 Android 上，通知由应用自身生成，不使用任何推送服务。通知开启期间， 后台服务会保持与你自己电脑的连接，以便应用察觉到对局或轮到你的时刻；它只连接你的电脑。</p>
+<p>如果你在 iPhone 上开启通知，应用会将 Apple 推送令牌注册到<strong>你自己的</strong>桌面应用。这些令牌只保存在你的电脑上 （Kumanda 数据文件夹中）。当找到对局、轮到你，或锁屏上的实时活动发生变化时，你的电脑会向 Kumanda 推送中继 （<code>push.kumanda.site</code>）发送一个简短的请求，由中继转发给 Apple Push Notification service（APNs）。Apple 要求发送密钥 由开发者保管，这就是中继存在的原因。</p>
+<p>每个中继请求只包含：推送令牌、事件（例如“找到对局”或“轮到你了”）、队列名称、你所选英雄的名称、当前阶段及其计时器， 以及你电脑的本地网络地址（以便点按通知时打开正确的电脑）。请求中不包含你的 Riot ID、召唤师名、聊天、好友或对局历史。 通知文本是应用内置的固定语句。</p>
+<p>中继是无状态的：它不存储也不记录请求，把通知交给 Apple 后不保留任何内容。中继运行在 Deno Deploy 上，该平台可能会根据 其自身的隐私政策保留标准技术日志（例如 IP 地址）。如果你在电脑上配置了自己的 APNs 密钥，通知会直接从你的电脑发送到 Apple， 不会使用中继。在应用中关闭通知或设置 <code>KUMANDA_PUSH_RELAY=off</code> 会停止所有中继请求。 在 Android 上，通知由应用自身生成，不使用任何推送服务。通知开启期间， 后台服务会保持与你自己电脑的连接，以便应用察觉到对局或轮到你的时刻；它只连接你的电脑。</p>
 <h2 id="第三方">第三方</h2>
-<p>Kumanda 不包含任何第三方分析、广告或跟踪 SDK。Kumanda 只与你电脑上的 League 客户端、游戏的本地 Live Client Data API、 GitHub 和 CommunityDragon（见上文“互联网连接”），以及（仅在你配置的情况下）Apple APNs 通信。你对英雄联盟的使用受 Riot Games 自身的条款和隐私政策约束。</p>
+<p>Kumanda 不包含任何第三方分析、广告或跟踪 SDK。Kumanda 只与你电脑上的 League 客户端、游戏的本地 Live Client Data API、 GitHub 和 CommunityDragon（见上文“互联网连接”），以及（仅在你开启 iPhone 通知的情况下）Kumanda 推送中继（托管于 Deno Deploy）和 Apple APNs 通信。你对英雄联盟的使用受 Riot Games 自身的条款和隐私政策约束。</p>
 <h2 id="儿童">儿童</h2>
 <p>Kumanda 不会故意收集任何人（包括儿童）的数据。</p>
 <h2 id="变更">变更</h2>

@@ -2,15 +2,16 @@
 
 **Kumanda**: điều khiển Liên Minh Huyền Thoại bằng điện thoại (ứng dụng máy tính, ứng dụng iOS/Android và giao diện web)
 
-Ngày có hiệu lực: **2026-12-07**
+Ngày có hiệu lực: **2026-12-09**
 
 *Đây là bản dịch. Nếu có khác biệt so với [bản tiếng Anh](../privacy.html), bản tiếng Anh sẽ được áp dụng.*
 
 ## Tóm tắt
 
 Kumanda không thu thập, bán hay chia sẻ bất kỳ dữ liệu cá nhân nào. Không có tài khoản, không có phân tích,
-không có quảng cáo, không có theo dõi và không có máy chủ đám mây Kumanda. Dữ liệu trò chơi của bạn chỉ nằm giữa điện thoại
-và máy tính của chính bạn trong mạng cục bộ.
+không có quảng cáo và không có theo dõi. Dữ liệu trò chơi của bạn chỉ nằm giữa điện thoại và máy tính của chính bạn
+trong mạng cục bộ. Ngoại lệ duy nhất là thông báo iPhone tùy chọn, vốn đi qua một máy chủ chuyển tiếp nhỏ không lưu
+lại gì (xem mục "Thông báo đẩy" bên dưới).
 
 ## Cách Kumanda hoạt động
 
@@ -18,12 +19,14 @@ và máy tính của chính bạn trong mạng cục bộ.
   chạy trên cùng máy tính đó (qua API cục bộ của client tại `127.0.0.1`) và cung cấp giao diện Kumanda
   trong mạng cục bộ của bạn.
 - **Ứng dụng điện thoại** và **giao diện web** kết nối trực tiếp với ứng dụng máy tính đó qua mạng cục bộ
-  của bạn (Wi-Fi). Không có dữ liệu nào đi qua máy chủ do nhà phát triển vận hành.
+  của bạn (Wi-Fi). Không có dữ liệu nào đi qua máy chủ do nhà phát triển vận hành, ngoại trừ
+  thông báo iPhone tùy chọn (xem mục "Thông báo đẩy" bên dưới).
 
 ## Dữ liệu chúng tôi thu thập
 
-**Không có.** Nhà phát triển không nhận bất kỳ dữ liệu nào từ Kumanda: không có tên, không có Riot ID, không có dữ liệu
-trận đấu, không có mã định danh thiết bị, không có thống kê sử dụng và không có báo cáo sự cố.
+**Không có.** Nhà phát triển không thu thập hay lưu trữ bất kỳ dữ liệu nào từ Kumanda: không có tên, không có Riot ID, không có lịch sử
+đấu, không có mã định danh thiết bị, không có thống kê sử dụng và không có báo cáo sự cố. Máy chủ chuyển tiếp thông báo được mô tả
+bên dưới chỉ chuyển tin nhắn tới Apple và không giữ lại gì.
 
 ## Dữ liệu được xử lý trên thiết bị của chính bạn
 
@@ -67,10 +70,22 @@ hình ảnh tướng và biểu tượng từ CommunityDragon.
 
 ## Thông báo đẩy (tùy chọn, iPhone)
 
-Nếu bạn bật thông báo trên iPhone, ứng dụng sẽ đăng ký một mã thông báo đẩy của Apple với ứng dụng máy tính **của chính bạn**.
-Mã này chỉ được lưu trên máy tính của bạn (trong thư mục dữ liệu Kumanda). Thông báo
-được gửi từ máy tính của bạn qua dịch vụ Apple Push Notification service (APNs), sử dụng khóa APNs do
-**bạn** cung cấp. Nhà phát triển không có quyền truy cập vào mã này hay các thông báo. Trên Android,
+Nếu bạn bật thông báo trên iPhone, ứng dụng sẽ đăng ký các mã thông báo đẩy của Apple với ứng dụng máy tính **của chính bạn**.
+Các mã này chỉ được lưu trên máy tính của bạn (trong thư mục dữ liệu Kumanda). Khi tìm thấy trận, khi đến lượt bạn hoặc khi
+Live Activity trên màn hình khóa thay đổi, máy tính của bạn gửi một yêu cầu ngắn tới máy chủ chuyển tiếp thông báo đẩy của Kumanda
+(`push.kumanda.site`), máy chủ này chuyển tiếp yêu cầu tới dịch vụ Apple Push Notification service (APNs). Apple yêu cầu khóa gửi
+phải nằm trong tay nhà phát triển, vì vậy mới cần máy chủ chuyển tiếp.
+
+Mỗi yêu cầu tới máy chủ chuyển tiếp chỉ chứa: mã thông báo đẩy, sự kiện (ví dụ "đã tìm thấy trận" hoặc "đến lượt bạn"), tên hàng chờ,
+tên tướng bạn đã chọn, giai đoạn và bộ đếm giờ của giai đoạn đó, cùng địa chỉ mạng cục bộ của máy tính bạn (để khi chạm vào thông báo
+sẽ mở đúng máy tính). Yêu cầu không chứa Riot ID, tên triệu hồi sư, trò chuyện, bạn bè hay lịch sử đấu của bạn. Nội dung thông báo
+là các cụm từ cố định được tích hợp sẵn trong ứng dụng.
+
+Máy chủ chuyển tiếp không lưu trạng thái: nó không lưu trữ hay ghi nhật ký yêu cầu và không giữ lại gì sau khi chuyển thông báo
+tới Apple. Máy chủ chạy trên Deno Deploy, nền tảng này có thể lưu nhật ký kỹ thuật tiêu chuẩn (như địa chỉ IP) theo chính sách
+quyền riêng tư của riêng họ. Nếu bạn tự thiết lập khóa APNs của mình trên máy tính, thông báo sẽ đi thẳng từ máy tính của bạn
+tới Apple và máy chủ chuyển tiếp không được sử dụng. Tắt thông báo trong ứng dụng hoặc đặt `KUMANDA_PUSH_RELAY=off` sẽ dừng
+mọi yêu cầu tới máy chủ chuyển tiếp. Trên Android,
 thông báo do chính ứng dụng tạo ra; không sử dụng dịch vụ đẩy nào. Khi thông báo
 được bật, một dịch vụ chạy nền giữ kết nối tới máy tính của chính bạn để ứng dụng có thể nhận biết
 khi tìm thấy trận hoặc đến lượt bạn; dịch vụ này chỉ kết nối với máy tính của bạn.
@@ -79,7 +94,7 @@ khi tìm thấy trận hoặc đến lượt bạn; dịch vụ này chỉ kết
 
 Kumanda không tích hợp SDK phân tích, quảng cáo hay theo dõi của bên thứ ba. Kumanda chỉ giao tiếp
 với client Liên Minh trên máy tính của bạn, Live Client Data API cục bộ của trò chơi, GitHub và
-CommunityDragon (xem mục "Kết nối Internet" ở trên), và (chỉ khi bạn tự cấu hình) Apple APNs. Việc bạn sử dụng Liên Minh Huyền Thoại tuân theo các điều khoản
+CommunityDragon (xem mục "Kết nối Internet" ở trên), và, chỉ khi bạn bật thông báo iPhone, máy chủ chuyển tiếp thông báo đẩy của Kumanda (chạy trên Deno Deploy) cùng Apple APNs. Việc bạn sử dụng Liên Minh Huyền Thoại tuân theo các điều khoản
 và chính sách quyền riêng tư riêng của Riot Games.
 
 ## Trẻ em

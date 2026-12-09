@@ -2,28 +2,32 @@
 
 **Kumanda**: dálkový ovladač pro League of Legends v telefonu (desktopová aplikace, aplikace pro iOS/Android a webové rozhraní)
 
-Datum účinnosti: **2026-12-07**
+Datum účinnosti: **2026-12-09**
 
 *Toto je překlad. Pokud se liší od [anglické verze](../privacy.html), platí anglická verze.*
 
 ## Shrnutí
 
-Kumanda neshromažďuje, neprodává ani nesdílí žádné osobní údaje. Nejsou zde žádné účty, žádná analytika,
-žádná reklama, žádné sledování a žádné cloudové servery Kumanda. Tvoje herní data zůstávají mezi tvým telefonem
-a tvým vlastním počítačem v tvé místní síti.
+Kumanda neshromažďuje, neprodává ani nesdílí žádné osobní údaje. Nejsou zde žádné účty, žádná
+analytika, žádná reklama a žádné sledování. Tvoje herní data zůstávají mezi tvým telefonem a tvým
+vlastním počítačem v tvé místní síti. Jedinou výjimkou jsou volitelná oznámení na iPhonu, která
+procházejí malým předávacím serverem, jenž nic neukládá (viz níže „Push oznámení“).
 
 ## Jak Kumanda funguje
 
 - **Desktopová aplikace** běží na tvém vlastním počítači. Komunikuje s klientem League of Legends, který
   běží na stejném počítači (přes místní API klienta na `127.0.0.1`), a poskytuje rozhraní Kumanda
   ve tvé místní síti.
-- **Aplikace pro telefon** a **webové rozhraní** se k této desktopové aplikaci připojují přímo přes tvou místní
-  síť (Wi-Fi). Nic neprochází přes servery provozované vývojářem.
+- **Aplikace pro telefon** a **webové rozhraní** se k této desktopové aplikaci připojují přímo přes
+  tvou místní síť (Wi-Fi). Nic neprochází přes servery provozované vývojářem, s výjimkou volitelných
+  oznámení na iPhonu (viz níže „Push oznámení“).
 
 ## Údaje, které shromažďujeme
 
-**Žádné.** Vývojář od Kumanda nedostává žádná data: žádná jména, žádná Riot ID, žádná data o zápasech,
-žádné identifikátory zařízení, žádné statistiky používání a žádná hlášení o pádech.
+**Žádné.** Vývojář z Kumanda neshromažďuje ani neukládá žádná data: žádná jména, žádná Riot ID,
+žádnou historii zápasů, žádné identifikátory zařízení, žádné statistiky používání a žádná hlášení o
+pádech. Předávací server oznámení popsaný níže jen předává zprávy společnosti Apple a nic si
+neponechává.
 
 ## Údaje zpracovávané na tvých vlastních zařízeních
 
@@ -66,20 +70,37 @@ obrázky šampionů a ikon z CommunityDragon.
 
 ## Push oznámení (volitelné, iPhone)
 
-Pokud na iPhonu zapneš oznámení, aplikace zaregistruje push token Apple u **tvé vlastní**
-desktopové aplikace. Token se ukládá jen na tvém počítači (v datové složce Kumanda). Oznámení
-se odesílají z tvého počítače přes službu Apple Push Notification service (APNs) pomocí klíče APNs, který
-poskytneš **ty**. Vývojář nemá k tokenu ani k oznámením žádný přístup. Na Androidu
-oznámení vytváří přímo aplikace; nepoužívá se žádná push služba. Dokud jsou oznámení
-zapnutá, služba na pozadí udržuje otevřené připojení k tvému vlastnímu počítači, aby si aplikace mohla všimnout
-zápasu nebo toho, že jsi na řadě; připojuje se jen k tvému počítači.
+Pokud na iPhonu zapneš oznámení, aplikace zaregistruje push tokeny Apple u **tvé vlastní**
+desktopové aplikace. Tokeny se ukládají jen na tvém počítači (v datové složce Kumanda). Když se
+najde zápas, když jsi na řadě nebo když se změní živá aktivita na zamčené obrazovce, tvůj počítač
+pošle krátký požadavek na push předávací server Kumanda (`push.kumanda.site`), který ho přepošle
+službě Apple Push Notification service (APNs). Apple vyžaduje, aby odesílací klíč zůstal u vývojáře,
+a proto předávací server existuje.
+
+Každý požadavek na předávací server obsahuje jen: push token, událost (například „zápas nalezen“
+nebo „jsi na řadě“), název fronty, jméno vybraného šampiona, fázi a její časovač a adresu tvého
+počítače v místní síti (aby klepnutí na oznámení otevřelo správný počítač). Neobsahuje tvé Riot ID,
+jméno vyvolávače, chat, přátele ani historii zápasů. Texty oznámení jsou pevné fráze zabudované v
+aplikaci.
+
+Předávací server je bezstavový: požadavky neukládá ani nezaznamenává a po předání oznámení
+společnosti Apple si nic neponechává. Běží na platformě Deno Deploy, která může podle svých
+vlastních zásad ochrany osobních údajů uchovávat standardní technické logy (například IP adresy).
+Pokud si na počítači nastavíš vlastní klíč APNs, oznámení jdou z tvého počítače přímo k Apple a
+předávací server se nepoužívá. Vypnutí oznámení v aplikaci nebo nastavení `KUMANDA_PUSH_RELAY=off`
+zastaví všechny požadavky na předávací server. Na Androidu oznámení vytváří přímo aplikace;
+nepoužívá se žádná push služba. Dokud jsou oznámení zapnutá, služba na pozadí udržuje otevřené
+připojení k tvému vlastnímu počítači, aby si aplikace mohla všimnout zápasu nebo toho, že jsi na
+řadě; připojuje se jen k tvému počítači.
 
 ## Třetí strany
 
 Kumanda neobsahuje žádné SDK třetích stran pro analytiku, reklamu ani sledování. Kumanda komunikuje
 jen s klientem League na tvém počítači, s místním rozhraním Live Client Data API hry, s GitHubem a
-CommunityDragon (viz výše „Internetová připojení“) a (jen pokud to nastavíš) se službou Apple APNs. Na tvé používání League of Legends se vztahují vlastní podmínky
-a zásady ochrany osobních údajů společnosti Riot Games.
+CommunityDragon (viz výše „Internetová připojení“) a, jen pokud zapneš oznámení na iPhonu, s push
+předávacím serverem Kumanda (hostovaným na Deno Deploy) a se službou Apple APNs. Na tvé používání
+League of Legends se vztahují vlastní podmínky a zásady ochrany osobních údajů společnosti Riot
+Games.
 
 ## Děti
 
