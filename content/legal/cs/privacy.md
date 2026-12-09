@@ -84,7 +84,7 @@ jméno vyvolávače, chat, přátele ani historii zápasů. Texty oznámení jso
 aplikaci.
 
 Předávací server je bezstavový: požadavky neukládá ani nezaznamenává a po předání oznámení
-společnosti Apple si nic neponechává. Běží na platformě Deno Deploy, která může podle svých
+společnosti Apple si nic neponechává. Běží na platformě Cloudflare Workers, která může podle svých
 vlastních zásad ochrany osobních údajů uchovávat standardní technické logy (například IP adresy).
 Pokud si na počítači nastavíš vlastní klíč APNs, oznámení jdou z tvého počítače přímo k Apple a
 předávací server se nepoužívá. Vypnutí oznámení v aplikaci nebo nastavení `KUMANDA_PUSH_RELAY=off`
@@ -98,7 +98,7 @@ připojení k tvému vlastnímu počítači, aby si aplikace mohla všimnout zá
 Kumanda neobsahuje žádné SDK třetích stran pro analytiku, reklamu ani sledování. Kumanda komunikuje
 jen s klientem League na tvém počítači, s místním rozhraním Live Client Data API hry, s GitHubem a
 CommunityDragon (viz výše „Internetová připojení“) a, jen pokud zapneš oznámení na iPhonu, s push
-předávacím serverem Kumanda (hostovaným na Deno Deploy) a se službou Apple APNs. Na tvé používání
+předávacím serverem Kumanda (hostovaným na Cloudflare Workers) a se službou Apple APNs. Na tvé používání
 League of Legends se vztahují vlastní podmínky a zásady ochrany osobních údajů společnosti Riot
 Games.
 

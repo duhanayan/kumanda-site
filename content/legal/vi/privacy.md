@@ -82,7 +82,7 @@ sẽ mở đúng máy tính). Yêu cầu không chứa Riot ID, tên triệu h�
 là các cụm từ cố định được tích hợp sẵn trong ứng dụng.
 
 Máy chủ chuyển tiếp không lưu trạng thái: nó không lưu trữ hay ghi nhật ký yêu cầu và không giữ lại gì sau khi chuyển thông báo
-tới Apple. Máy chủ chạy trên Deno Deploy, nền tảng này có thể lưu nhật ký kỹ thuật tiêu chuẩn (như địa chỉ IP) theo chính sách
+tới Apple. Máy chủ chạy trên Cloudflare Workers, nền tảng này có thể lưu nhật ký kỹ thuật tiêu chuẩn (như địa chỉ IP) theo chính sách
 quyền riêng tư của riêng họ. Nếu bạn tự thiết lập khóa APNs của mình trên máy tính, thông báo sẽ đi thẳng từ máy tính của bạn
 tới Apple và máy chủ chuyển tiếp không được sử dụng. Tắt thông báo trong ứng dụng hoặc đặt `KUMANDA_PUSH_RELAY=off` sẽ dừng
 mọi yêu cầu tới máy chủ chuyển tiếp. Trên Android,
@@ -94,7 +94,7 @@ khi tìm thấy trận hoặc đến lượt bạn; dịch vụ này chỉ kết
 
 Kumanda không tích hợp SDK phân tích, quảng cáo hay theo dõi của bên thứ ba. Kumanda chỉ giao tiếp
 với client Liên Minh trên máy tính của bạn, Live Client Data API cục bộ của trò chơi, GitHub và
-CommunityDragon (xem mục "Kết nối Internet" ở trên), và, chỉ khi bạn bật thông báo iPhone, máy chủ chuyển tiếp thông báo đẩy của Kumanda (chạy trên Deno Deploy) cùng Apple APNs. Việc bạn sử dụng Liên Minh Huyền Thoại tuân theo các điều khoản
+CommunityDragon (xem mục "Kết nối Internet" ở trên), và, chỉ khi bạn bật thông báo iPhone, máy chủ chuyển tiếp thông báo đẩy của Kumanda (chạy trên Cloudflare Workers) cùng Apple APNs. Việc bạn sử dụng Liên Minh Huyền Thoại tuân theo các điều khoản
 và chính sách quyền riêng tư riêng của Riot Games.
 
 ## Trẻ em

@@ -85,7 +85,7 @@ computador certo). Ela não contém o seu Riot ID, nome de invocador, chat, amig
 partidas. Os textos das notificações são frases fixas incluídas no app.
 
 O retransmissor não guarda estado: ele não armazena nem registra as solicitações e não guarda nada
-depois de repassar a notificação à Apple. Ele roda no Deno Deploy, cuja plataforma pode manter logs
+depois de repassar a notificação à Apple. Ele roda no Cloudflare Workers, cuja plataforma pode manter logs
 técnicos padrão (como endereços IP) de acordo com a política de privacidade dela. Se você configurar
 a sua própria chave APNs no seu computador, as notificações vão diretamente do seu computador para a
 Apple e o retransmissor não é usado. Desativar as notificações no app ou definir
@@ -99,7 +99,7 @@ para que o app perceba uma partida ou a sua vez; ele se conecta apenas ao seu co
 O Kumanda não inclui SDKs de terceiros para análises, publicidade ou rastreamento. O Kumanda se
 comunica apenas com o cliente de League no seu computador, a Live Client Data API local do jogo, o
 GitHub e o CommunityDragon (veja "Conexões com a internet" acima) e, só se você ativar as
-notificações do iPhone, o retransmissor push do Kumanda (hospedado no Deno Deploy) e o Apple APNs. O
+notificações do iPhone, o retransmissor push do Kumanda (hospedado no Cloudflare Workers) e o Apple APNs. O
 seu uso de League of Legends é regido pelos termos e pela política de privacidade da própria Riot
 Games.
 

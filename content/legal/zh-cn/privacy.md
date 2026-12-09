@@ -65,7 +65,7 @@ Kumanda 不收集、出售或共享任何个人数据。没有账户、没有分
 以及你电脑的本地网络地址（以便点按通知时打开正确的电脑）。请求中不包含你的 Riot ID、召唤师名、聊天、好友或对局历史。
 通知文本是应用内置的固定语句。
 
-中继是无状态的：它不存储也不记录请求，把通知交给 Apple 后不保留任何内容。中继运行在 Deno Deploy 上，该平台可能会根据
+中继是无状态的：它不存储也不记录请求，把通知交给 Apple 后不保留任何内容。中继运行在 Cloudflare Workers 上，该平台可能会根据
 其自身的隐私政策保留标准技术日志（例如 IP 地址）。如果你在电脑上配置了自己的 APNs 密钥，通知会直接从你的电脑发送到 Apple，
 不会使用中继。在应用中关闭通知或设置 `KUMANDA_PUSH_RELAY=off` 会停止所有中继请求。
 在 Android 上，通知由应用自身生成，不使用任何推送服务。通知开启期间，
@@ -74,7 +74,7 @@ Kumanda 不收集、出售或共享任何个人数据。没有账户、没有分
 ## 第三方
 
 Kumanda 不包含任何第三方分析、广告或跟踪 SDK。Kumanda 只与你电脑上的 League 客户端、游戏的本地 Live Client Data API、
-GitHub 和 CommunityDragon（见上文“互联网连接”），以及（仅在你开启 iPhone 通知的情况下）Kumanda 推送中继（托管于 Deno Deploy）和 Apple APNs 通信。你对英雄联盟的使用受
+GitHub 和 CommunityDragon（见上文“互联网连接”），以及（仅在你开启 iPhone 通知的情况下）Kumanda 推送中继（托管于 Cloudflare Workers）和 Apple APNs 通信。你对英雄联盟的使用受
 Riot Games 自身的条款和隐私政策约束。
 
 ## 儿童
