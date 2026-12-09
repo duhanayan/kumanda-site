@@ -85,7 +85,7 @@ potrivit). Nu conține Riot ID-ul tău, numele de invocator, chatul, prietenii s
 meciurilor. Textele notificărilor sunt fraze fixe incluse în aplicație.
 
 Releul nu păstrează nicio stare: nu stochează și nu înregistrează cererile și nu păstrează nimic
-după ce transmite notificarea către Apple. Rulează pe Deno Deploy, a cărui platformă poate păstra
+după ce transmite notificarea către Apple. Rulează pe Cloudflare Workers, a cărui platformă poate păstra
 jurnale tehnice standard (cum ar fi adrese IP) conform propriei politici de confidențialitate. Dacă
 îți configurezi propria cheie APNs pe computer, notificările merg direct de pe computerul tău la
 Apple și releul nu este folosit. Dezactivarea notificărilor în aplicație sau setarea
@@ -99,7 +99,7 @@ poată observa un meci sau rândul tău; se conectează doar la computerul tău.
 Kumanda nu include SDK-uri terțe de analiză, publicitate sau urmărire. Kumanda comunică doar cu
 clientul League de pe computerul tău, cu Live Client Data API-ul local al jocului, cu GitHub și cu
 CommunityDragon (vezi „Conexiuni la internet” mai sus) și, doar dacă activezi notificările pe
-iPhone, cu releul push Kumanda (găzduit pe Deno Deploy) și cu Apple APNs. Utilizarea League of
+iPhone, cu releul push Kumanda (găzduit pe Cloudflare Workers) și cu Apple APNs. Utilizarea League of
 Legends este guvernată de termenii și politica de confidențialitate proprii ale Riot Games.
 
 ## Copii

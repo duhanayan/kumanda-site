@@ -83,7 +83,7 @@ computer (così toccando la notifica si apre il computer giusto). Non contiene i
 chat, gli amici o lo storico delle partite. I testi delle notifiche sono frasi fisse incluse nell'app.
 
 Il relay è stateless: non salva né registra le richieste e non conserva nulla dopo aver passato la notifica ad Apple.
-Funziona su Deno Deploy, la cui piattaforma può conservare log tecnici standard (come gli indirizzi IP) secondo la
+Funziona su Cloudflare Workers, la cui piattaforma può conservare log tecnici standard (come gli indirizzi IP) secondo la
 propria informativa sulla privacy. Se configuri una tua chiave APNs sul computer, le notifiche vanno direttamente dal tuo
 computer ad Apple e il relay non viene usato. Disattivare le notifiche nell'app o impostare `KUMANDA_PUSH_RELAY=off`
 interrompe tutte le richieste al relay. Su Android,
@@ -96,7 +96,7 @@ partita o del tuo turno; si collega solo al tuo computer.
 Kumanda non include SDK di terze parti per analisi, pubblicità o tracciamento. Kumanda comunica
 solo con il client di League sul tuo computer, la Live Client Data API locale del gioco, GitHub e
 CommunityDragon (vedi "Connessioni Internet" sopra) e, solo se attivi le notifiche su iPhone, con il relay push di
-Kumanda (ospitato su Deno Deploy) e Apple APNs. Il tuo utilizzo di League of Legends è regolato dai termini
+Kumanda (ospitato su Cloudflare Workers) e Apple APNs. Il tuo utilizzo di League of Legends è regolato dai termini
 e dall'informativa sulla privacy di Riot Games.
 
 ## Minori

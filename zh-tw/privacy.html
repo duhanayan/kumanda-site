@@ -56,9 +56,9 @@ d.className+=' js os-'+os})();
 <h2 id="推播通知選用iphone">推播通知（選用，iPhone）</h2>
 <p>如果您在 iPhone 上開啟通知，應用程式會將 Apple 推播權杖註冊到<strong>您自己的</strong>桌面應用程式。這些權杖只會儲存在您的電腦上 （Kumanda 資料夾中）。當找到對戰、輪到您，或鎖定畫面上的即時動態有所變化時，您的電腦會向 Kumanda 推播中繼 （<code>push.kumanda.site</code>）傳送一個簡短的請求，由中繼轉發給 Apple Push Notification service（APNs）。Apple 要求傳送金鑰 由開發者保管，這就是中繼存在的原因。</p>
 <p>每個中繼請求只包含：推播權杖、事件（例如「找到對戰」或「輪到您了」）、佇列名稱、您所選英雄的名稱、目前階段及其計時器， 以及您電腦的區域網路位址（讓點按通知時能開啟正確的電腦）。請求中不包含您的 Riot ID、召喚師名稱、聊天、好友或對戰紀錄。 通知文字是應用程式內建的固定語句。</p>
-<p>中繼是無狀態的：它不儲存也不記錄請求，將通知交給 Apple 後不保留任何內容。中繼在 Deno Deploy 上執行，該平台可能會依據 其本身的隱私權政策保留標準技術記錄（例如 IP 位址）。如果您在電腦上設定了自己的 APNs 金鑰，通知會直接從您的電腦傳送到 Apple， 不會使用中繼。在應用程式中關閉通知或設定 <code>KUMANDA_PUSH_RELAY=off</code> 會停止所有中繼請求。 在 Android 上，通知由應用程式本身產生，不使用任何推播服務。通知開啟期間， 背景服務會維持與您自己電腦的連線，讓應用程式能察覺對戰或輪到您的時刻；它只會連線到您的電腦。</p>
+<p>中繼是無狀態的：它不儲存也不記錄請求，將通知交給 Apple 後不保留任何內容。中繼在 Cloudflare Workers 上執行，該平台可能會依據 其本身的隱私權政策保留標準技術記錄（例如 IP 位址）。如果您在電腦上設定了自己的 APNs 金鑰，通知會直接從您的電腦傳送到 Apple， 不會使用中繼。在應用程式中關閉通知或設定 <code>KUMANDA_PUSH_RELAY=off</code> 會停止所有中繼請求。 在 Android 上，通知由應用程式本身產生，不使用任何推播服務。通知開啟期間， 背景服務會維持與您自己電腦的連線，讓應用程式能察覺對戰或輪到您的時刻；它只會連線到您的電腦。</p>
 <h2 id="第三方">第三方</h2>
-<p>Kumanda 不包含任何第三方分析、廣告或追蹤 SDK。Kumanda 只會與您電腦上的 League 用戶端、遊戲的本機 Live Client Data API、 GitHub 與 CommunityDragon（見上方「網際網路連線」），以及（僅在您開啟 iPhone 通知的情況下）Kumanda 推播中繼（託管於 Deno Deploy）與 Apple APNs 通訊。您對英雄聯盟的使用受 Riot Games 本身的條款與隱私權政策規範。</p>
+<p>Kumanda 不包含任何第三方分析、廣告或追蹤 SDK。Kumanda 只會與您電腦上的 League 用戶端、遊戲的本機 Live Client Data API、 GitHub 與 CommunityDragon（見上方「網際網路連線」），以及（僅在您開啟 iPhone 通知的情況下）Kumanda 推播中繼（託管於 Cloudflare Workers）與 Apple APNs 通訊。您對英雄聯盟的使用受 Riot Games 本身的條款與隱私權政策規範。</p>
 <h2 id="兒童">兒童</h2>
 <p>Kumanda 不會蓄意收集任何人（包括兒童）的資料。</p>
 <h2 id="變更">變更</h2>

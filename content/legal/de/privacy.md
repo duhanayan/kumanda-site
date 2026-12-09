@@ -83,7 +83,7 @@ enthält nicht deine Riot ID, deinen Beschwörernamen, Chat, Freunde oder Matchv
 feste, in die App eingebaute Formulierungen.
 
 Das Relay ist zustandslos: Es speichert oder protokolliert keine Anfragen und behält nichts, nachdem es die
-Benachrichtigung an Apple übergeben hat. Es läuft auf Deno Deploy; diese Plattform kann nach ihrer eigenen
+Benachrichtigung an Apple übergeben hat. Es läuft auf Cloudflare Workers; diese Plattform kann nach ihrer eigenen
 Datenschutzerklärung übliche technische Logs (etwa IP-Adressen) aufbewahren. Wenn du auf deinem Computer deinen eigenen
 APNs-Schlüssel einrichtest, gehen Benachrichtigungen direkt von deinem Computer an Apple und das Relay wird nicht
 verwendet. Wenn du Benachrichtigungen in der App deaktivierst oder `KUMANDA_PUSH_RELAY=off` setzt, werden keine
@@ -97,7 +97,7 @@ deinen Zug bemerken kann; er verbindet sich nur mit deinem Computer.
 Kumanda enthält keine SDKs von Drittanbietern für Analyse, Werbung oder Tracking. Kumanda kommuniziert
 nur mit dem League Client auf deinem Computer, der lokalen Live Client Data API des Spiels, GitHub und
 CommunityDragon (siehe „Internetverbindungen“ oben) sowie, nur wenn du iPhone-Benachrichtigungen aktivierst, mit dem
-Kumanda-Push-Relay (gehostet auf Deno Deploy) und Apple APNs. Für deine Nutzung von League of Legends gelten die eigenen
+Kumanda-Push-Relay (gehostet auf Cloudflare Workers) und Apple APNs. Für deine Nutzung von League of Legends gelten die eigenen
 Nutzungsbedingungen und die Datenschutzerklärung von Riot Games.
 
 ## Kinder

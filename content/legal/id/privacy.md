@@ -82,7 +82,7 @@ komputer yang tepat). Permintaan ini tidak berisi Riot ID, nama Summoner, chat, 
 notifikasi adalah frasa tetap yang sudah tertanam di aplikasi.
 
 Relay ini bersifat stateless: relay tidak menyimpan atau mencatat permintaan dan tidak menyimpan apa pun setelah meneruskan
-notifikasi ke Apple. Relay berjalan di Deno Deploy, yang platformnya dapat menyimpan log teknis standar (seperti alamat IP)
+notifikasi ke Apple. Relay berjalan di Cloudflare Workers, yang platformnya dapat menyimpan log teknis standar (seperti alamat IP)
 sesuai kebijakan privasinya sendiri. Jika Anda memasang kunci APNs Anda sendiri di komputer, notifikasi dikirim langsung dari
 komputer Anda ke Apple dan relay tidak digunakan. Mematikan notifikasi di aplikasi atau mengatur `KUMANDA_PUSH_RELAY=off`
 menghentikan semua permintaan ke relay. Di Android,
@@ -94,7 +94,7 @@ pertandingan atau giliran Anda; layanan ini hanya terhubung ke komputer Anda.
 
 Kumanda tidak menyertakan SDK analitik, iklan, atau pelacakan pihak ketiga. Kumanda hanya berkomunikasi
 dengan klien League di komputer Anda, Live Client Data API lokal milik game, GitHub, dan
-CommunityDragon (lihat "Koneksi internet" di atas), serta, hanya jika Anda mengaktifkan notifikasi iPhone, relay push Kumanda (di-hosting di Deno Deploy) dan Apple APNs. Penggunaan League of Legends oleh Anda diatur oleh ketentuan
+CommunityDragon (lihat "Koneksi internet" di atas), serta, hanya jika Anda mengaktifkan notifikasi iPhone, relay push Kumanda (di-hosting di Cloudflare Workers) dan Apple APNs. Penggunaan League of Legends oleh Anda diatur oleh ketentuan
 dan kebijakan privasi Riot Games sendiri.
 
 ## Anak-anak

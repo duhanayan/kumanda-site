@@ -88,7 +88,7 @@ nyíljon meg). Nem tartalmazza a Riot ID-det, az idézőnevedet, a csevegést, a
 meccselőzményeidet. Az értesítések szövegei az alkalmazásba épített, rögzített kifejezések.
 
 A továbbítószerver állapotmentes: nem tárolja és nem naplózza a kéréseket, és semmit sem őriz meg,
-miután továbbította az értesítést az Apple-nek. A Deno Deploy platformon fut, amely a saját
+miután továbbította az értesítést az Apple-nek. A Cloudflare Workers platformon fut, amely a saját
 adatvédelmi irányelvei szerint szokásos technikai naplókat (például IP-címeket) őrizhet meg. Ha
 saját APNs-kulcsot állítasz be a számítógépeden, az értesítések közvetlenül a számítógépedről mennek
 az Apple-höz, és a továbbítószerver nincs használatban. Az értesítések kikapcsolása az alkalmazásban
@@ -103,7 +103,7 @@ következel; csak a számítógépedhez csatlakozik.
 A Kumanda nem tartalmaz harmadik féltől származó analitikai, reklám- vagy követő SDK-kat. A Kumanda
 csak a számítógépeden futó League klienssel, a játék helyi Live Client Data API-jával, a GitHubbal
 és a CommunityDragonnal (lásd fent az „Internetkapcsolatok” részt), valamint, csak ha bekapcsolod az
-iPhone-értesítéseket, a Kumanda push-továbbítószerverével (a Deno Deploy platformon) és az Apple
+iPhone-értesítéseket, a Kumanda push-továbbítószerverével (a Cloudflare Workers platformon) és az Apple
 APNs szolgáltatással kommunikál. A League of Legends használatára a Riot Games saját felhasználási
 feltételei és adatvédelmi irányelvei vonatkoznak.
 

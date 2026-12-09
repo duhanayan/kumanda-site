@@ -83,7 +83,7 @@ invocador, el chat, tus amigos ni tu historial de partidas. Los textos de las no
 en la aplicación.
 
 El relé no tiene estado: no guarda ni registra las solicitudes y no conserva nada después de entregar la notificación a
-Apple. Funciona en Deno Deploy, cuya plataforma puede conservar registros técnicos estándar (como direcciones IP) según
+Apple. Funciona en Cloudflare Workers, cuya plataforma puede conservar registros técnicos estándar (como direcciones IP) según
 su propia política de privacidad. Si configuras tu propia clave APNs en tu ordenador, las notificaciones van
 directamente de tu ordenador a Apple y no se usa el relé. Desactivar las notificaciones en la aplicación o configurar
 `KUMANDA_PUSH_RELAY=off` detiene todas las solicitudes al relé. En Android,
@@ -96,7 +96,7 @@ partida o tu turno; solo se conecta a tu ordenador.
 Kumanda no incluye SDK de terceros de analítica, publicidad ni seguimiento. Kumanda se comunica
 solo con el cliente de League en tu ordenador, la Live Client Data API local del juego, GitHub y
 CommunityDragon (consulta "Conexiones a Internet" más arriba) y, solo si activas las notificaciones del iPhone, con el
-relé push de Kumanda (alojado en Deno Deploy) y Apple APNs. Tu uso de League of Legends se rige por los términos
+relé push de Kumanda (alojado en Cloudflare Workers) y Apple APNs. Tu uso de League of Legends se rige por los términos
 y la política de privacidad propios de Riot Games.
 
 ## Menores

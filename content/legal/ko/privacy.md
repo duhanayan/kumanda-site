@@ -68,7 +68,7 @@ Apple Push Notification service(APNs)로 전달합니다. Apple은 발송 키를
 채팅, 친구, 매치 기록은 포함되지 않습니다. 알림 문구는 앱에 내장된 고정 문구입니다.
 
 릴레이는 상태를 저장하지 않습니다(stateless). 요청을 저장하거나 기록하지 않으며, 알림을 Apple에 전달한 뒤에는 아무것도
-보관하지 않습니다. 릴레이는 Deno Deploy에서 실행되며, 이 플랫폼은 자체 개인정보 처리방침에 따라 표준 기술 로그(IP 주소 등)를
+보관하지 않습니다. 릴레이는 Cloudflare Workers에서 실행되며, 이 플랫폼은 자체 개인정보 처리방침에 따라 표준 기술 로그(IP 주소 등)를
 보관할 수 있습니다. 사용자의 컴퓨터에 직접 APNs 키를 설정하면 알림이 사용자의 컴퓨터에서 Apple로 바로 전송되며 릴레이는
 사용되지 않습니다. 앱에서 알림을 끄거나 `KUMANDA_PUSH_RELAY=off`를 설정하면 모든 릴레이 요청이 중단됩니다. Android에서는
 알림을 앱 자체가 생성하며 푸시 서비스를 사용하지 않습니다. 알림이 켜져 있는 동안에는 앱이 매치나 사용자의 차례를
@@ -78,7 +78,7 @@ Apple Push Notification service(APNs)로 전달합니다. Apple은 발송 키를
 
 Kumanda에는 제3자 분석, 광고 또는 추적 SDK가 포함되어 있지 않습니다. Kumanda는 사용자 컴퓨터의 League 클라이언트,
 게임의 로컬 Live Client Data API, GitHub 및 CommunityDragon(위의 "인터넷 연결" 참조), 그리고 iPhone 알림을 켠 경우에만
-Kumanda 푸시 릴레이(Deno Deploy에서 호스팅) 및 Apple APNs와만 통신합니다. 리그 오브 레전드 이용에는 Riot Games의 자체 약관과 개인정보 처리방침이 적용됩니다.
+Kumanda 푸시 릴레이(Cloudflare Workers에서 호스팅) 및 Apple APNs와만 통신합니다. 리그 오브 레전드 이용에는 Riot Games의 자체 약관과 개인정보 처리방침이 적용됩니다.
 
 ## 아동
 

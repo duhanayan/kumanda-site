@@ -56,9 +56,9 @@ d.className+=' js os-'+os})();
 <h2 id="推送通知可选iphone">推送通知（可选，iPhone）</h2>
 <p>如果你在 iPhone 上开启通知，应用会将 Apple 推送令牌注册到<strong>你自己的</strong>桌面应用。这些令牌只保存在你的电脑上 （Kumanda 数据文件夹中）。当找到对局、轮到你，或锁屏上的实时活动发生变化时，你的电脑会向 Kumanda 推送中继 （<code>push.kumanda.site</code>）发送一个简短的请求，由中继转发给 Apple Push Notification service（APNs）。Apple 要求发送密钥 由开发者保管，这就是中继存在的原因。</p>
 <p>每个中继请求只包含：推送令牌、事件（例如“找到对局”或“轮到你了”）、队列名称、你所选英雄的名称、当前阶段及其计时器， 以及你电脑的本地网络地址（以便点按通知时打开正确的电脑）。请求中不包含你的 Riot ID、召唤师名、聊天、好友或对局历史。 通知文本是应用内置的固定语句。</p>
-<p>中继是无状态的：它不存储也不记录请求，把通知交给 Apple 后不保留任何内容。中继运行在 Deno Deploy 上，该平台可能会根据 其自身的隐私政策保留标准技术日志（例如 IP 地址）。如果你在电脑上配置了自己的 APNs 密钥，通知会直接从你的电脑发送到 Apple， 不会使用中继。在应用中关闭通知或设置 <code>KUMANDA_PUSH_RELAY=off</code> 会停止所有中继请求。 在 Android 上，通知由应用自身生成，不使用任何推送服务。通知开启期间， 后台服务会保持与你自己电脑的连接，以便应用察觉到对局或轮到你的时刻；它只连接你的电脑。</p>
+<p>中继是无状态的：它不存储也不记录请求，把通知交给 Apple 后不保留任何内容。中继运行在 Cloudflare Workers 上，该平台可能会根据 其自身的隐私政策保留标准技术日志（例如 IP 地址）。如果你在电脑上配置了自己的 APNs 密钥，通知会直接从你的电脑发送到 Apple， 不会使用中继。在应用中关闭通知或设置 <code>KUMANDA_PUSH_RELAY=off</code> 会停止所有中继请求。 在 Android 上，通知由应用自身生成，不使用任何推送服务。通知开启期间， 后台服务会保持与你自己电脑的连接，以便应用察觉到对局或轮到你的时刻；它只连接你的电脑。</p>
 <h2 id="第三方">第三方</h2>
-<p>Kumanda 不包含任何第三方分析、广告或跟踪 SDK。Kumanda 只与你电脑上的 League 客户端、游戏的本地 Live Client Data API、 GitHub 和 CommunityDragon（见上文“互联网连接”），以及（仅在你开启 iPhone 通知的情况下）Kumanda 推送中继（托管于 Deno Deploy）和 Apple APNs 通信。你对英雄联盟的使用受 Riot Games 自身的条款和隐私政策约束。</p>
+<p>Kumanda 不包含任何第三方分析、广告或跟踪 SDK。Kumanda 只与你电脑上的 League 客户端、游戏的本地 Live Client Data API、 GitHub 和 CommunityDragon（见上文“互联网连接”），以及（仅在你开启 iPhone 通知的情况下）Kumanda 推送中继（托管于 Cloudflare Workers）和 Apple APNs 通信。你对英雄联盟的使用受 Riot Games 自身的条款和隐私政策约束。</p>
 <h2 id="儿童">儿童</h2>
 <p>Kumanda 不会故意收集任何人（包括儿童）的数据。</p>
 <h2 id="变更">变更</h2>

@@ -85,7 +85,7 @@ Nie zawiera twojego Riot ID, nazwy przywoływacza, czatu, znajomych ani historii
 powiadomień to stałe frazy wbudowane w aplikację.
 
 Przekaźnik jest bezstanowy: nie przechowuje ani nie rejestruje żądań i niczego nie zachowuje po
-przekazaniu powiadomienia do Apple. Działa na Deno Deploy, którego platforma może przechowywać
+przekazaniu powiadomienia do Apple. Działa na Cloudflare Workers, którego platforma może przechowywać
 standardowe logi techniczne (takie jak adresy IP) zgodnie z własną polityką prywatności. Jeśli
 skonfigurujesz własny klucz APNs na swoim komputerze, powiadomienia trafiają bezpośrednio z twojego
 komputera do Apple, a przekaźnik nie jest używany. Wyłączenie powiadomień w aplikacji lub ustawienie
@@ -99,7 +99,7 @@ zauważyć mecz lub twoją kolej; łączy się tylko z twoim komputerem.
 Kumanda nie zawiera zewnętrznych SDK do analityki, reklam ani śledzenia. Kumanda komunikuje się
 tylko z klientem League na twoim komputerze, lokalnym Live Client Data API gry, GitHubem i
 CommunityDragon (zob. „Połączenia z internetem” powyżej) oraz, tylko jeśli włączysz powiadomienia na
-iPhonie, z przekaźnikiem push Kumanda (hostowanym na Deno Deploy) i z Apple APNs. Korzystanie z
+iPhonie, z przekaźnikiem push Kumanda (hostowanym na Cloudflare Workers) i z Apple APNs. Korzystanie z
 League of Legends podlega własnym warunkom i polityce prywatności Riot Games.
 
 ## Dzieci
