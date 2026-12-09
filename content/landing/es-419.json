@@ -90,7 +90,7 @@
   "q3": "¿Mi computadora tiene que estar encendida?",
   "a3": "Sí. Kumanda es un control remoto: el cliente de League se ejecuta en tu computadora y tu celular lo controla a través de tu red Wi-Fi.",
   "q4": "¿El celular y la computadora tienen que estar en la misma red Wi-Fi?",
-  "a4": "Sí. Se comunican directamente en tu red doméstica, así que nada pasa por internet.",
+  "a4": "Sí. Se comunican directamente en tu red doméstica, así que los datos de tu juego nunca pasan por internet. Solo las notificaciones opcionales de iPhone pasan por un pequeño relay que no guarda nada.",
   "q5": "¿Funciona en Android?",
   "a5": "La app de Android llegará pronto. Mientras tanto, los celulares Android pueden usar Kumanda en el navegador: escanea con la cámara el código QR del navegador que aparece en la ventana de Kumanda.",
   "stage_hero": "Kumanda en un celular durante la selección de campeón",

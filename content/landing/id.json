@@ -90,7 +90,7 @@
   "q3": "Apakah PC-ku harus menyala?",
   "a3": "Ya. Kumanda adalah remote: klien League berjalan di komputermu dan ponselmu mengendalikannya lewat Wi-Fi.",
   "q4": "Apakah ponsel dan PC harus di Wi-Fi yang sama?",
-  "a4": "Ya. Keduanya terhubung langsung di jaringan rumahmu, jadi tidak ada yang lewat internet.",
+  "a4": "Ya. Keduanya terhubung langsung di jaringan rumahmu, jadi data game-mu tidak pernah lewat internet. Hanya notifikasi iPhone opsional yang melewati relay kecil yang tidak menyimpan apa pun.",
   "q5": "Apakah bisa dipakai di Android?",
   "a5": "Aplikasi Android segera hadir. Sementara itu, ponsel Android bisa memakai Kumanda di browser: pindai kode QR browser di jendela Kumanda dengan kamera.",
   "stage_hero": "Kumanda di ponsel saat champion select",

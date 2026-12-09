@@ -91,7 +91,7 @@
   "q3": "Does my PC need to be on?",
   "a3": "Yes. Kumanda is a remote: the League client runs on your computer and your phone controls it over your Wi-Fi.",
   "q4": "Do my phone and PC need to be on the same Wi-Fi?",
-  "a4": "Yes. They talk to each other directly on your home network, so nothing goes through the internet.",
+  "a4": "Yes. They talk to each other directly on your home network, so your game data never goes through the internet. Only optional iPhone notifications pass through a small relay that stores nothing.",
   "q5": "Does it work on Android?",
   "a5": "The Android app is coming soon. Until then, Android phones can use Kumanda in the browser: scan the browser QR code in the Kumanda window with your camera.",
   "stage_hero": "Kumanda on a phone during champion select",

@@ -2,15 +2,16 @@
 
 **Kumanda** : télécommande sur téléphone pour League of Legends (application de bureau, application iOS/Android et interface web)
 
-Date d'entrée en vigueur : **2026-12-07**
+Date d'entrée en vigueur : **2026-12-09**
 
 *Ceci est une traduction. En cas de divergence avec la [version anglaise](../privacy.html), la version anglaise prévaut.*
 
 ## Résumé
 
 Kumanda ne collecte, ne vend et ne partage aucune donnée personnelle. Il n'y a ni compte, ni outil d'analyse,
-ni publicité, ni suivi, ni serveur cloud Kumanda. Vos données de jeu restent entre votre téléphone
-et votre propre ordinateur, sur votre réseau local.
+ni publicité, ni suivi. Vos données de jeu restent entre votre téléphone et votre propre ordinateur, sur votre
+réseau local. La seule exception concerne les notifications iPhone facultatives, qui passent par un petit relais
+qui ne stocke rien (voir « Notifications push » ci-dessous).
 
 ## Fonctionnement de Kumanda
 
@@ -18,12 +19,14 @@ et votre propre ordinateur, sur votre réseau local.
   s'exécute sur le même ordinateur (via l'API locale du client sur `127.0.0.1`) et fournit l'interface Kumanda
   sur votre réseau local.
 - L'**application mobile** et l'**interface web** se connectent directement à cette application de bureau via votre réseau
-  local (Wi-Fi). Rien ne transite par des serveurs exploités par le développeur.
+  local (Wi-Fi). Rien ne transite par des serveurs exploités par le développeur, à l'exception des notifications
+  iPhone facultatives (voir « Notifications push » ci-dessous).
 
 ## Données que nous collectons
 
-**Aucune.** Le développeur ne reçoit aucune donnée de Kumanda : ni nom, ni Riot ID, ni donnée de partie,
-ni identifiant d'appareil, ni statistique d'utilisation, ni rapport de plantage.
+**Aucune.** Le développeur ne collecte ni ne stocke aucune donnée de Kumanda : ni nom, ni Riot ID, ni historique
+de parties, ni identifiant d'appareil, ni statistique d'utilisation, ni rapport de plantage. Le relais de notifications
+décrit ci-dessous se contente de transmettre les messages à Apple et ne conserve rien.
 
 ## Données traitées sur vos propres appareils
 
@@ -67,10 +70,24 @@ les images des champions et des icônes depuis CommunityDragon.
 
 ## Notifications push (facultatif, iPhone)
 
-Si vous activez les notifications sur iPhone, l'application enregistre un jeton push Apple auprès de **votre propre**
-application de bureau. Le jeton est enregistré uniquement sur votre ordinateur (dans le dossier de données Kumanda). Les notifications
-sont envoyées depuis votre ordinateur via le service Apple Push Notification (APNs), à l'aide d'une clé APNs que
-**vous** fournissez. Le développeur n'a accès ni au jeton ni aux notifications. Sur Android,
+Si vous activez les notifications sur iPhone, l'application enregistre des jetons push Apple auprès de **votre propre**
+application de bureau. Les jetons sont enregistrés uniquement sur votre ordinateur (dans le dossier de données Kumanda).
+Lorsqu'une partie est trouvée, lorsque c'est votre tour ou lorsque l'activité en direct de l'écran verrouillé change,
+votre ordinateur envoie une courte requête au relais push de Kumanda (`push.kumanda.site`), qui la transmet au service
+Apple Push Notification (APNs). Apple exige que la clé d'envoi reste chez le développeur, c'est pourquoi le relais existe.
+
+Chaque requête au relais contient uniquement : le jeton push, l'événement (par exemple « partie trouvée » ou « à vous
+de jouer »), le nom de la file, le nom du champion que vous avez choisi, la phase et son minuteur, ainsi que l'adresse
+réseau local de votre ordinateur (pour que toucher la notification ouvre le bon ordinateur). Elle ne contient ni votre
+Riot ID, ni votre nom d'invocateur, ni votre chat, ni vos amis, ni votre historique de parties. Les textes des
+notifications sont des phrases fixes intégrées à l'application.
+
+Le relais est sans état : il ne stocke ni ne journalise les requêtes et ne conserve rien après avoir transmis la
+notification à Apple. Il fonctionne sur Deno Deploy, dont la plateforme peut conserver des journaux techniques standard
+(comme les adresses IP) conformément à sa propre politique de confidentialité. Si vous configurez votre propre clé APNs
+sur votre ordinateur, les notifications partent directement de votre ordinateur vers Apple et le relais n'est pas
+utilisé. Désactiver les notifications dans l'application ou définir `KUMANDA_PUSH_RELAY=off` arrête toutes les
+requêtes au relais. Sur Android,
 les notifications sont générées par l'application elle-même ; aucun service push n'est utilisé. Tant que les notifications
 sont activées, un service en arrière-plan maintient la connexion à votre propre ordinateur ouverte afin que l'application puisse détecter
 une partie ou votre tour ; il se connecte uniquement à votre ordinateur.
@@ -79,8 +96,9 @@ une partie ou votre tour ; il se connecte uniquement à votre ordinateur.
 
 Kumanda n'intègre aucun SDK tiers d'analyse, de publicité ou de suivi. Kumanda communique
 uniquement avec le client League sur votre ordinateur, l'API locale Live Client Data du jeu, GitHub et
-CommunityDragon (voir « Connexions Internet » ci-dessus), ainsi qu'avec Apple APNs (uniquement si vous le configurez). Votre utilisation de League of Legends est régie par les conditions
-et la politique de confidentialité propres à Riot Games.
+CommunityDragon (voir « Connexions Internet » ci-dessus), ainsi que, uniquement si vous activez les notifications
+iPhone, avec le relais push de Kumanda (hébergé sur Deno Deploy) et Apple APNs. Votre utilisation de League of Legends
+est régie par les conditions et la politique de confidentialité propres à Riot Games.
 
 ## Enfants
 

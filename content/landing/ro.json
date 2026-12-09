@@ -90,7 +90,7 @@
   "q3": "Calculatorul trebuie să fie pornit?",
   "a3": "Da. Kumanda e o telecomandă: clientul League rulează pe calculator, iar telefonul îl controlează prin Wi-Fi-ul tău.",
   "q4": "Telefonul și calculatorul trebuie să fie în aceeași rețea Wi-Fi?",
-  "a4": "Da. Comunică direct prin rețeaua ta de acasă, așa că nimic nu trece prin internet.",
+  "a4": "Da. Comunică direct prin rețeaua ta de acasă, așa că datele tale de joc nu trec niciodată prin internet. Doar notificările opționale pe iPhone trec printr-un mic releu care nu stochează nimic.",
   "q5": "Funcționează pe Android?",
   "a5": "Aplicația de Android vine în curând. Până atunci, telefoanele Android pot folosi Kumanda în browser: scanează cu camera codul QR pentru browser din fereastra Kumanda.",
   "stage_hero": "Kumanda pe un telefon în selecția campionilor",

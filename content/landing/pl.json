@@ -90,7 +90,7 @@
   "q3": "Czy komputer musi być włączony?",
   "a3": "Tak. Kumanda to pilot: klient League działa na twoim komputerze, a telefon steruje nim przez twoje Wi-Fi.",
   "q4": "Czy telefon i komputer muszą być w tej samej sieci Wi-Fi?",
-  "a4": "Tak. Łączą się bezpośrednio w twojej sieci domowej, więc nic nie przechodzi przez internet.",
+  "a4": "Tak. Łączą się bezpośrednio w twojej sieci domowej, więc dane z twojej gry nigdy nie przechodzą przez internet. Tylko opcjonalne powiadomienia na iPhonie przechodzą przez mały przekaźnik, który niczego nie przechowuje.",
   "q5": "Czy działa na Androidzie?",
   "a5": "Aplikacja na Androida pojawi się wkrótce. Do tego czasu telefony z Androidem mogą używać Kumandy w przeglądarce: zeskanuj aparatem kod QR dla przeglądarki w oknie Kumandy.",
   "stage_hero": "Kumanda na telefonie podczas wyboru bohatera",

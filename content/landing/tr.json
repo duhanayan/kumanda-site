@@ -90,7 +90,7 @@
   "q3": "Bilgisayarımın açık olması gerekiyor mu?",
   "a3": "Evet. Kumanda bir kumandadır: League istemcisi bilgisayarında çalışır, telefonun da onu Wi-Fi üzerinden kontrol eder.",
   "q4": "Telefonum ve bilgisayarım aynı Wi-Fi ağında olmalı mı?",
-  "a4": "Evet. Ev ağında doğrudan birbirleriyle konuşurlar, yani hiçbir şey internetten geçmez.",
+  "a4": "Evet. Ev ağında doğrudan birbirleriyle konuşurlar, yani oyun verilerin internetten geçmez. Yalnız isteğe bağlı iPhone bildirimleri, hiçbir şey saklamayan küçük bir röleden geçer.",
   "q5": "Android'de çalışıyor mu?",
   "a5": "Android uygulaması yakında geliyor. O zamana kadar Android telefonlar Kumanda'yı tarayıcıda kullanabilir: Kumanda penceresindeki tarayıcı QR kodunu kameranla tara.",
   "stage_hero": "Şampiyon seçimi sırasında telefonda Kumanda",
