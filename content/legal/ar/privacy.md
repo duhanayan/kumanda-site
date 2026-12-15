@@ -108,7 +108,7 @@ Riot Games وسياسة الخصوصية الخاصة بها.
 
 للأسئلة أو الطلبات: افتح مشكلة (issue) على
 <https://github.com/duhanayan/kumanda-server/issues>. النسخة الحالية من هذه السياسة متاحة على
-<https://kumanda.site/privacy.html>.
+<https://leagueremote.com/privacy.html>.
 
 *Kumanda غير معتمد من Riot Games ولا يعكس آراء أو وجهات نظر Riot Games أو
 أي شخص مشارك رسميًا في إنتاج ممتلكات Riot Games أو إدارتها. Riot Games وجميع

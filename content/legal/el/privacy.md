@@ -110,7 +110,7 @@ CommunityDragon (βλ. «Συνδέσεις στο διαδίκτυο» παρα
 
 Ερωτήσεις ή αιτήματα: άνοιξε ένα issue στο
 <https://github.com/duhanayan/kumanda-server/issues>. Η τρέχουσα έκδοση αυτής της πολιτικής βρίσκεται στο
-<https://kumanda.site/privacy.html>.
+<https://leagueremote.com/privacy.html>.
 
 *Το Kumanda δεν υποστηρίζεται από τη Riot Games και δεν αντικατοπτρίζει τις απόψεις ή τις γνώμες της Riot Games ή
 οποιουδήποτε συμμετέχει επίσημα στην παραγωγή ή τη διαχείριση των ιδιοκτησιών της Riot Games. Η Riot Games και όλες οι

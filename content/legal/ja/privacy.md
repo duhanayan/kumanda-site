@@ -96,7 +96,7 @@ Kumanda は、子どもを含め、誰からも故意にデータを収集する
 ## お問い合わせ
 
 ご質問やご要望は、<https://github.com/duhanayan/kumanda-server/issues> で issue を作成してください。
-このポリシーの最新版は <https://kumanda.site/privacy.html> にあります。
+このポリシーの最新版は <https://leagueremote.com/privacy.html> にあります。
 
 *Kumanda は Riot Games の承認を受けたものではなく、Riot Games または Riot Games のプロパティの制作・管理に公式に関与する
 いかなる人物の見解や意見を反映するものでもありません。Riot Games および関連するすべてのプロパティは、Riot Games, Inc. の

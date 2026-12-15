@@ -113,7 +113,7 @@ veröffentlicht.
 
 Fragen oder Anliegen: Erstelle ein Issue unter
 <https://github.com/duhanayan/kumanda-server/issues>. Die aktuelle Fassung dieser Erklärung findest du unter
-<https://kumanda.site/privacy.html>.
+<https://leagueremote.com/privacy.html>.
 
 *Kumanda wird nicht von Riot Games unterstützt und gibt nicht die Ansichten oder Meinungen von Riot Games oder
 von Personen wieder, die offiziell an der Produktion oder Verwaltung von Riot Games-Eigentum beteiligt sind. Riot Games und

@@ -112,7 +112,7 @@ en vigor.
 
 Preguntas o solicitudes: abre un issue en
 <https://github.com/duhanayan/kumanda-server/issues>. La versión vigente de esta política está en
-<https://kumanda.site/privacy.html>.
+<https://leagueremote.com/privacy.html>.
 
 *Kumanda no está respaldado por Riot Games y no refleja los puntos de vista ni las opiniones de Riot Games ni de
 nadie que participe oficialmente en la producción o gestión de las propiedades de Riot Games. Riot Games y todas

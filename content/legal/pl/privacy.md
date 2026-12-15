@@ -115,7 +115,7 @@ w życie.
 
 Pytania lub prośby: otwórz zgłoszenie (issue) pod adresem
 <https://github.com/duhanayan/kumanda-server/issues>. Aktualna wersja tej polityki znajduje się pod adresem
-<https://kumanda.site/privacy.html>.
+<https://leagueremote.com/privacy.html>.
 
 *Kumanda nie jest wspierana przez Riot Games i nie odzwierciedla poglądów ani opinii Riot Games ani
 nikogo oficjalnie zaangażowanego w tworzenie lub zarządzanie własnościami Riot Games. Riot Games i wszystkie

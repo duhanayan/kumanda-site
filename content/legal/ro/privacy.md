@@ -115,7 +115,7 @@ Dacă această politică se schimbă, versiunea actualizată va fi publicată la
 
 Întrebări sau solicitări: deschide un issue la
 <https://github.com/duhanayan/kumanda-server/issues>. Versiunea actuală a acestei politici se află la
-<https://kumanda.site/privacy.html>.
+<https://leagueremote.com/privacy.html>.
 
 *Kumanda nu este susținut de Riot Games și nu reflectă punctele de vedere sau opiniile Riot Games ori ale
 oricui este implicat oficial în producerea sau administrarea proprietăților Riot Games. Riot Games și toate

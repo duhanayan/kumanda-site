@@ -110,7 +110,7 @@ Kumanda ไม่ได้เก็บรวบรวมข้อมูลใด
 
 คำถามหรือคำขอ: เปิด issue ที่
 <https://github.com/duhanayan/kumanda-server/issues> นโยบายฉบับปัจจุบันอยู่ที่
-<https://kumanda.site/privacy.html>
+<https://leagueremote.com/privacy.html>
 
 *Kumanda ไม่ได้รับการรับรองจาก Riot Games และไม่ได้สะท้อนมุมมองหรือความคิดเห็นของ Riot Games หรือ
 ผู้ใดที่เกี่ยวข้องอย่างเป็นทางการในการผลิตหรือจัดการทรัพย์สินของ Riot Games Riot Games และ

@@ -120,7 +120,7 @@ dátummal.
 
 Kérdések vagy kérések: nyiss egy issue-t itt:
 <https://github.com/duhanayan/kumanda-server/issues>. Ezen irányelvek aktuális változata itt található:
-<https://kumanda.site/privacy.html>.
+<https://leagueremote.com/privacy.html>.
 
 *A Kumandát a Riot Games nem támogatja, és nem tükrözi a Riot Games vagy a Riot Games tulajdonainak
 létrehozásában vagy kezelésében hivatalosan részt vevő bármely személy nézeteit vagy véleményét. A Riot Games és minden

@@ -115,7 +115,7 @@ Pokud se tyto zásady změní, aktualizovaná verze bude zveřejněna na této a
 
 Dotazy nebo žádosti: založ issue na
 <https://github.com/duhanayan/kumanda-server/issues>. Aktuální verze těchto zásad je na
-<https://kumanda.site/privacy.html>.
+<https://leagueremote.com/privacy.html>.
 
 *Kumanda není podporována společností Riot Games a nevyjadřuje názory ani stanoviska společnosti Riot Games ani
 nikoho, kdo se oficiálně podílí na vytváření nebo správě vlastnictví Riot Games. Riot Games a všechna
