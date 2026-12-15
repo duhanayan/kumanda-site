@@ -7,7 +7,7 @@
    - **Mac:** ekstrak file zip, pindahkan `Kumanda.app` ke folder Aplikasi, dan saat pertama kali dijalankan, klik kanan lalu pilih **Buka**.
 2. Buka klien League of Legends dan masuk.
 3. Pastikan ponsel dan komputer Anda terhubung ke **Wi-Fi yang sama**.
-4. Buka aplikasi ponsel. Jika komputer Anda muncul di bawah **Ditemukan di jaringan ini**, ketuk **Pasangkan**, periksa apakah kode di jendela yang terbuka di komputer Anda sama dengan kode di ponsel Anda, lalu pilih **Izinkan**. Atau pindai kode QR di jendela League Remote. Anda juga dapat memindai kode QR dengan kamera ponsel untuk menggunakan League Remote di browser tanpa memasang aplikasi.
+4. Buka aplikasi ponsel. Jika komputer Anda muncul di bawah **Ditemukan di jaringan ini**, ketuk **Pasangkan**. Jika komputer menampilkan permintaan koneksi, pilih **Izinkan** di sana. Atau ketuk **Pindai kode QR** lalu pindai kode QR di jendela League Remote di komputer Anda. Jika dipindai dengan kamera bawaan ponsel, kode QR yang sama akan membuka aplikasi, atau App Store jika aplikasi belum terpasang. Untuk menggunakan League Remote di browser tanpa memasang aplikasi, pindai kode di bawah **Hubungkan lewat browser** di jendela tersebut dengan kamera ponsel Anda.
 
 ## Masalah umum
 

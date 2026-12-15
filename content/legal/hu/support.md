@@ -7,7 +7,7 @@
    - **Mac:** csomagold ki, helyezd át a `Kumanda.app` fájlt az Alkalmazások mappába, majd az első indításkor kattints rá jobb gombbal, és válaszd a **Megnyitás** lehetőséget.
 2. Nyisd meg a League of Legends klienst, és jelentkezz be.
 3. Győződj meg róla, hogy a telefonod és a számítógéped **ugyanazon a Wi-Fin** van.
-4. Nyisd meg a telefonos alkalmazást. Ha a számítógéped megjelenik a **Megtalálva ezen a hálózaton** alatt, koppints a **Párosítás** gombra, ellenőrizd, hogy a számítógépeden megnyíló ablakban látható kód megegyezik-e a telefonodon lévővel, majd válaszd az **Engedélyezés** lehetőséget. Vagy olvasd be a QR-kódot a League Remote ablakában. A QR-kódot a telefonod kamerájával is beolvashatod, hogy alkalmazás telepítése nélkül, a böngészőben használd a League Remote-ot.
+4. Nyisd meg a telefonos alkalmazást. Ha a számítógéped megjelenik a **Megtalálva ezen a hálózaton** alatt, koppints a **Párosítás** gombra. Ha a számítógépen kapcsolódási kérés jelenik meg, ott válaszd az **Engedélyezés** lehetőséget. Vagy koppints a **QR-kód beolvasása** gombra, és olvasd be a számítógépeden a League Remote ablakában látható QR-kódot. Ha ugyanezt a QR-kódot a telefon saját kamerájával olvasod be, megnyílik az alkalmazás, vagy az App Store, ha az alkalmazás még nincs telepítve. Ha alkalmazás telepítése nélkül, a böngészőben szeretnéd használni a League Remote-ot, olvasd be a telefonod kamerájával az ablak **Csatlakozás böngészőből** részében található kódot.
 
 ## Gyakori problémák
 

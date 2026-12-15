@@ -7,7 +7,7 @@
    - **Mac:** rozpakuj, przenieś `Kumanda.app` do folderu Aplikacje i przy pierwszym uruchomieniu kliknij go prawym przyciskiem myszy i wybierz **Otwórz**.
 2. Otwórz klienta League of Legends i zaloguj się.
 3. Upewnij się, że telefon i komputer są w **tej samej sieci Wi-Fi**.
-4. Otwórz aplikację na telefonie. Jeśli twój komputer pojawi się w sekcji **Znaleziono w tej sieci**, stuknij **Sparuj**, sprawdź, czy kod w oknie, które otworzy się na komputerze, jest taki sam jak na telefonie, i wybierz **Zezwól**. Możesz też zeskanować kod QR w oknie League Remote. Kod QR możesz również zeskanować aparatem telefonu, aby korzystać z League Remote w przeglądarce bez instalowania aplikacji.
+4. Otwórz aplikację na telefonie. Jeśli twój komputer pojawi się w sekcji **Znaleziono w tej sieci**, stuknij **Sparuj**. Jeśli na komputerze pojawi się prośba o połączenie, wybierz tam **Zezwól**. Możesz też stuknąć **Zeskanuj kod QR** i zeskanować kod QR w oknie League Remote na komputerze. Zeskanowany zwykłym aparatem telefonu ten sam kod QR otwiera aplikację, a jeśli nie jest jeszcze zainstalowana, App Store. Aby korzystać z League Remote w przeglądarce bez instalowania aplikacji, zeskanuj aparatem telefonu kod w sekcji **Połącz przez przeglądarkę** w tym samym oknie.
 
 ## Częste problemy
 
