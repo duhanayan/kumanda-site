@@ -8,10 +8,12 @@ A Turkish translation is provided at the end: [Turkish translation (Türkçe)](#
 
 ## Summary
 
-Kumanda does not collect, sell or share any personal data. There are no accounts, no analytics,
-no advertising and no tracking. Your game data stays between your phone and your own computer on
-your local network. The only exception is optional iPhone notifications, which pass through a small
-relay that stores nothing (see "Push notifications" below).
+Kumanda does not sell or share personal data. There are no accounts, no advertising and no
+tracking. Your game data stays between your phone and your own computer on your local network.
+There are two exceptions: optional iPhone notifications, which pass through a small relay that stores
+nothing (see "Push notifications" below), and diagnostic reports (error reports, on by default, and
+performance statistics, off by default), which contain no Riot ID, chat, friends or other personal
+details and can be turned off at any time (see "Error reports and performance statistics" below).
 
 ## How Kumanda works
 
@@ -24,9 +26,11 @@ relay that stores nothing (see "Push notifications" below).
 
 ## Data we collect
 
-**None.** The developer does not collect or store any data from Kumanda: no names, no Riot IDs, no
-match history, no device identifiers, no usage statistics and no crash reports. The notification
-relay described below only passes messages on to Apple and keeps nothing.
+**Only diagnostic reports, and only while they are switched on.** The developer does not collect
+names, Riot IDs, match history, friends or chat. What the apps send when something goes wrong (error
+reports) and, if you turn it on, how well they run (performance statistics) is described under
+"Error reports and performance statistics" below. The notification relay described below only passes
+messages on to Apple and keeps nothing.
 
 ## Data processed on your own devices
 
@@ -59,6 +63,51 @@ the server you connect to:
 The phone app and the web interface connect only to your own computer; fonts are bundled and game
 images come from your computer. The only exception is the phone app's demo mode, which loads
 champion and icon images from CommunityDragon.
+
+## Error reports and performance statistics
+
+The phone app and the desktop app can send diagnostic reports to a report server run by the
+developer at `reports.leagueremote.com` (hosted on Cloudflare Workers, data stored in Cloudflare D1).
+There are two separate switches: in the phone app under **Profile → Diagnostics**, in the desktop app
+in the **Diagnostics** section of its window.
+
+- **Error reports (on by default):** when an app crashes or hits an error, it sends the type of
+  error, its message, the program stack trace (the places in the app's code where it happened), the
+  screen and game phase at the time (for example "Champion select"), and the last lines of the app's
+  own diagnostic log. Connection problems (to your computer, the League client, the notification
+  relay or the update server) are reported the same way. The desktop app also sends its crash log
+  from the previous run; on iPhone, crash and hang reports that iOS (MetricKit) gives the app are sent
+  on the next launch. The same error repeated is sent once with a count.
+- **Performance statistics (off by default):** summaries of how smoothly each screen runs (frame
+  times, dropped frames), how long the phone spends in a warm or hot state, battery use, how fast
+  requests are, and for the desktop app its CPU and memory use; also app start time and session
+  length. They are added up on your device and sent at most every few hours, not as raw logs.
+- **Sent with every report:** app version, platform (iOS, Android, macOS, Windows), operating system
+  version, device model (for example "iPhone14,6"), the Python version (desktop app) and a random
+  installation ID made by the app. The ID is not linked to you, your Riot account or your other
+  devices; it is different on your phone and your computer, and it is deleted when you turn both
+  switches off (a new one is made if you turn them on again).
+- **Never sent:** Riot IDs, summoner names, friends, chat messages, match details, your access key,
+  the League client's password, e-mail addresses, or file paths that contain your user name. These
+  are removed on your device before anything is sent and removed again on the server.
+- **IP address:** like any web request, the server sees your IP address when a report arrives. It is
+  used only, in hashed form, to limit how many reports one address can send, and it is not stored.
+  The installation ID is stored only as a keyed hash.
+- **Purpose:** finding and fixing crashes and errors, and finding what makes the apps slow, hot or
+  battery-hungry on which devices. Reports are not used for advertising, profiling or tracking, and
+  are not sold or shared. Cloudflare hosts the server as a service provider and may process the data
+  outside your country. If the same error keeps happening, a short summary of it (error type and the
+  place in the code, never logs or device details) may be posted as an issue in the project's GitHub
+  repository.
+- **Legal basis (EU GDPR, Turkish KVKK):** error reports: the developer's legitimate interest in
+  keeping the apps working, with a switch to object at any time; performance statistics: your
+  consent, given by turning the switch on and withdrawn by turning it off.
+- **How long:** full examples of an error for 30 days; anything tied to an installation ID for 90
+  days; counts without any ID (for example "this error happened 12 times on version 1.7.0") for up to
+  180 days.
+- **Your choices:** turning a switch off stops sending at once and deletes what is waiting to be
+  sent on that device. Because reports are not tied to your identity, the developer can't look them
+  up by name; they are deleted automatically as described above.
 
 ## Permissions
 
@@ -96,8 +145,9 @@ match or your turn; it connects only to your computer.
 
 Kumanda does not include third-party analytics, advertising or tracking SDKs. Kumanda communicates
 only with the League client on your computer, the game's local Live Client Data API, GitHub and
-CommunityDragon (see "Internet connections" above), and, only if you turn on iPhone notifications,
-the Kumanda push relay (hosted on Cloudflare Workers) and Apple APNs. Your use of League of Legends is
+CommunityDragon (see "Internet connections" above), the developer's report server (hosted on
+Cloudflare, only while diagnostic reports are switched on) and, only if you turn on iPhone
+notifications, the Kumanda push relay (hosted on Cloudflare Workers) and Apple APNs. Your use of League of Legends is
 governed by Riot Games' own terms and privacy policy.
 
 ## Children
@@ -127,10 +177,12 @@ associated properties are trademarks or registered trademarks of Riot Games, Inc
 
 ### Özet
 
-Kumanda hiçbir kişisel veri toplamaz, satmaz veya paylaşmaz. Hesap, analiz, reklam ve izleme
-yoktur. Oyun verilerin yerel ağında, telefonun ile kendi bilgisayarın arasında kalır. Tek istisna
-isteğe bağlı iPhone bildirimleridir: bunlar hiçbir şey saklamayan küçük bir röleden geçer (aşağıdaki
-"Anlık bildirimler" bölümüne bak).
+Kumanda kişisel veri satmaz veya paylaşmaz. Hesap, reklam ve izleme yoktur. Oyun verilerin yerel
+ağında, telefonun ile kendi bilgisayarın arasında kalır. İki istisna vardır: hiçbir şey saklamayan
+küçük bir röleden geçen isteğe bağlı iPhone bildirimleri (aşağıdaki "Anlık bildirimler" bölümüne bak)
+ve tanılama raporları (varsayılan olarak açık hata raporları, varsayılan olarak kapalı performans
+istatistikleri). Bu raporlarda Riot ID, sohbet, arkadaş veya başka kişisel bilgi yoktur ve istediğin
+zaman kapatılabilir (aşağıdaki "Hata raporları ve performans istatistikleri" bölümüne bak).
 
 ### Kumanda nasıl çalışır
 
@@ -143,9 +195,11 @@ isteğe bağlı iPhone bildirimleridir: bunlar hiçbir şey saklamayan küçük 
 
 ### Topladığımız veriler
 
-**Hiçbiri.** Geliştirici Kumanda'dan hiçbir veri toplamaz veya saklamaz: ad, Riot ID, maç geçmişi,
-cihaz kimliği, kullanım istatistiği veya çökme raporu yoktur. Aşağıda anlatılan bildirim rölesi
-mesajları yalnız Apple'a iletir ve hiçbir şey tutmaz.
+**Yalnız tanılama raporları, o da yalnız açıkken.** Geliştirici ad, Riot ID, maç geçmişi,
+arkadaş veya sohbet toplamaz. Uygulamaların bir sorun çıktığında gönderdikleri (hata raporları) ve
+açarsan ne kadar iyi çalıştıkları (performans istatistikleri) aşağıda "Hata raporları ve performans
+istatistikleri" bölümünde anlatılır. Aşağıda anlatılan bildirim rölesi mesajları yalnız Apple'a
+iletir ve hiçbir şey tutmaz.
 
 ### Kendi cihazlarında işlenen veriler
 
@@ -178,6 +232,50 @@ sunucu IP adresini görür:
 Telefon uygulaması ve web arayüzü yalnız kendi bilgisayarına bağlanır; yazı tipleri uygulamayla
 gelir, oyun görselleri bilgisayarından alınır. Tek istisna telefon uygulamasının demo modudur: şampiyon
 ve simge görsellerini CommunityDragon'dan yükler.
+
+### Hata raporları ve performans istatistikleri
+
+Telefon uygulaması ve masaüstü uygulaması, geliştiricinin `reports.leagueremote.com` adresinde
+işlettiği rapor sunucusuna (Cloudflare Workers üzerinde, veriler Cloudflare D1'de) tanılama raporları
+gönderebilir. İki ayrı anahtar vardır: telefon uygulamasında **Profil → Tanılama**, masaüstü
+uygulamasında penceredeki **Tanılama** bölümü.
+
+- **Hata raporları (varsayılan açık):** bir uygulama çöktüğünde veya hata aldığında hatanın türü,
+  mesajı, program yığın izi (hatanın uygulama kodunda nerede olduğu), o anki ekran ve oyun aşaması
+  (örneğin "Şampiyon seçimi") ve uygulamanın kendi tanı günlüğünün son satırları gönderilir.
+  Bağlantı sorunları (bilgisayarına, League istemcisine, bildirim rölesine veya güncelleme
+  sunucusuna) da aynı şekilde bildirilir. Masaüstü uygulaması bir önceki çalışmadan kalan çökme
+  kaydını da gönderir; iPhone'da iOS'un (MetricKit) uygulamaya verdiği çökme ve donma raporları bir
+  sonraki açılışta gönderilir. Tekrarlanan aynı hata, sayısıyla birlikte bir kez gönderilir.
+- **Performans istatistikleri (varsayılan kapalı):** her ekranın ne kadar akıcı çalıştığı (kare
+  süreleri, takılan kareler), telefonun ne kadar süre ılık veya sıcak kaldığı, pil kullanımı,
+  isteklerin hızı ve masaüstü uygulamasının işlemci ve bellek kullanımı; ayrıca açılış süresi ve
+  oturum uzunluğu. Bunlar cihazında toplanır ve ham kayıt olarak değil, en sık birkaç saatte bir özet
+  olarak gönderilir.
+- **Her raporla gönderilenler:** uygulama sürümü, platform (iOS, Android, macOS, Windows), işletim
+  sistemi sürümü, cihaz modeli (örneğin "iPhone14,6"), Python sürümü (masaüstü uygulaması) ve
+  uygulamanın ürettiği rastgele bir kurulum kimliği. Bu kimlik sana, Riot hesabına veya diğer
+  cihazlarına bağlı değildir; telefonunda ve bilgisayarında farklıdır ve iki anahtarı da kapatınca
+  silinir (yeniden açarsan yenisi üretilir).
+- **Asla gönderilmeyenler:** Riot ID, sihirdar adı, arkadaşlar, sohbet mesajları, maç ayrıntıları,
+  erişim kodun, League istemcisinin şifresi, e-posta adresleri veya kullanıcı adını içeren dosya
+  yolları. Bunlar gönderilmeden önce cihazında, sonra sunucuda bir kez daha çıkarılır.
+- **IP adresi:** her web isteğinde olduğu gibi, rapor geldiğinde sunucu IP adresini görür. Yalnız,
+  karma (hash) hâlinde, bir adresin gönderebileceği rapor sayısını sınırlamak için kullanılır ve
+  saklanmaz. Kurulum kimliği de yalnız anahtarlı karma olarak saklanır.
+- **Amaç:** çökmeleri ve hataları bulup düzeltmek, uygulamaları hangi cihazda neyin yavaşlattığını,
+  ısıttığını veya pili tükettiğini bulmak. Raporlar reklam, profil çıkarma veya izleme için
+  kullanılmaz; satılmaz, paylaşılmaz. Sunucuyu hizmet sağlayıcı olarak Cloudflare barındırır ve
+  veriler yurt dışında işlenebilir. Aynı hata tekrarlanırsa kısa bir özeti (hata türü ve koddaki yeri;
+  asla günlük veya cihaz bilgisi değil) projenin GitHub deposunda issue olarak yayımlanabilir.
+- **Hukuki dayanak (KVKK, AB GDPR):** hata raporları için geliştiricinin uygulamaları çalışır
+  tutmaktaki meşru menfaati (istediğin zaman anahtarla itiraz edebilirsin); performans
+  istatistikleri için anahtarı açarak verdiğin ve kapatarak geri aldığın açık rızan.
+- **Ne kadar süre:** bir hatanın tam örnekleri 30 gün; kurulum kimliğine bağlı her şey 90 gün;
+  kimlik içermeyen sayılar (örneğin "bu hata 1.7.0 sürümünde 12 kez oldu") en çok 180 gün.
+- **Seçimlerin:** bir anahtarı kapatmak gönderimi hemen durdurur ve o cihazda gönderilmeyi
+  bekleyenleri siler. Raporlar kimliğine bağlı olmadığından geliştirici bunları adınla bulamaz; yukarıda
+  anlatıldığı gibi kendiliğinden silinirler.
 
 ### İzinler
 
@@ -214,8 +312,9 @@ tutar; yalnız bilgisayarına bağlanır.
 
 Kumanda'da üçüncü taraf analiz, reklam veya izleme SDK'sı yoktur. Kumanda yalnız bilgisayarındaki
 League istemcisiyle, oyunun yerel Live Client Data API'siyle, GitHub ve CommunityDragon ile
-(yukarıdaki "internet bağlantıları" bölümüne bak) ve yalnız iPhone bildirimlerini açarsan Kumanda
-bildirim rölesi (Cloudflare Workers üzerinde) ve Apple APNs ile iletişim kurar. League of Legends kullanımın Riot Games'in kendi koşullarına ve gizlilik
+(yukarıdaki "internet bağlantıları" bölümüne bak), geliştiricinin rapor sunucusuyla (Cloudflare
+üzerinde, yalnız tanılama raporları açıkken) ve yalnız iPhone bildirimlerini açarsan Kumanda bildirim
+rölesi (Cloudflare Workers üzerinde) ve Apple APNs ile iletişim kurar. League of Legends kullanımın Riot Games'in kendi koşullarına ve gizlilik
 politikasına tabidir.
 
 ### Çocuklar
