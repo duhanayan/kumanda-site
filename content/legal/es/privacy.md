@@ -73,7 +73,7 @@ imágenes de campeones e iconos desde CommunityDragon.
 Si activas las notificaciones en el iPhone, la aplicación registra tokens push de Apple en **tu propia**
 aplicación de escritorio. Los tokens se guardan solo en tu ordenador (en la carpeta de datos de Kumanda). Cuando se
 encuentra una partida, cuando es tu turno o cuando cambia la actividad en directo de la pantalla de bloqueo, tu ordenador
-envía una breve solicitud al relé push de Kumanda (`push.kumanda.site`), que la reenvía al servicio Apple Push
+envía una breve solicitud al relé push de Kumanda (`push.leagueremote.com`), que la reenvía al servicio Apple Push
 Notification (APNs). Apple exige que la clave de envío se quede en manos del desarrollador, y por eso existe el relé.
 
 Cada solicitud al relé contiene solo: el token push, el evento (por ejemplo, "partida encontrada" o "tu turno"), el

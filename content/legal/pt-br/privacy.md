@@ -75,7 +75,7 @@ Se você ativar as notificações no iPhone, o app registra tokens push da Apple
 para desktop. Os tokens ficam armazenados apenas no seu computador (na pasta de dados do Kumanda).
 Quando uma partida é encontrada, quando é a sua vez ou quando a Atividade ao Vivo da tela bloqueada
 muda, o seu computador envia uma solicitação curta ao retransmissor push do Kumanda
-(`push.kumanda.site`), que a encaminha ao serviço de notificações push da Apple (APNs). A Apple
+(`push.leagueremote.com`), que a encaminha ao serviço de notificações push da Apple (APNs). A Apple
 exige que a chave de envio fique com o desenvolvedor, e é por isso que o retransmissor existe.
 
 Cada solicitação ao retransmissor contém apenas: o token push, o evento (por exemplo "partida

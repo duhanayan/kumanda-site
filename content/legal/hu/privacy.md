@@ -77,7 +77,7 @@ Ha iPhone-on engedélyezed az értesítéseket, az alkalmazás Apple push-tokene
 **saját** asztali alkalmazásodnál. A tokenek csak a számítógépeden tárolódnak (a Kumanda
 adatmappájában). Amikor meccset talál a rendszer, amikor te következel, vagy amikor megváltozik a
 zárolási képernyőn lévő élő tevékenység, a számítógéped egy rövid kérést küld a Kumanda
-push-továbbítószerverének (`push.kumanda.site`), amely továbbítja azt az Apple Push Notification
+push-továbbítószerverének (`push.leagueremote.com`), amely továbbítja azt az Apple Push Notification
 service (APNs) szolgáltatásnak. Az Apple előírja, hogy a küldéshez használt kulcs a fejlesztőnél
 maradjon, ezért van szükség a továbbítószerverre.
 

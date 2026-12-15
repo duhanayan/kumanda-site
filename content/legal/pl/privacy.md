@@ -75,7 +75,7 @@ Jeśli włączysz powiadomienia na iPhonie, aplikacja rejestruje tokeny push App
 aplikacji na komputer. Tokeny są przechowywane tylko na twoim komputerze (w folderze danych
 Kumanda). Gdy mecz zostanie znaleziony, gdy nadejdzie twoja kolej lub gdy zmieni się aktywność na
 żywo na ekranie blokady, twój komputer wysyła krótkie żądanie do przekaźnika push Kumanda
-(`push.kumanda.site`), który przekazuje je do usługi Apple Push Notification (APNs). Apple wymaga,
+(`push.leagueremote.com`), który przekazuje je do usługi Apple Push Notification (APNs). Apple wymaga,
 aby klucz do wysyłania pozostawał u dewelopera, i właśnie dlatego istnieje przekaźnik.
 
 Każde żądanie do przekaźnika zawiera tylko: token push, zdarzenie (na przykład „mecz znaleziony” lub

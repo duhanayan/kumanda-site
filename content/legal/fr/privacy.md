@@ -73,7 +73,7 @@ les images des champions et des icônes depuis CommunityDragon.
 Si vous activez les notifications sur iPhone, l'application enregistre des jetons push Apple auprès de **votre propre**
 application de bureau. Les jetons sont enregistrés uniquement sur votre ordinateur (dans le dossier de données Kumanda).
 Lorsqu'une partie est trouvée, lorsque c'est votre tour ou lorsque l'activité en direct de l'écran verrouillé change,
-votre ordinateur envoie une courte requête au relais push de Kumanda (`push.kumanda.site`), qui la transmet au service
+votre ordinateur envoie une courte requête au relais push de Kumanda (`push.leagueremote.com`), qui la transmet au service
 Apple Push Notification (APNs). Apple exige que la clé d'envoi reste chez le développeur, c'est pourquoi le relais existe.
 
 Chaque requête au relais contient uniquement : le jeton push, l'événement (par exemple « partie trouvée » ou « à vous

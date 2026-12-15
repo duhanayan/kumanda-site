@@ -73,7 +73,7 @@ Symbolbilder von CommunityDragon lädt.
 Wenn du auf dem iPhone Benachrichtigungen aktivierst, registriert die App Apple-Push-Tokens bei **deiner eigenen**
 Desktop-App. Die Tokens werden nur auf deinem Computer gespeichert (im Kumanda-Datenordner). Wenn ein Match
 gefunden wurde, du an der Reihe bist oder sich die Live-Aktivität auf dem Sperrbildschirm ändert, sendet dein Computer
-eine kurze Anfrage an das Kumanda-Push-Relay (`push.kumanda.site`), das sie an den Apple Push Notification Service
+eine kurze Anfrage an das Kumanda-Push-Relay (`push.leagueremote.com`), das sie an den Apple Push Notification Service
 (APNs) weiterleitet. Apple verlangt, dass der Sendeschlüssel beim Entwickler bleibt, deshalb gibt es das Relay.
 
 Jede Relay-Anfrage enthält nur: das Push-Token, das Ereignis (zum Beispiel „Match gefunden“ oder „Du bist dran“),

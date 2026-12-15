@@ -74,7 +74,7 @@ imagini cu campioni și pictograme de pe CommunityDragon.
 Dacă activezi notificările pe iPhone, aplicația înregistrează tokenuri push Apple în **propria ta**
 aplicație desktop. Tokenurile sunt stocate doar pe computerul tău (în folderul de date Kumanda).
 Când se găsește un meci, când îți vine rândul sau când se schimbă Activitatea live de pe ecranul de
-blocare, computerul tău trimite o cerere scurtă către releul push Kumanda (`push.kumanda.site`),
+blocare, computerul tău trimite o cerere scurtă către releul push Kumanda (`push.leagueremote.com`),
 care o redirecționează către serviciul Apple Push Notification (APNs). Apple cere ca cheia de
 trimitere să rămână la dezvoltator, de aceea există releul.
 

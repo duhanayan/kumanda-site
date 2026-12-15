@@ -74,7 +74,7 @@ le immagini dei campioni e delle icone da CommunityDragon.
 Se attivi le notifiche su iPhone, l'app registra i token push Apple presso la **tua**
 app desktop. I token vengono salvati solo sul tuo computer (nella cartella dati di Kumanda). Quando viene trovata una
 partita, quando tocca a te o quando cambia l'attività in tempo reale nella schermata di blocco, il tuo computer invia una
-breve richiesta al relay push di Kumanda (`push.kumanda.site`), che la inoltra ad Apple Push Notification service
+breve richiesta al relay push di Kumanda (`push.leagueremote.com`), che la inoltra ad Apple Push Notification service
 (APNs). Apple richiede che la chiave di invio resti allo sviluppatore, ed è per questo che esiste il relay.
 
 Ogni richiesta al relay contiene solo: il token push, l'evento (per esempio "partita trovata" o "tocca a te"), il nome
