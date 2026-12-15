@@ -73,7 +73,7 @@ hình ảnh tướng và biểu tượng từ CommunityDragon.
 Nếu bạn bật thông báo trên iPhone, ứng dụng sẽ đăng ký các mã thông báo đẩy của Apple với ứng dụng máy tính **của chính bạn**.
 Các mã này chỉ được lưu trên máy tính của bạn (trong thư mục dữ liệu Kumanda). Khi tìm thấy trận, khi đến lượt bạn hoặc khi
 Live Activity trên màn hình khóa thay đổi, máy tính của bạn gửi một yêu cầu ngắn tới máy chủ chuyển tiếp thông báo đẩy của Kumanda
-(`push.kumanda.site`), máy chủ này chuyển tiếp yêu cầu tới dịch vụ Apple Push Notification service (APNs). Apple yêu cầu khóa gửi
+(`push.leagueremote.com`), máy chủ này chuyển tiếp yêu cầu tới dịch vụ Apple Push Notification service (APNs). Apple yêu cầu khóa gửi
 phải nằm trong tay nhà phát triển, vì vậy mới cần máy chủ chuyển tiếp.
 
 Mỗi yêu cầu tới máy chủ chuyển tiếp chỉ chứa: mã thông báo đẩy, sự kiện (ví dụ "đã tìm thấy trận" hoặc "đến lượt bạn"), tên hàng chờ,

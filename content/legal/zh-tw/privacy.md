@@ -58,7 +58,7 @@ Kumanda 不會收集、出售或分享任何個人資料。沒有帳號、沒有
 
 如果您在 iPhone 上開啟通知，應用程式會將 Apple 推播權杖註冊到**您自己的**桌面應用程式。這些權杖只會儲存在您的電腦上
 （Kumanda 資料夾中）。當找到對戰、輪到您，或鎖定畫面上的即時動態有所變化時，您的電腦會向 Kumanda 推播中繼
-（`push.kumanda.site`）傳送一個簡短的請求，由中繼轉發給 Apple Push Notification service（APNs）。Apple 要求傳送金鑰
+（`push.leagueremote.com`）傳送一個簡短的請求，由中繼轉發給 Apple Push Notification service（APNs）。Apple 要求傳送金鑰
 由開發者保管，這就是中繼存在的原因。
 
 每個中繼請求只包含：推播權杖、事件（例如「找到對戰」或「輪到您了」）、佇列名稱、您所選英雄的名稱、目前階段及其計時器，

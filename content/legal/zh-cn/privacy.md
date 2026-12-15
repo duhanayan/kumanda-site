@@ -58,7 +58,7 @@ Kumanda 不收集、出售或共享任何个人数据。没有账户、没有分
 
 如果你在 iPhone 上开启通知，应用会将 Apple 推送令牌注册到**你自己的**桌面应用。这些令牌只保存在你的电脑上
 （Kumanda 数据文件夹中）。当找到对局、轮到你，或锁屏上的实时活动发生变化时，你的电脑会向 Kumanda 推送中继
-（`push.kumanda.site`）发送一个简短的请求，由中继转发给 Apple Push Notification service（APNs）。Apple 要求发送密钥
+（`push.leagueremote.com`）发送一个简短的请求，由中继转发给 Apple Push Notification service（APNs）。Apple 要求发送密钥
 由开发者保管，这就是中继存在的原因。
 
 每个中继请求只包含：推送令牌、事件（例如“找到对局”或“轮到你了”）、队列名称、你所选英雄的名称、当前阶段及其计时器，

@@ -72,7 +72,7 @@ gambar champion dan ikon dari CommunityDragon.
 
 Jika Anda mengaktifkan notifikasi di iPhone, aplikasi mendaftarkan token push Apple ke aplikasi desktop **milik Anda sendiri**.
 Token tersebut hanya disimpan di komputer Anda (di folder data Kumanda). Saat pertandingan ditemukan, saat tiba giliran Anda, atau
-saat Live Activity di layar kunci berubah, komputer Anda mengirim permintaan singkat ke relay push Kumanda (`push.kumanda.site`),
+saat Live Activity di layar kunci berubah, komputer Anda mengirim permintaan singkat ke relay push Kumanda (`push.leagueremote.com`),
 yang meneruskannya ke Apple Push Notification service (APNs). Apple mewajibkan kunci pengiriman tetap berada di tangan pengembang,
 itulah sebabnya relay ini ada.
 

@@ -73,7 +73,7 @@ obrázky šampionů a ikon z CommunityDragon.
 Pokud na iPhonu zapneš oznámení, aplikace zaregistruje push tokeny Apple u **tvé vlastní**
 desktopové aplikace. Tokeny se ukládají jen na tvém počítači (v datové složce Kumanda). Když se
 najde zápas, když jsi na řadě nebo když se změní živá aktivita na zamčené obrazovce, tvůj počítač
-pošle krátký požadavek na push předávací server Kumanda (`push.kumanda.site`), který ho přepošle
+pošle krátký požadavek na push předávací server Kumanda (`push.leagueremote.com`), který ho přepošle
 službě Apple Push Notification service (APNs). Apple vyžaduje, aby odesílací klíč zůstal u vývojáře,
 a proto předávací server existuje.
 
