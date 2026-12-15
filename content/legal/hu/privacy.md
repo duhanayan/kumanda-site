@@ -1,6 +1,6 @@
 # Adatvédelmi irányelvek
 
-**Kumanda**: telefonos távirányító a League of Legendshez (asztali alkalmazás, iOS/Android alkalmazás és webes felület)
+**League Remote**: telefonos távirányító a League of Legendshez (asztali alkalmazás, iOS/Android alkalmazás és webes felület)
 
 Hatálybalépés dátuma: **2026-12-09**
 
@@ -8,17 +8,17 @@ Hatálybalépés dátuma: **2026-12-09**
 
 ## Összefoglaló
 
-A Kumanda nem gyűjt, nem ad el és nem oszt meg semmilyen személyes adatot. Nincsenek fiókok, nincs
+A League Remote nem gyűjt, nem ad el és nem oszt meg semmilyen személyes adatot. Nincsenek fiókok, nincs
 analitika, nincs reklám és nincs követés. A játékadataid a telefonod és a saját számítógéped között
 maradnak, a helyi hálózatodon. Az egyetlen kivételt az opcionális iPhone-értesítések jelentik,
 amelyek egy kis, semmit sem tároló továbbítószerveren haladnak át (lásd lent a „Push-értesítések”
 részt).
 
-## Hogyan működik a Kumanda
+## Hogyan működik a League Remote
 
 - Az **asztali alkalmazás** a saját számítógépeden fut. Kommunikál az ugyanazon a számítógépen futó
   League of Legends klienssel (a kliens helyi API-ján keresztül, a `127.0.0.1` címen), és a helyi hálózatodon
-  elérhetővé teszi a Kumanda felületét.
+  elérhetővé teszi a League Remote felületét.
 - A **telefonos alkalmazás** és a **webes felület** közvetlenül ehhez az asztali alkalmazáshoz
   csatlakozik a helyi hálózatodon (Wi-Fi) keresztül. Az opcionális iPhone-értesítések kivételével
   semmi sem halad át a fejlesztő által üzemeltetett szervereken (lásd lent a „Push-értesítések”
@@ -26,14 +26,14 @@ részt).
 
 ## Az általunk gyűjtött adatok
 
-**Semmi.** A fejlesztő semmilyen adatot nem gyűjt és nem tárol a Kumandából: sem neveket, sem Riot
+**Semmi.** A fejlesztő semmilyen adatot nem gyűjt és nem tárol a League Remote-ból: sem neveket, sem Riot
 ID-ket, sem meccselőzményeket, sem eszközazonosítókat, sem használati statisztikákat, sem
 összeomlási jelentéseket. Az alább leírt értesítési továbbítószerver csak továbbítja az üzeneteket
 az Apple felé, és semmit sem őriz meg.
 
 ## A saját eszközeiden kezelt adatok
 
-A működéshez a Kumanda bizonyos adatokat helyben kezel. Ezek az adatok soha nem hagyják el az eszközeidet vagy a hálózatodat,
+A működéshez a League Remote bizonyos adatokat helyben kezel. Ezek az adatok soha nem hagyják el az eszközeidet vagy a hálózatodat,
 kivéve az alábbi „Push-értesítések” részben leírt eseteket:
 
 - A **League kliens adatai** (lobby, hősválasztás, barátok, chat, meccsinformációk) a számítógépeden
@@ -43,7 +43,7 @@ kivéve az alábbi „Push-értesítések” részben leírt eseteket:
   és a telefonodon tárolódik, így csak a párosított eszközeid irányíthatják az asztali alkalmazást.
 - A **beállítások**, például a nyelv, a számítógép címe és az autopilot-előbeállítások, helyben tárolódnak
   a telefonodon vagy a számítógépeden.
-- Az **opcionális hibakeresési naplók** (ha vannak) csak a számítógéped Kumanda adatmappájába íródnak, és
+- Az **opcionális hibakeresési naplók** (ha vannak) csak a számítógéped League Remote-adatmappájába íródnak, és
   soha nem kerülnek feltöltésre.
 
 ## Az asztali alkalmazás internetkapcsolatai
@@ -52,7 +52,7 @@ Az asztali alkalmazás néhány kérést küld nyilvános szerverekre. Egyik sem
 játékadataidat, a hozzáférési kulcsodat vagy más személyes adatot; mint minden webes kérés, felfedik az IP-címedet
 annak a szervernek, amelyhez csatlakozol:
 
-- **Frissítések:** a csomagolt alkalmazás induláskor és 2 óránként ellenőrzi a GitHubon (`api.github.com`), hogy van-e újabb Kumanda
+- **Frissítések:** a csomagolt alkalmazás induláskor és 2 óránként ellenőrzi a GitHubon (`api.github.com`), hogy van-e újabb League Remote
   kiadás, és azt a GitHubról tölti le. Ha forráskódból futtatod, vagy beállítod a
   `KUMANDA_NO_UPDATE=1` értéket, ez kikapcsol.
 - **Játékmódok nevei:** a játékmódok neveinek hivatalos fordításai a CommunityDragonról
@@ -67,16 +67,16 @@ a hősök és ikonok képeit a CommunityDragonról tölti be.
 
 - **Kamera:** csak az asztali alkalmazás által megjelenített párosító QR-kód beolvasására szolgál. Nem készül, nem tárolódik
   és nem kerül elküldésre semmilyen fénykép vagy videó.
-- **Helyi hálózat:** a Kumanda asztali alkalmazás megtalálására és az ahhoz való csatlakozásra szolgál a saját hálózatodon.
+- **Helyi hálózat:** a League Remote asztali alkalmazás megtalálására és az ahhoz való csatlakozásra szolgál a saját hálózatodon.
 - **Értesítések (opcionális):** arra szolgálnak, hogy figyelmeztessenek, ha meccs található, vagy ha te következel
   a választásban vagy a tiltásban. Ezt bármikor megtagadhatod vagy visszavonhatod.
 
 ## Push-értesítések (opcionális, iPhone)
 
 Ha iPhone-on engedélyezed az értesítéseket, az alkalmazás Apple push-tokeneket regisztrál a
-**saját** asztali alkalmazásodnál. A tokenek csak a számítógépeden tárolódnak (a Kumanda
+**saját** asztali alkalmazásodnál. A tokenek csak a számítógépeden tárolódnak (a League Remote
 adatmappájában). Amikor meccset talál a rendszer, amikor te következel, vagy amikor megváltozik a
-zárolási képernyőn lévő élő tevékenység, a számítógéped egy rövid kérést küld a Kumanda
+zárolási képernyőn lévő élő tevékenység, a számítógéped egy rövid kérést küld a League Remote
 push-továbbítószerverének (`push.leagueremote.com`), amely továbbítja azt az Apple Push Notification
 service (APNs) szolgáltatásnak. Az Apple előírja, hogy a küldéshez használt kulcs a fejlesztőnél
 maradjon, ezért van szükség a továbbítószerverre.
@@ -100,16 +100,16 @@ következel; csak a számítógépedhez csatlakozik.
 
 ## Harmadik felek
 
-A Kumanda nem tartalmaz harmadik féltől származó analitikai, reklám- vagy követő SDK-kat. A Kumanda
+A League Remote nem tartalmaz harmadik féltől származó analitikai, reklám- vagy követő SDK-kat. A League Remote
 csak a számítógépeden futó League klienssel, a játék helyi Live Client Data API-jával, a GitHubbal
 és a CommunityDragonnal (lásd fent az „Internetkapcsolatok” részt), valamint, csak ha bekapcsolod az
-iPhone-értesítéseket, a Kumanda push-továbbítószerverével (a Cloudflare Workers platformon) és az Apple
+iPhone-értesítéseket, a League Remote push-továbbítószerverével (a Cloudflare Workers platformon) és az Apple
 APNs szolgáltatással kommunikál. A League of Legends használatára a Riot Games saját felhasználási
 feltételei és adatvédelmi irányelvei vonatkoznak.
 
 ## Gyermekek
 
-A Kumanda tudatosan senkitől sem gyűjt adatot, a gyermekeket is beleértve.
+A League Remote tudatosan senkitől sem gyűjt adatot, a gyermekeket is beleértve.
 
 ## Változások
 
@@ -122,6 +122,6 @@ Kérdések vagy kérések: nyiss egy issue-t itt:
 <https://github.com/duhanayan/kumanda-server/issues>. Ezen irányelvek aktuális változata itt található:
 <https://leagueremote.com/privacy.html>.
 
-*A Kumandát a Riot Games nem támogatja, és nem tükrözi a Riot Games vagy a Riot Games tulajdonainak
+*A League Remote-ot a Riot Games nem támogatja, és nem tükrözi a Riot Games vagy a Riot Games tulajdonainak
 létrehozásában vagy kezelésében hivatalosan részt vevő bármely személy nézeteit vagy véleményét. A Riot Games és minden
 kapcsolódó tulajdon a Riot Games, Inc. védjegye vagy bejegyzett védjegye.*

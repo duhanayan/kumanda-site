@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the static Kumanda site: one landing page per language plus the legal pages.
+"""Builds the static League Remote site: one landing page per language plus the legal pages.
 
 Run from anywhere: `python3 build.py`. Output files are written next to this script and
 are meant to be committed (GitHub Pages serves them as they are).
@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://leagueremote.com"
 
 RELEASES = "https://github.com/duhanayan/kumanda-server/releases/latest/download"
+# Asset names stay "Kumanda-*.zip": the released desktop updater (kumanda_update.ASSETS) looks for them.
 WINDOWS_URL = f"{RELEASES}/Kumanda-windows.zip"
 MAC_URL = f"{RELEASES}/Kumanda-macos.zip"
 # Store listings: set to the store URL once the app is live; None shows a "coming soon" button.
@@ -40,7 +41,7 @@ ANDROID_CERT_SHA256 = []
 
 # Riot's required legal notice, kept in its original English wording on every page.
 RIOT_NOTICE = (
-    "Kumanda isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games "
+    "League Remote isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games "
     "or anyone officially involved in producing or managing Riot Games properties. Riot Games, and "
     "all associated properties are trademarks or registered trademarks of Riot Games, Inc."
 )
@@ -160,7 +161,7 @@ def header(t, pre, page="", L=None):
                  f'<a href="#safe">{esc(L["nav_safe"])}</a><a href="#faq">{esc(L["nav_faq"])}</a></nav>')
     get = "#get" if on_landing else home + "#get"
     return f"""<header class="nav"><div class="wrap">
-<a class="brand" href="{home}"><img src="{pre}img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<a class="brand" href="{home}"><img src="{pre}img/logo.svg" alt="" width="38" height="38">LEAGUE REMOTE</a>
 {links}
 {lang_menu(t, pre, page)}
 <a class="btn btn-gold btn-sm" href="{get}">{esc(L["get"])}</a>
@@ -170,7 +171,7 @@ def header(t, pre, page="", L=None):
 def footer(t, pre):
     home = pre + (t["path"] + "/" if t["path"] else "")
     return f"""<footer class="foot"><div class="wrap">
-<a class="brand" href="{home or './'}"><img src="{pre}img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<a class="brand" href="{home or './'}"><img src="{pre}img/logo.svg" alt="" width="38" height="38">LEAGUE REMOTE</a>
 <nav><a href="privacy.html">{esc(t['privacy'])}</a><a href="terms.html">{esc(t['terms'])}</a><a href="support.html">{esc(t['support'])}</a><a href="{GITHUB_URL}">GitHub</a></nav>
 <p lang="en" dir="ltr">{esc(RIOT_NOTICE)}</p>
 </div></footer>"""
@@ -499,7 +500,7 @@ def legal(kind, t):
     if content_lang != t["code"].split("-")[0] and t["code"] != "en":
         note = f'<p class="en-only">{esc(EN_ONLY[t["code"]])}</p>\n'
         body = f'<div lang="en" dir="ltr">{body}</div>'
-    title = f'{t[kind]} — Kumanda'
+    title = f'{t[kind]} · League Remote'
     html_page = f"""{head(t, title, title, pre)}
 <body>
 <div class="page-sub">
@@ -519,7 +520,7 @@ def legal(kind, t):
 
 # The pairing page reads the details from the fragment, drops them from the address bar and
 # history, then: Android hands them to the app (intent:// with a fallback to this page without
-# details); every system offers "Open Kumanda" (kumanda://pair?...) for app versions that don't
+# details); every system offers "Open League Remote" (kumanda://pair?...) for app versions that don't
 # know the https link yet. The texts follow the language chosen on the site or the browser's.
 PAIR_JS = """<script>
 (function(){
@@ -559,11 +560,11 @@ def pair_page():
     js = PAIR_JS % {"texts": json.dumps(texts, ensure_ascii=False), "pkg": ANDROID_PACKAGE}
     app = store_button(APP_STORE_URL, ICON_APPLE, "App Store", t["soon"]).replace("btn-ghost", "btn-gold").replace('<a ', '<a data-store="app" ', 1).replace('<span ', '<span data-store="app" ', 1)
     play = store_button(PLAY_STORE_URL, ICON_PLAY, "Google Play", t["soon"]).replace('<a ', '<a data-store="play" ', 1).replace('<span ', '<span data-store="play" ', 1)
-    page = f"""{head(t, "Kumanda", t['pair_p'], "").replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)}
+    page = f"""{head(t, "League Remote", t['pair_p'], "").replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)}
 <body>
 <div class="page-sub">
 <header class="nav"><div class="wrap">
-<a class="brand" href="./"><img src="img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<a class="brand" href="./"><img src="img/logo.svg" alt="" width="38" height="38">LEAGUE REMOTE</a>
 </div></header>
 <main class="doc pair">
 <h1 data-t="h">{esc(t['pair_h'])}</h1>
