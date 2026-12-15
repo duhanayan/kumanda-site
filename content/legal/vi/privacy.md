@@ -110,7 +110,7 @@ mới.
 
 Câu hỏi hoặc yêu cầu: mở một issue tại
 <https://github.com/duhanayan/kumanda-server/issues>. Phiên bản hiện hành của chính sách này có tại
-<https://kumanda.site/privacy.html>.
+<https://leagueremote.com/privacy.html>.
 
 *Kumanda không được Riot Games xác nhận và không phản ánh quan điểm hay ý kiến của Riot Games hoặc
 bất kỳ ai tham gia chính thức vào việc sản xuất hay quản lý các tài sản của Riot Games. Riot Games và tất cả

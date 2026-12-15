@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 
 # Full origin of the live site, e.g. "https://kumanda.example". Leave empty until the domain
 # exists: canonical/hreflang tags need absolute URLs, so they are only written when this is set.
-SITE_URL = "https://kumanda.site"
+SITE_URL = "https://leagueremote.com"
 
 RELEASES = "https://github.com/duhanayan/kumanda-server/releases/latest/download"
 WINDOWS_URL = f"{RELEASES}/Kumanda-windows.zip"
@@ -27,7 +27,8 @@ APP_STORE_URL = "https://apps.apple.com/app/id6844142869"
 PLAY_STORE_URL = None
 GITHUB_URL = "https://github.com/duhanayan/kumanda-server"
 
-# Pairing link in the desktop app's QR code: https://kumanda.site/pair#v=1&hosts=...&key=...
+# Pairing link in the desktop app's QR code: https://kumanda.site/pair#v=1&hosts=...&key=... (older
+# desktops; kumanda.site redirects here, see redirect/) or https://leagueremote.com/pair#...
 # With the app installed, iOS (Universal Link) and Android (App Link) open it directly; otherwise
 # /pair.html loads and offers the stores. The details sit after "#", so they never reach the server.
 APPLE_APP_ID = "Q6W9UH774Z.com.duhanayan.kumanda"
@@ -582,7 +583,7 @@ def pair_page():
 
 
 def well_known():
-    """Files that let iOS and Android open https://kumanda.site/pair links in the app."""
+    """Files that let iOS and Android open https://leagueremote.com/pair links in the app."""
     import json
     paths = ["/pair", "/pair/", "/pair.html"]
     aasa = {"applinks": {"details": [{
@@ -594,6 +595,8 @@ def well_known():
     d = ROOT / ".well-known"
     d.mkdir(exist_ok=True)
     (d / "apple-app-site-association").write_text(json.dumps(aasa, indent=2) + "\n", encoding="utf-8")
+    # The kumanda.site redirect Worker serves the same file: phones with app 1.6.0 only trust kumanda.site.
+    (ROOT / "redirect" / "aasa.json").write_text(json.dumps(aasa, indent=2) + "\n", encoding="utf-8")
     links = d / "assetlinks.json"
     if ANDROID_CERT_SHA256:
         links.write_text(json.dumps([{

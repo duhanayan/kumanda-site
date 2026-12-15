@@ -1,0 +1,10 @@
+# Cloudflare Worker that moves kumanda.site to leagueremote.com (see README). Deploy from this folder:
+# `npx wrangler deploy`. Remove the old GitHub Pages A/CNAME records for kumanda.site first.
+name = "kumanda-site-redirect"
+main = "main.ts"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [
+  { pattern = "kumanda.site", custom_domain = true },
+  { pattern = "www.kumanda.site", custom_domain = true },
+]

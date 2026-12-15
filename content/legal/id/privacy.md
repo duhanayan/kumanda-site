@@ -110,7 +110,7 @@ yang baru.
 
 Pertanyaan atau permintaan: buka issue di
 <https://github.com/duhanayan/kumanda-server/issues>. Versi terkini kebijakan ini tersedia di
-<https://kumanda.site/privacy.html>.
+<https://leagueremote.com/privacy.html>.
 
 *Kumanda tidak didukung oleh Riot Games dan tidak mencerminkan pandangan atau pendapat Riot Games atau
 siapa pun yang secara resmi terlibat dalam memproduksi atau mengelola properti Riot Games. Riot Games, dan semua

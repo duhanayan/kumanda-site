@@ -91,7 +91,7 @@ Kumanda는 아동을 포함하여 누구로부터도 고의로 데이터를 수�
 ## 문의
 
 질문이나 요청은 <https://github.com/duhanayan/kumanda-server/issues>에서 이슈를 열어 주세요.
-이 방침의 최신 버전은 <https://kumanda.site/privacy.html>에서 확인할 수 있습니다.
+이 방침의 최신 버전은 <https://leagueremote.com/privacy.html>에서 확인할 수 있습니다.
 
 *Kumanda는 Riot Games의 보증을 받지 않았으며, Riot Games 또는 Riot Games 자산의 제작이나 관리에 공식적으로 관여하는
 누구의 견해나 의견도 반영하지 않습니다. Riot Games 및 모든 관련 자산은 Riot Games, Inc.의 상표 또는 등록 상표입니다.*

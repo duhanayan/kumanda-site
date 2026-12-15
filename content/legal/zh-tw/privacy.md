@@ -88,7 +88,7 @@ Kumanda 不會蓄意收集任何人（包括兒童）的資料。
 ## 聯絡方式
 
 如有問題或請求，請在 <https://github.com/duhanayan/kumanda-server/issues> 建立 issue。本政策的最新版本位於
-<https://kumanda.site/privacy.html>。
+<https://leagueremote.com/privacy.html>。
 
 *Kumanda 未經 Riot Games 認可，不代表 Riot Games 或任何正式參與製作或管理 Riot Games 資產人士的觀點或意見。
 Riot Games 及所有相關資產均為 Riot Games, Inc. 的商標或註冊商標。*

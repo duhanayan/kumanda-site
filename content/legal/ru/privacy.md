@@ -109,7 +109,7 @@ Kumanda сознательно не собирает данные ни от ко
 
 Вопросы или запросы: создай issue на
 <https://github.com/duhanayan/kumanda-server/issues>. Актуальная версия этой политики находится по адресу
-<https://kumanda.site/privacy.html>.
+<https://leagueremote.com/privacy.html>.
 
 *Kumanda не одобрен Riot Games и не отражает взгляды или мнения Riot Games или кого-либо, кто официально
 участвует в создании или управлении проектами Riot Games. Riot Games и все
