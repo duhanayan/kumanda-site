@@ -11,8 +11,8 @@ A Turkish translation is provided at the end: [Turkish translation (Türkçe)](#
 League Remote does not sell or share personal data. There are no accounts, no advertising and no
 tracking. Your game data stays between your phone and your own computer on your local network.
 There are two exceptions: optional iPhone notifications, which pass through a small relay that stores
-nothing (see "Push notifications" below), and diagnostic reports (error reports, on by default, and
-performance statistics, off by default), which contain no Riot ID, chat, friends or other personal
+nothing (see "Push notifications" below), and diagnostic reports (error reports and
+performance statistics, both on by default), which contain no Riot ID, chat, friends or other personal
 details and can be turned off at any time (see "Error reports and performance statistics" below).
 
 ## How League Remote works
@@ -78,7 +78,7 @@ in the **Diagnostics** section of its window.
   relay or the update server) are reported the same way. The desktop app also sends its crash log
   from the previous run; on iPhone, crash and hang reports that iOS (MetricKit) gives the app are sent
   on the next launch. The same error repeated is sent once with a count.
-- **Performance statistics (off by default):** summaries of how smoothly each screen runs (frame
+- **Performance statistics (on by default):** summaries of how smoothly each screen runs (frame
   times, dropped frames), how long the phone spends in a warm or hot state, battery use, how fast
   requests are, and for the desktop app its CPU and memory use; also app start time and session
   length. They are added up on your device and sent at most every few hours, not as raw logs.
@@ -99,9 +99,9 @@ in the **Diagnostics** section of its window.
   outside your country. If the same error keeps happening, a short summary of it (error type and the
   place in the code, never logs or device details) may be posted as an issue in the project's GitHub
   repository.
-- **Legal basis (EU GDPR, Turkish KVKK):** error reports: the developer's legitimate interest in
-  keeping the apps working, with a switch to object at any time; performance statistics: your
-  consent, given by turning the switch on and withdrawn by turning it off.
+- **Legal basis (EU GDPR, Turkish KVKK):** the developer's legitimate interest in
+  keeping the apps working and fast. Each kind of report has its own switch, so you can object to
+  either at any time.
 - **How long:** full examples of an error for 30 days; anything tied to an installation ID for 90
   days; counts without any ID (for example "this error happened 12 times on version 1.7.0") for up to
   180 days.
@@ -180,8 +180,8 @@ associated properties are trademarks or registered trademarks of Riot Games, Inc
 League Remote kişisel veri satmaz veya paylaşmaz. Hesap, reklam ve izleme yoktur. Oyun verilerin yerel
 ağında, telefonun ile kendi bilgisayarın arasında kalır. İki istisna vardır: hiçbir şey saklamayan
 küçük bir röleden geçen isteğe bağlı iPhone bildirimleri (aşağıdaki "Anlık bildirimler" bölümüne bak)
-ve tanılama raporları (varsayılan olarak açık hata raporları, varsayılan olarak kapalı performans
-istatistikleri). Bu raporlarda Riot ID, sohbet, arkadaş veya başka kişisel bilgi yoktur ve istediğin
+ve tanılama raporları (hata raporları ve performans istatistikleri; ikisi de varsayılan olarak
+açık). Bu raporlarda Riot ID, sohbet, arkadaş veya başka kişisel bilgi yoktur ve istediğin
 zaman kapatılabilir (aşağıdaki "Hata raporları ve performans istatistikleri" bölümüne bak).
 
 ### League Remote nasıl çalışır
@@ -247,7 +247,7 @@ uygulamasında penceredeki **Tanılama** bölümü.
   sunucusuna) da aynı şekilde bildirilir. Masaüstü uygulaması bir önceki çalışmadan kalan çökme
   kaydını da gönderir; iPhone'da iOS'un (MetricKit) uygulamaya verdiği çökme ve donma raporları bir
   sonraki açılışta gönderilir. Tekrarlanan aynı hata, sayısıyla birlikte bir kez gönderilir.
-- **Performans istatistikleri (varsayılan kapalı):** her ekranın ne kadar akıcı çalıştığı (kare
+- **Performans istatistikleri (varsayılan açık):** her ekranın ne kadar akıcı çalıştığı (kare
   süreleri, takılan kareler), telefonun ne kadar süre ılık veya sıcak kaldığı, pil kullanımı,
   isteklerin hızı ve masaüstü uygulamasının işlemci ve bellek kullanımı; ayrıca açılış süresi ve
   oturum uzunluğu. Bunlar cihazında toplanır ve ham kayıt olarak değil, en sık birkaç saatte bir özet
@@ -268,9 +268,9 @@ uygulamasında penceredeki **Tanılama** bölümü.
   kullanılmaz; satılmaz, paylaşılmaz. Sunucuyu hizmet sağlayıcı olarak Cloudflare barındırır ve
   veriler yurt dışında işlenebilir. Aynı hata tekrarlanırsa kısa bir özeti (hata türü ve koddaki yeri;
   asla günlük veya cihaz bilgisi değil) projenin GitHub deposunda issue olarak yayımlanabilir.
-- **Hukuki dayanak (KVKK, AB GDPR):** hata raporları için geliştiricinin uygulamaları çalışır
-  tutmaktaki meşru menfaati (istediğin zaman anahtarla itiraz edebilirsin); performans
-  istatistikleri için anahtarı açarak verdiğin ve kapatarak geri aldığın açık rızan.
+- **Hukuki dayanak (KVKK, AB GDPR):** geliştiricinin uygulamaları çalışır ve hızlı
+  tutmaktaki meşru menfaati. Her rapor türünün kendi anahtarı vardır; ikisine de istediğin zaman
+  anahtarı kapatarak itiraz edebilirsin.
 - **Ne kadar süre:** bir hatanın tam örnekleri 30 gün; kurulum kimliğine bağlı her şey 90 gün;
   kimlik içermeyen sayılar (örneğin "bu hata 1.7.0 sürümünde 12 kez oldu") en çok 180 gün.
 - **Seçimlerin:** bir anahtarı kapatmak gönderimi hemen durdurur ve o cihazda gönderilmeyi
