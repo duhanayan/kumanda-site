@@ -34,7 +34,9 @@ GITHUB_URL = "https://github.com/duhanayan/kumanda-server"
 # /pair.html loads and offers the stores. The details sit after "#", so they never reach the server.
 APPLE_APP_ID = "Q6W9UH774Z.com.duhanayan.kumanda"
 ANDROID_PACKAGE = "com.duhanayan.kumanda"
-# SHA-256 fingerprints of the Android app signing certificate (Play Console → App integrity).
+# SHA-256 fingerprints ("AB:CD:...", 32 bytes) of the certificates the installed Android app is signed with:
+# Play Console → Test and release → App integrity → App signing → "App signing key certificate" (the key Google
+# signs store installs with) and "Upload key certificate" (for builds sideloaded from the upload key).
 # Empty until the Play listing exists: no assetlinks.json is written, so Android falls back to
 # the page, which hands the link to the app through an intent:// URL.
 ANDROID_CERT_SHA256 = []
@@ -599,14 +601,18 @@ def well_known():
     # The kumanda.site redirect Worker serves the same file: phones with app 1.6.0 only trust kumanda.site.
     (ROOT / "redirect" / "aasa.json").write_text(json.dumps(aasa, indent=2) + "\n", encoding="utf-8")
     links = d / "assetlinks.json"
-    if ANDROID_CERT_SHA256:
-        links.write_text(json.dumps([{
-            "relation": ["delegate_permission/common.handle_all_urls"],
-            "target": {"namespace": "android_app", "package_name": ANDROID_PACKAGE,
-                       "sha256_cert_fingerprints": ANDROID_CERT_SHA256},
-        }], indent=2) + "\n", encoding="utf-8")
+    statements = [{
+        "relation": ["delegate_permission/common.handle_all_urls"],
+        "target": {"namespace": "android_app", "package_name": ANDROID_PACKAGE,
+                   "sha256_cert_fingerprints": ANDROID_CERT_SHA256},
+    }] if ANDROID_CERT_SHA256 else []
+    if statements:
+        links.write_text(json.dumps(statements, indent=2) + "\n", encoding="utf-8")
     elif links.exists():
         links.unlink()
+    # Android verifies App Links per domain without following redirects either, and the app also opens
+    # kumanda.site/pair: the redirect Worker serves this copy (an empty list = 404 there).
+    (ROOT / "redirect" / "assetlinks.json").write_text(json.dumps(statements, indent=2) + "\n", encoding="utf-8")
 
 
 def main():
