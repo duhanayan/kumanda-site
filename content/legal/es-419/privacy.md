@@ -1,6 +1,6 @@
 # Política de privacidad
 
-**Kumanda**: control remoto para League of Legends desde el celular (app de escritorio, app para iOS/Android e interfaz web)
+**League Remote**: control remoto para League of Legends desde el celular (app de escritorio, app para iOS/Android e interfaz web)
 
 Fecha de entrada en vigor: **2026-12-09**
 
@@ -8,29 +8,29 @@ Fecha de entrada en vigor: **2026-12-09**
 
 ## Resumen
 
-Kumanda no recopila, vende ni comparte ningún dato personal. No hay cuentas, ni analíticas,
+League Remote no recopila, vende ni comparte ningún dato personal. No hay cuentas, ni analíticas,
 ni publicidad, ni rastreo. Los datos de tu juego se quedan entre tu celular y tu propia computadora, en tu red
 local. La única excepción son las notificaciones opcionales de iPhone, que pasan por un pequeño relay que no
 guarda nada (consulta "Notificaciones push" más abajo).
 
-## Cómo funciona Kumanda
+## Cómo funciona League Remote
 
 - La **app de escritorio** se ejecuta en tu propia computadora. Se comunica con el cliente de League of Legends que
   está abierto en esa misma computadora (a través de la API local del cliente en `127.0.0.1`) y ofrece la
-  interfaz de Kumanda en tu red local.
+  interfaz de League Remote en tu red local.
 - La **app para celular** y la **interfaz web** se conectan directamente a esa app de escritorio a través de tu red
   local (Wi-Fi). Nada pasa por servidores operados por el desarrollador, excepto las notificaciones opcionales de
   iPhone (consulta "Notificaciones push" más abajo).
 
 ## Datos que recopilamos
 
-**Ninguno.** El desarrollador no recopila ni guarda ningún dato de Kumanda: ni nombres, ni Riot IDs, ni historial
+**Ninguno.** El desarrollador no recopila ni guarda ningún dato de League Remote: ni nombres, ni Riot IDs, ni historial
 de partidas, ni identificadores de dispositivos, ni estadísticas de uso, ni informes de fallos. El relay de
 notificaciones que se describe más abajo solo reenvía los mensajes a Apple y no guarda nada.
 
 ## Datos procesados en tus propios dispositivos
 
-Para funcionar, Kumanda maneja algunos datos de forma local. Estos datos nunca salen de tus dispositivos ni de tu red,
+Para funcionar, League Remote maneja algunos datos de forma local. Estos datos nunca salen de tus dispositivos ni de tu red,
 salvo lo que se describe más abajo en "Notificaciones push":
 
 - **Datos del cliente de League** (sala, selección de campeones, amigos, chat, información de partidas) se leen del
@@ -40,7 +40,7 @@ salvo lo que se describe más abajo en "Notificaciones push":
   y en tu celular, para que solo tus dispositivos vinculados puedan controlar la app de escritorio.
 - **Ajustes** como el idioma, la dirección de la computadora y los preajustes del piloto automático se guardan localmente
   en tu celular o en tu computadora.
-- **Registros de depuración opcionales** (si existen) se escriben solo en la carpeta de datos de Kumanda de tu computadora y
+- **Registros de depuración opcionales** (si existen) se escriben solo en la carpeta de datos de League Remote de tu computadora y
   nunca se suben.
 
 ## Conexiones a internet que hace la app de escritorio
@@ -49,7 +49,7 @@ La app de escritorio hace algunas solicitudes a servidores públicos. Ninguna co
 juego, clave de acceso ni ningún otro dato personal; como cualquier solicitud web, revelan tu dirección IP al
 servidor al que te conectas:
 
-- **Actualizaciones:** la app empaquetada consulta GitHub (`api.github.com`) para buscar una versión más nueva de Kumanda al iniciar
+- **Actualizaciones:** la app empaquetada consulta GitHub (`api.github.com`) para buscar una versión más nueva de League Remote al iniciar
   y cada 2 horas, y la descarga desde GitHub. Ejecutarla desde el código fuente o definir
   `KUMANDA_NO_UPDATE=1` desactiva esto.
 - **Nombres de modos de juego:** las traducciones oficiales de los nombres de modos de juego se descargan de CommunityDragon
@@ -64,16 +64,16 @@ imágenes de campeones e íconos desde CommunityDragon.
 
 - **Cámara:** se usa solo para escanear el código QR de vinculación que muestra la app de escritorio. No se toman,
   guardan ni envían fotos ni videos.
-- **Red local:** se usa para encontrar la app de escritorio de Kumanda en tu propia red y conectarse a ella.
+- **Red local:** se usa para encontrar la app de escritorio de League Remote en tu propia red y conectarse a ella.
 - **Notificaciones (opcional):** se usan para avisarte cuando se encuentra una partida o cuando te toca
   elegir o vetar. Puedes rechazar o revocar este permiso en cualquier momento.
 
 ## Notificaciones push (opcional, iPhone)
 
 Si activas las notificaciones en iPhone, la app registra tokens push de Apple en **tu propia**
-app de escritorio. Los tokens se guardan solo en tu computadora (en la carpeta de datos de Kumanda). Cuando se encuentra
+app de escritorio. Los tokens se guardan solo en tu computadora (en la carpeta de datos de League Remote). Cuando se encuentra
 una partida, cuando es tu turno o cuando cambia la Actividad en vivo de la pantalla bloqueada, tu computadora envía una
-solicitud breve al relay push de Kumanda (`push.leagueremote.com`), que la reenvía al servicio de notificaciones push de
+solicitud breve al relay push de League Remote (`push.leagueremote.com`), que la reenvía al servicio de notificaciones push de
 Apple (APNs). Apple exige que la clave de envío quede en manos del desarrollador, y por eso existe el relay.
 
 Cada solicitud al relay contiene solo: el token push, el evento (por ejemplo, "partida encontrada" o "tu turno"), el
@@ -93,15 +93,15 @@ partida o tu turno; se conecta solo a tu computadora.
 
 ## Terceros
 
-Kumanda no incluye SDK de terceros de analíticas, publicidad ni rastreo. Kumanda se comunica
+League Remote no incluye SDK de terceros de analíticas, publicidad ni rastreo. League Remote se comunica
 solo con el cliente de League en tu computadora, la Live Client Data API local del juego, GitHub y
 CommunityDragon (consulta "Conexiones a internet" más arriba) y, solo si activas las notificaciones de iPhone, con el
-relay push de Kumanda (alojado en Cloudflare Workers) y Apple APNs. Tu uso de League of Legends se rige por los términos
+relay push de League Remote (alojado en Cloudflare Workers) y Apple APNs. Tu uso de League of Legends se rige por los términos
 y la política de privacidad propios de Riot Games.
 
 ## Menores
 
-Kumanda no recopila a sabiendas ningún dato de nadie, incluidos los menores.
+League Remote no recopila a sabiendas ningún dato de nadie, incluidos los menores.
 
 ## Cambios
 
@@ -114,6 +114,6 @@ Preguntas o solicitudes: abre un issue en
 <https://github.com/duhanayan/kumanda-server/issues>. La versión vigente de esta política está en
 <https://leagueremote.com/privacy.html>.
 
-*Kumanda no está respaldado por Riot Games y no refleja los puntos de vista ni las opiniones de Riot Games ni de
+*League Remote no está respaldado por Riot Games y no refleja los puntos de vista ni las opiniones de Riot Games ni de
 nadie que participe oficialmente en la producción o gestión de las propiedades de Riot Games. Riot Games y todas
 las propiedades asociadas son marcas comerciales o marcas registradas de Riot Games, Inc.*

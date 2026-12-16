@@ -1,6 +1,6 @@
 # Kebijakan Privasi
 
-**Kumanda**: remote ponsel untuk League of Legends (aplikasi desktop, aplikasi iOS/Android, dan antarmuka web)
+**League Remote**: remote ponsel untuk League of Legends (aplikasi desktop, aplikasi iOS/Android, dan antarmuka web)
 
 Tanggal berlaku: **2026-12-09**
 
@@ -8,15 +8,15 @@ Tanggal berlaku: **2026-12-09**
 
 ## Ringkasan
 
-Kumanda tidak mengumpulkan, menjual, atau membagikan data pribadi apa pun. Tidak ada akun, tidak ada analitik,
+League Remote tidak mengumpulkan, menjual, atau membagikan data pribadi apa pun. Tidak ada akun, tidak ada analitik,
 tidak ada iklan, dan tidak ada pelacakan. Data game Anda tetap berada di antara ponsel Anda dan komputer Anda sendiri
 di jaringan lokal Anda. Satu-satunya pengecualian adalah notifikasi iPhone opsional, yang melewati relay kecil yang
 tidak menyimpan apa pun (lihat "Notifikasi push" di bawah).
 
-## Cara kerja Kumanda
+## Cara kerja League Remote
 
 - **Aplikasi desktop** berjalan di komputer Anda sendiri. Aplikasi ini berkomunikasi dengan klien League of Legends yang
-  berjalan di komputer yang sama (melalui API lokal klien di `127.0.0.1`) dan menyediakan antarmuka Kumanda
+  berjalan di komputer yang sama (melalui API lokal klien di `127.0.0.1`) dan menyediakan antarmuka League Remote
   di jaringan lokal Anda.
 - **Aplikasi ponsel** dan **antarmuka web** terhubung langsung ke aplikasi desktop tersebut melalui jaringan lokal
   Anda (Wi-Fi). Tidak ada yang dialirkan melalui server yang dioperasikan oleh pengembang, kecuali
@@ -24,13 +24,13 @@ tidak menyimpan apa pun (lihat "Notifikasi push" di bawah).
 
 ## Data yang kami kumpulkan
 
-**Tidak ada.** Pengembang tidak mengumpulkan atau menyimpan data apa pun dari Kumanda: tidak ada nama, tidak ada Riot ID, tidak ada riwayat
+**Tidak ada.** Pengembang tidak mengumpulkan atau menyimpan data apa pun dari League Remote: tidak ada nama, tidak ada Riot ID, tidak ada riwayat
 pertandingan, tidak ada pengenal perangkat, tidak ada statistik penggunaan, dan tidak ada laporan crash. Relay notifikasi yang
 dijelaskan di bawah hanya meneruskan pesan ke Apple dan tidak menyimpan apa pun.
 
 ## Data yang diproses di perangkat Anda sendiri
 
-Agar dapat berfungsi, Kumanda menangani sebagian data secara lokal. Data ini tidak pernah meninggalkan perangkat atau jaringan Anda,
+Agar dapat berfungsi, League Remote menangani sebagian data secara lokal. Data ini tidak pernah meninggalkan perangkat atau jaringan Anda,
 kecuali sebagaimana dijelaskan di bagian "Notifikasi push" di bawah:
 
 - **Data klien League** (lobi, pemilihan champion, teman, obrolan, informasi pertandingan) dibaca dari
@@ -40,7 +40,7 @@ kecuali sebagaimana dijelaskan di bagian "Notifikasi push" di bawah:
   dan di ponsel Anda, sehingga hanya perangkat yang telah dipasangkan yang dapat mengendalikan aplikasi desktop.
 - **Pengaturan** seperti bahasa, alamat komputer, dan preset autopilot disimpan secara lokal
   di ponsel atau komputer Anda.
-- **Log debug opsional** (jika ada) hanya ditulis ke folder data Kumanda di komputer Anda dan
+- **Log debug opsional** (jika ada) hanya ditulis ke folder data League Remote di komputer Anda dan
   tidak pernah diunggah.
 
 ## Koneksi internet yang dibuat oleh aplikasi desktop
@@ -49,7 +49,7 @@ Aplikasi desktop membuat beberapa permintaan ke server publik. Tidak satu pun be
 kunci akses, atau data pribadi Anda lainnya; seperti permintaan web lainnya, permintaan ini memperlihatkan alamat IP Anda kepada
 server yang Anda hubungi:
 
-- **Pembaruan:** aplikasi paket memeriksa GitHub (`api.github.com`) untuk rilis Kumanda yang lebih baru saat dimulai
+- **Pembaruan:** aplikasi paket memeriksa GitHub (`api.github.com`) untuk rilis League Remote yang lebih baru saat dimulai
   dan setiap 2 jam, lalu mengunduhnya dari GitHub. Menjalankan dari kode sumber atau mengatur
   `KUMANDA_NO_UPDATE=1` akan menonaktifkan fitur ini.
 - **Nama mode game:** terjemahan resmi nama mode game diunduh dari CommunityDragon
@@ -64,15 +64,15 @@ gambar champion dan ikon dari CommunityDragon.
 
 - **Kamera:** hanya digunakan untuk memindai kode QR pemasangan yang ditampilkan oleh aplikasi desktop. Tidak ada foto atau video yang
   diambil, disimpan, atau dikirim.
-- **Jaringan lokal:** digunakan untuk menemukan dan terhubung ke aplikasi desktop Kumanda di jaringan Anda sendiri.
+- **Jaringan lokal:** digunakan untuk menemukan dan terhubung ke aplikasi desktop League Remote di jaringan Anda sendiri.
 - **Notifikasi (opsional):** digunakan untuk memberi tahu Anda saat pertandingan ditemukan atau saat giliran Anda
   memilih atau melarang (ban). Anda dapat menolak atau mencabut izin ini kapan saja.
 
 ## Notifikasi push (opsional, iPhone)
 
 Jika Anda mengaktifkan notifikasi di iPhone, aplikasi mendaftarkan token push Apple ke aplikasi desktop **milik Anda sendiri**.
-Token tersebut hanya disimpan di komputer Anda (di folder data Kumanda). Saat pertandingan ditemukan, saat tiba giliran Anda, atau
-saat Live Activity di layar kunci berubah, komputer Anda mengirim permintaan singkat ke relay push Kumanda (`push.leagueremote.com`),
+Token tersebut hanya disimpan di komputer Anda (di folder data League Remote). Saat pertandingan ditemukan, saat tiba giliran Anda, atau
+saat Live Activity di layar kunci berubah, komputer Anda mengirim permintaan singkat ke relay push League Remote (`push.leagueremote.com`),
 yang meneruskannya ke Apple Push Notification service (APNs). Apple mewajibkan kunci pengiriman tetap berada di tangan pengembang,
 itulah sebabnya relay ini ada.
 
@@ -92,14 +92,14 @@ pertandingan atau giliran Anda; layanan ini hanya terhubung ke komputer Anda.
 
 ## Pihak ketiga
 
-Kumanda tidak menyertakan SDK analitik, iklan, atau pelacakan pihak ketiga. Kumanda hanya berkomunikasi
+League Remote tidak menyertakan SDK analitik, iklan, atau pelacakan pihak ketiga. League Remote hanya berkomunikasi
 dengan klien League di komputer Anda, Live Client Data API lokal milik game, GitHub, dan
-CommunityDragon (lihat "Koneksi internet" di atas), serta, hanya jika Anda mengaktifkan notifikasi iPhone, relay push Kumanda (di-hosting di Cloudflare Workers) dan Apple APNs. Penggunaan League of Legends oleh Anda diatur oleh ketentuan
+CommunityDragon (lihat "Koneksi internet" di atas), serta, hanya jika Anda mengaktifkan notifikasi iPhone, relay push League Remote (di-hosting di Cloudflare Workers) dan Apple APNs. Penggunaan League of Legends oleh Anda diatur oleh ketentuan
 dan kebijakan privasi Riot Games sendiri.
 
 ## Anak-anak
 
-Kumanda tidak dengan sengaja mengumpulkan data apa pun dari siapa pun, termasuk anak-anak.
+League Remote tidak dengan sengaja mengumpulkan data apa pun dari siapa pun, termasuk anak-anak.
 
 ## Perubahan
 
@@ -112,6 +112,6 @@ Pertanyaan atau permintaan: buka issue di
 <https://github.com/duhanayan/kumanda-server/issues>. Versi terkini kebijakan ini tersedia di
 <https://leagueremote.com/privacy.html>.
 
-*Kumanda tidak didukung oleh Riot Games dan tidak mencerminkan pandangan atau pendapat Riot Games atau
+*League Remote tidak didukung oleh Riot Games dan tidak mencerminkan pandangan atau pendapat Riot Games atau
 siapa pun yang secara resmi terlibat dalam memproduksi atau mengelola properti Riot Games. Riot Games, dan semua
 properti terkait adalah merek dagang atau merek dagang terdaftar milik Riot Games, Inc.*
