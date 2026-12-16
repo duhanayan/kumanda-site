@@ -4,25 +4,25 @@ Datum účinnosti: **2026-12-06**
 
 *Toto je překlad. Pokud se liší od [anglické verze](../terms.html), platí anglická verze.*
 
-## Používání Kumanda
+## Používání League Remote
 
-Kumanda ti umožňuje ovládat klienta League of Legends na tvém vlastním počítači z telefonu. Stažením nebo používáním Kumanda souhlasíš s těmito podmínkami.
+League Remote ti umožňuje ovládat klienta League of Legends na tvém vlastním počítači z telefonu. Stažením nebo používáním League Remote souhlasíš s těmito podmínkami.
 
-- Používej Kumanda jen se svým vlastním počítačem a se svým vlastním účtem League of Legends.
-- Při používání Kumanda zůstáváš odpovědný(á) za dodržování Podmínek služby a zásad společnosti Riot Games.
-- Kumanda funguje jen s klientem League (lobby, fronta, výběr šampionů). Během hraní s hrou nijak neinteraguje.
+- Používej League Remote jen se svým vlastním počítačem a se svým vlastním účtem League of Legends.
+- Při používání League Remote zůstáváš odpovědný(á) za dodržování Podmínek služby a zásad společnosti Riot Games.
+- League Remote funguje jen s klientem League (lobby, fronta, výběr šampionů). Během hraní s hrou nijak neinteraguje.
 
 ## Bez záruky
 
-Kumanda je poskytována „tak, jak je“, bez jakékoli záruky. Vývojář nezaručuje, že bude vždy fungovat, fungovat bez chyb nebo fungovat i po změnách klienta League.
+Aplikace League Remote je poskytována „tak, jak je“, bez jakékoli záruky. Vývojář nezaručuje, že bude vždy fungovat, fungovat bez chyb nebo fungovat i po změnách klienta League.
 
 ## Omezení odpovědnosti
 
-V rozsahu povoleném zákonem vývojář neodpovídá za žádnou ztrátu ani škodu vzniklou v souvislosti s používáním Kumanda nebo s nemožností ji používat, včetně zmeškaných zápasů, výsledků výběru šampionů nebo postihů účtu.
+V rozsahu povoleném zákonem vývojář neodpovídá za žádnou ztrátu ani škodu vzniklou v souvislosti s používáním aplikace League Remote nebo s nemožností ji používat, včetně zmeškaných zápasů, výsledků výběru šampionů nebo postihů účtu.
 
 ## Ochrana osobních údajů
 
-Jak Kumanda nakládá s daty, je popsáno v [Zásadách ochrany osobních údajů](privacy.html).
+Jak League Remote nakládá s daty, je popsáno v [Zásadách ochrany osobních údajů](privacy.html).
 
 ## Změny
 

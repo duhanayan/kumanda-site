@@ -1,6 +1,6 @@
-# Kumanda website
+# League Remote website
 
-Static site for Kumanda, the League of Legends phone remote. Served as-is by GitHub Pages.
+Static site for League Remote (formerly Kumanda), the League of Legends phone remote. Served as-is by GitHub Pages.
 
 ## Layout
 
@@ -17,6 +17,11 @@ Static site for Kumanda, the League of Legends phone remote. Served as-is by Git
 1. Change copy in `i18n.py` (landing page, every language) or `content/*.md` (legal pages).
 2. Run `python3 build.py` and commit the generated files.
 
+The product name is "League Remote" in every language. "Kumanda" stays only in technical names: the
+desktop's file names (`Kumanda.exe`, `Kumanda.app`, `%APPDATA%\Kumanda`, `KUMANDA_*` variables), the release
+asset names `Kumanda-windows.zip` / `Kumanda-macos.zip` (the released desktop updater looks for them), the
+`kumanda://` scheme, the bundle id, repo names and the `kumandaLang` storage key.
+
 `build.py` also holds the download links, the store links (`None` shows "coming soon") and
 `SITE_URL`, which turns on canonical and hreflang tags once the domain is set.
 
@@ -28,7 +33,9 @@ The site is served at **leagueremote.com** (`CNAME`). The old domain **kumanda.s
 Worker (`redirect/`) that sends every page to the same path on leagueremote.com with a 301, but serves
 `/.well-known/apple-app-site-association` itself: Apple fetches that file without following redirects,
 and phone app 1.6.0 and desktop QR codes from 1.6.4 and earlier only know kumanda.site. `build.py`
-writes the same file to `redirect/aasa.json`.
+writes the same file to `redirect/aasa.json`. Android's App Link file works the same way:
+`/.well-known/assetlinks.json` is written from `ANDROID_CERT_SHA256` in `build.py` (empty until the app is on
+Google Play, then no file is published) and copied to `redirect/assetlinks.json` for kumanda.site.
 
 Deploy the redirect from `redirect/` with `npx wrangler deploy` after deleting the GitHub Pages
 records of kumanda.site and www.kumanda.site in Cloudflare (the Worker custom domains replace them).

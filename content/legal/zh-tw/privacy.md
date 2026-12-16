@@ -1,6 +1,6 @@
 # 隱私權政策
 
-**Kumanda**：英雄聯盟手機遙控器（桌面應用程式、iOS/Android 應用程式及網頁介面）
+**League Remote**：英雄聯盟手機遙控器（桌面應用程式、iOS/Android 應用程式及網頁介面）
 
 生效日期：**2026-12-09**
 
@@ -8,39 +8,39 @@
 
 ## 摘要
 
-Kumanda 不會收集、出售或分享任何個人資料。沒有帳號、沒有分析、沒有廣告，也沒有追蹤。
+League Remote 不會收集、出售或分享任何個人資料。沒有帳號、沒有分析、沒有廣告，也沒有追蹤。
 您的遊戲資料只會在區域網路中您的手機與您自己的電腦之間傳輸。唯一的例外是選用的 iPhone 通知，這些通知會經過一個不儲存任何
 內容的小型中繼（見下方「推播通知」）。
 
-## Kumanda 的運作方式
+## League Remote 的運作方式
 
 - **桌面應用程式**在您自己的電腦上執行。它會與同一台電腦上執行中的英雄聯盟用戶端通訊（透過用戶端在 `127.0.0.1` 上的本機 API），
-  並在您的區域網路中提供 Kumanda 介面。
+  並在您的區域網路中提供 League Remote 介面。
 - **手機應用程式**與**網頁介面**會透過您的區域網路（Wi-Fi）直接連線到該桌面應用程式。除選用的 iPhone 通知外，
   任何資料都不會經過開發者營運的伺服器（見下方「推播通知」）。
 
 ## 我們收集的資料
 
-**沒有。** 開發者不會從 Kumanda 收集或儲存任何資料：不收集姓名、Riot ID、對戰紀錄、裝置識別碼、使用統計或當機報告。
+**沒有。** 開發者不會從 League Remote 收集或儲存任何資料：不收集姓名、Riot ID、對戰紀錄、裝置識別碼、使用統計或當機報告。
 下方所述的通知中繼只會將訊息轉交給 Apple，不保留任何內容。
 
 ## 在您自己的裝置上處理的資料
 
-為了正常運作，Kumanda 會在本機處理部分資料。除下方「推播通知」所述情況外，這些資料絕不會離開您的裝置或網路：
+為了正常運作，League Remote 會在本機處理部分資料。除下方「推播通知」所述情況外，這些資料絕不會離開您的裝置或網路：
 
 - **League 用戶端資料**（大廳、英雄選擇、好友、聊天、對戰資訊）會從您電腦上的 League 用戶端讀取，並顯示在您的手機上。
   手機應用程式不會在顯示所需範圍之外儲存這些資料。
 - **存取金鑰：** 配對時會產生一組隨機存取金鑰，儲存在您的電腦（`.kumanda_key`）和手機上，
   因此只有已配對的裝置能控制桌面應用程式。
 - 語言、電腦位址、自動駕駛預設等**設定**會儲存在您的手機或電腦本機。
-- **選用的除錯記錄**（如有）只會寫入您電腦上的 Kumanda 資料夾，絕不會上傳。
+- **選用的除錯記錄**（如有）只會寫入您電腦上的 League Remote 資料夾，絕不會上傳。
 
 ## 桌面應用程式建立的網際網路連線
 
 桌面應用程式會向公開伺服器發出少量請求。這些請求都不包含您的 Riot ID、遊戲資料、存取金鑰或任何其他個人資料；
 與任何網路請求一樣，您所連線的伺服器會看到您的 IP 位址：
 
-- **更新：** 封裝版應用程式會在啟動時及每 2 小時向 GitHub（`api.github.com`）檢查是否有新的 Kumanda 版本，
+- **更新：** 封裝版應用程式會在啟動時及每 2 小時向 GitHub（`api.github.com`）檢查是否有新的 League Remote 版本，
   並從 GitHub 下載。從原始碼執行或設定 `KUMANDA_NO_UPDATE=1` 即可關閉此功能。
 - **遊戲模式名稱：** 依照您手機的語言，從 CommunityDragon（`raw.communitydragon.org`，英雄聯盟遊戲資料的公開鏡像）
   下載遊戲模式名稱的官方譯名。
@@ -51,13 +51,13 @@ Kumanda 不會收集、出售或分享任何個人資料。沒有帳號、沒有
 ## 權限
 
 - **相機：** 僅用於掃描桌面應用程式顯示的配對 QR 碼。不會拍攝、儲存或傳送任何照片或影片。
-- **區域網路：** 用於在您自己的網路中尋找並連線到 Kumanda 桌面應用程式。
+- **區域網路：** 用於在您自己的網路中尋找並連線到 League Remote 桌面應用程式。
 - **通知（選用）：** 用於在找到對戰或輪到您選擇或禁用英雄時提醒您。您可以隨時拒絕或撤銷此權限。
 
 ## 推播通知（選用，iPhone）
 
 如果您在 iPhone 上開啟通知，應用程式會將 Apple 推播權杖註冊到**您自己的**桌面應用程式。這些權杖只會儲存在您的電腦上
-（Kumanda 資料夾中）。當找到對戰、輪到您，或鎖定畫面上的即時動態有所變化時，您的電腦會向 Kumanda 推播中繼
+（League Remote 資料夾中）。當找到對戰、輪到您，或鎖定畫面上的即時動態有所變化時，您的電腦會向 League Remote 推播中繼
 （`push.leagueremote.com`）傳送一個簡短的請求，由中繼轉發給 Apple Push Notification service（APNs）。Apple 要求傳送金鑰
 由開發者保管，這就是中繼存在的原因。
 
@@ -73,13 +73,13 @@ Kumanda 不會收集、出售或分享任何個人資料。沒有帳號、沒有
 
 ## 第三方
 
-Kumanda 不包含任何第三方分析、廣告或追蹤 SDK。Kumanda 只會與您電腦上的 League 用戶端、遊戲的本機 Live Client Data API、
-GitHub 與 CommunityDragon（見上方「網際網路連線」），以及（僅在您開啟 iPhone 通知的情況下）Kumanda 推播中繼（託管於 Cloudflare Workers）與 Apple APNs 通訊。您對英雄聯盟的使用受
+League Remote 不包含任何第三方分析、廣告或追蹤 SDK。League Remote 只會與您電腦上的 League 用戶端、遊戲的本機 Live Client Data API、
+GitHub 與 CommunityDragon（見上方「網際網路連線」），以及（僅在您開啟 iPhone 通知的情況下）League Remote 推播中繼（託管於 Cloudflare Workers）與 Apple APNs 通訊。您對英雄聯盟的使用受
 Riot Games 本身的條款與隱私權政策規範。
 
 ## 兒童
 
-Kumanda 不會蓄意收集任何人（包括兒童）的資料。
+League Remote 不會蓄意收集任何人（包括兒童）的資料。
 
 ## 變更
 
@@ -90,5 +90,5 @@ Kumanda 不會蓄意收集任何人（包括兒童）的資料。
 如有問題或請求，請在 <https://github.com/duhanayan/kumanda-server/issues> 建立 issue。本政策的最新版本位於
 <https://leagueremote.com/privacy.html>。
 
-*Kumanda 未經 Riot Games 認可，不代表 Riot Games 或任何正式參與製作或管理 Riot Games 資產人士的觀點或意見。
+*League Remote 未經 Riot Games 認可，不代表 Riot Games 或任何正式參與製作或管理 Riot Games 資產人士的觀點或意見。
 Riot Games 及所有相關資產均為 Riot Games, Inc. 的商標或註冊商標。*

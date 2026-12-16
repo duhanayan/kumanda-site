@@ -26,3 +26,17 @@ Deno.test("the Universal Link file is served, not redirected", async () => {
     assertEquals(body.applinks.details[0].paths.includes("/pair"), true);
   }
 });
+
+Deno.test("the App Link file is served when it has statements, never redirected", async () => {
+  const links = (await import("./assetlinks.json", { with: { type: "json" } })).default as unknown[];
+  const r = get("https://kumanda.site/.well-known/assetlinks.json");
+  if (links.length === 0) {
+    assertEquals(r.status, 404);
+    return;
+  }
+  assertEquals(r.status, 200);
+  assertEquals(r.headers.get("content-type"), "application/json");
+  const body = await r.json();
+  assertEquals(body[0].target.package_name, "com.duhanayan.kumanda");
+  assertEquals(body[0].relation, ["delegate_permission/common.handle_all_urls"]);
+});

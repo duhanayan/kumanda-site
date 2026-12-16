@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the static Kumanda site: one landing page per language plus the legal pages.
+"""Builds the static League Remote site: one landing page per language plus the legal pages.
 
 Run from anywhere: `python3 build.py`. Output files are written next to this script and
 are meant to be committed (GitHub Pages serves them as they are).
@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://leagueremote.com"
 
 RELEASES = "https://github.com/duhanayan/kumanda-server/releases/latest/download"
+# Asset names stay "Kumanda-*.zip": the released desktop updater (kumanda_update.ASSETS) looks for them.
 WINDOWS_URL = f"{RELEASES}/Kumanda-windows.zip"
 MAC_URL = f"{RELEASES}/Kumanda-macos.zip"
 # Store listings: set to the store URL once the app is live; None shows a "coming soon" button.
@@ -33,14 +34,16 @@ GITHUB_URL = "https://github.com/duhanayan/kumanda-server"
 # /pair.html loads and offers the stores. The details sit after "#", so they never reach the server.
 APPLE_APP_ID = "Q6W9UH774Z.com.duhanayan.kumanda"
 ANDROID_PACKAGE = "com.duhanayan.kumanda"
-# SHA-256 fingerprints of the Android app signing certificate (Play Console → App integrity).
+# SHA-256 fingerprints ("AB:CD:...", 32 bytes) of the certificates the installed Android app is signed with:
+# Play Console → Test and release → App integrity → App signing → "App signing key certificate" (the key Google
+# signs store installs with) and "Upload key certificate" (for builds sideloaded from the upload key).
 # Empty until the Play listing exists: no assetlinks.json is written, so Android falls back to
 # the page, which hands the link to the app through an intent:// URL.
 ANDROID_CERT_SHA256 = []
 
 # Riot's required legal notice, kept in its original English wording on every page.
 RIOT_NOTICE = (
-    "Kumanda isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games "
+    "League Remote isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games "
     "or anyone officially involved in producing or managing Riot Games properties. Riot Games, and "
     "all associated properties are trademarks or registered trademarks of Riot Games, Inc."
 )
@@ -160,7 +163,7 @@ def header(t, pre, page="", L=None):
                  f'<a href="#safe">{esc(L["nav_safe"])}</a><a href="#faq">{esc(L["nav_faq"])}</a></nav>')
     get = "#get" if on_landing else home + "#get"
     return f"""<header class="nav"><div class="wrap">
-<a class="brand" href="{home}"><img src="{pre}img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<a class="brand" href="{home}"><img src="{pre}img/logo.svg" alt="" width="38" height="38">LEAGUE REMOTE</a>
 {links}
 {lang_menu(t, pre, page)}
 <a class="btn btn-gold btn-sm" href="{get}">{esc(L["get"])}</a>
@@ -170,7 +173,7 @@ def header(t, pre, page="", L=None):
 def footer(t, pre):
     home = pre + (t["path"] + "/" if t["path"] else "")
     return f"""<footer class="foot"><div class="wrap">
-<a class="brand" href="{home or './'}"><img src="{pre}img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<a class="brand" href="{home or './'}"><img src="{pre}img/logo.svg" alt="" width="38" height="38">LEAGUE REMOTE</a>
 <nav><a href="privacy.html">{esc(t['privacy'])}</a><a href="terms.html">{esc(t['terms'])}</a><a href="support.html">{esc(t['support'])}</a><a href="{GITHUB_URL}">GitHub</a></nav>
 <p lang="en" dir="ltr">{esc(RIOT_NOTICE)}</p>
 </div></footer>"""
@@ -499,7 +502,7 @@ def legal(kind, t):
     if content_lang != t["code"].split("-")[0] and t["code"] != "en":
         note = f'<p class="en-only">{esc(EN_ONLY[t["code"]])}</p>\n'
         body = f'<div lang="en" dir="ltr">{body}</div>'
-    title = f'{t[kind]} — Kumanda'
+    title = f'{t[kind]} · League Remote'
     html_page = f"""{head(t, title, title, pre)}
 <body>
 <div class="page-sub">
@@ -519,7 +522,7 @@ def legal(kind, t):
 
 # The pairing page reads the details from the fragment, drops them from the address bar and
 # history, then: Android hands them to the app (intent:// with a fallback to this page without
-# details); every system offers "Open Kumanda" (kumanda://pair?...) for app versions that don't
+# details); every system offers "Open League Remote" (kumanda://pair?...) for app versions that don't
 # know the https link yet. The texts follow the language chosen on the site or the browser's.
 PAIR_JS = """<script>
 (function(){
@@ -559,11 +562,11 @@ def pair_page():
     js = PAIR_JS % {"texts": json.dumps(texts, ensure_ascii=False), "pkg": ANDROID_PACKAGE}
     app = store_button(APP_STORE_URL, ICON_APPLE, "App Store", t["soon"]).replace("btn-ghost", "btn-gold").replace('<a ', '<a data-store="app" ', 1).replace('<span ', '<span data-store="app" ', 1)
     play = store_button(PLAY_STORE_URL, ICON_PLAY, "Google Play", t["soon"]).replace('<a ', '<a data-store="play" ', 1).replace('<span ', '<span data-store="play" ', 1)
-    page = f"""{head(t, "Kumanda", t['pair_p'], "").replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)}
+    page = f"""{head(t, "League Remote", t['pair_p'], "").replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)}
 <body>
 <div class="page-sub">
 <header class="nav"><div class="wrap">
-<a class="brand" href="./"><img src="img/logo.svg" alt="" width="38" height="38">KUMANDA</a>
+<a class="brand" href="./"><img src="img/logo.svg" alt="" width="38" height="38">LEAGUE REMOTE</a>
 </div></header>
 <main class="doc pair">
 <h1 data-t="h">{esc(t['pair_h'])}</h1>
@@ -598,14 +601,18 @@ def well_known():
     # The kumanda.site redirect Worker serves the same file: phones with app 1.6.0 only trust kumanda.site.
     (ROOT / "redirect" / "aasa.json").write_text(json.dumps(aasa, indent=2) + "\n", encoding="utf-8")
     links = d / "assetlinks.json"
-    if ANDROID_CERT_SHA256:
-        links.write_text(json.dumps([{
-            "relation": ["delegate_permission/common.handle_all_urls"],
-            "target": {"namespace": "android_app", "package_name": ANDROID_PACKAGE,
-                       "sha256_cert_fingerprints": ANDROID_CERT_SHA256},
-        }], indent=2) + "\n", encoding="utf-8")
+    statements = [{
+        "relation": ["delegate_permission/common.handle_all_urls"],
+        "target": {"namespace": "android_app", "package_name": ANDROID_PACKAGE,
+                   "sha256_cert_fingerprints": ANDROID_CERT_SHA256},
+    }] if ANDROID_CERT_SHA256 else []
+    if statements:
+        links.write_text(json.dumps(statements, indent=2) + "\n", encoding="utf-8")
     elif links.exists():
         links.unlink()
+    # Android verifies App Links per domain without following redirects either, and the app also opens
+    # kumanda.site/pair: the redirect Worker serves this copy (an empty list = 404 there).
+    (ROOT / "redirect" / "assetlinks.json").write_text(json.dumps(statements, indent=2) + "\n", encoding="utf-8")
 
 
 def main():

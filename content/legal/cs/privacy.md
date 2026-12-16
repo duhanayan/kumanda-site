@@ -1,6 +1,6 @@
 # Zásady ochrany osobních údajů
 
-**Kumanda**: dálkový ovladač pro League of Legends v telefonu (desktopová aplikace, aplikace pro iOS/Android a webové rozhraní)
+**League Remote**: dálkový ovladač pro League of Legends v telefonu (desktopová aplikace, aplikace pro iOS/Android a webové rozhraní)
 
 Datum účinnosti: **2026-12-09**
 
@@ -8,15 +8,15 @@ Datum účinnosti: **2026-12-09**
 
 ## Shrnutí
 
-Kumanda neshromažďuje, neprodává ani nesdílí žádné osobní údaje. Nejsou zde žádné účty, žádná
+League Remote neshromažďuje, neprodává ani nesdílí žádné osobní údaje. Nejsou zde žádné účty, žádná
 analytika, žádná reklama a žádné sledování. Tvoje herní data zůstávají mezi tvým telefonem a tvým
 vlastním počítačem v tvé místní síti. Jedinou výjimkou jsou volitelná oznámení na iPhonu, která
 procházejí malým předávacím serverem, jenž nic neukládá (viz níže „Push oznámení“).
 
-## Jak Kumanda funguje
+## Jak League Remote funguje
 
 - **Desktopová aplikace** běží na tvém vlastním počítači. Komunikuje s klientem League of Legends, který
-  běží na stejném počítači (přes místní API klienta na `127.0.0.1`), a poskytuje rozhraní Kumanda
+  běží na stejném počítači (přes místní API klienta na `127.0.0.1`), a poskytuje rozhraní League Remote
   ve tvé místní síti.
 - **Aplikace pro telefon** a **webové rozhraní** se k této desktopové aplikaci připojují přímo přes
   tvou místní síť (Wi-Fi). Nic neprochází přes servery provozované vývojářem, s výjimkou volitelných
@@ -24,14 +24,14 @@ procházejí malým předávacím serverem, jenž nic neukládá (viz níže „
 
 ## Údaje, které shromažďujeme
 
-**Žádné.** Vývojář z Kumanda neshromažďuje ani neukládá žádná data: žádná jména, žádná Riot ID,
+**Žádné.** Vývojář z aplikace League Remote neshromažďuje ani neukládá žádná data: žádná jména, žádná Riot ID,
 žádnou historii zápasů, žádné identifikátory zařízení, žádné statistiky používání a žádná hlášení o
 pádech. Předávací server oznámení popsaný níže jen předává zprávy společnosti Apple a nic si
 neponechává.
 
 ## Údaje zpracovávané na tvých vlastních zařízeních
 
-Aby Kumanda fungovala, zpracovává některá data lokálně. Tato data nikdy neopustí tvá zařízení ani tvou síť,
+Aby aplikace League Remote fungovala, zpracovává některá data lokálně. Tato data nikdy neopustí tvá zařízení ani tvou síť,
 s výjimkou toho, co je popsáno níže v části „Push oznámení“:
 
 - **Data klienta League** (lobby, výběr šampionů, přátelé, chat, informace o zápase) se čtou z
@@ -41,7 +41,7 @@ s výjimkou toho, co je popsáno níže v části „Push oznámení“:
   a v tvém telefonu, takže desktopovou aplikaci mohou ovládat jen tvá spárovaná zařízení.
 - **Nastavení**, jako je jazyk, adresa počítače a předvolby autopilota, se ukládají lokálně
   v tvém telefonu nebo počítači.
-- **Volitelné ladicí protokoly** (pokud existují) se zapisují jen do datové složky Kumanda na tvém počítači a
+- **Volitelné ladicí protokoly** (pokud existují) se zapisují jen do datové složky League Remote na tvém počítači a
   nikdy se nikam nenahrávají.
 
 ## Internetová připojení desktopové aplikace
@@ -51,7 +51,7 @@ data, přístupový klíč ani jiné osobní údaje; jako každý webový požad
 serveru, ke kterému se připojuješ:
 
 - **Aktualizace:** zabalená aplikace při spuštění a každé 2 hodiny kontroluje na GitHubu (`api.github.com`), zda
-  není k dispozici novější verze Kumanda, a stahuje ji z GitHubu. Spuštění ze zdrojového kódu nebo nastavení
+  není k dispozici novější verze League Remote, a stahuje ji z GitHubu. Spuštění ze zdrojového kódu nebo nastavení
   `KUMANDA_NO_UPDATE=1` tuto funkci vypne.
 - **Názvy herních režimů:** oficiální překlady názvů herních režimů se pro jazyk tvého telefonu stahují z CommunityDragon
   (`raw.communitydragon.org`), veřejného zrcadla herních dat League of Legends.
@@ -64,16 +64,16 @@ obrázky šampionů a ikon z CommunityDragon.
 
 - **Fotoaparát:** používá se jen ke skenování párovacího QR kódu zobrazeného desktopovou aplikací. Žádné fotky ani videa se
   nepořizují, neukládají ani neodesílají.
-- **Místní síť:** používá se k nalezení desktopové aplikace Kumanda ve tvé vlastní síti a k připojení k ní.
+- **Místní síť:** používá se k nalezení desktopové aplikace League Remote ve tvé vlastní síti a k připojení k ní.
 - **Oznámení (volitelné):** používají se k upozornění, když se najde zápas nebo když jsi na řadě s výběrem
   nebo zákazem. Toto oprávnění můžeš kdykoli odmítnout nebo odvolat.
 
 ## Push oznámení (volitelné, iPhone)
 
 Pokud na iPhonu zapneš oznámení, aplikace zaregistruje push tokeny Apple u **tvé vlastní**
-desktopové aplikace. Tokeny se ukládají jen na tvém počítači (v datové složce Kumanda). Když se
+desktopové aplikace. Tokeny se ukládají jen na tvém počítači (v datové složce League Remote). Když se
 najde zápas, když jsi na řadě nebo když se změní živá aktivita na zamčené obrazovce, tvůj počítač
-pošle krátký požadavek na push předávací server Kumanda (`push.leagueremote.com`), který ho přepošle
+pošle krátký požadavek na push předávací server League Remote (`push.leagueremote.com`), který ho přepošle
 službě Apple Push Notification service (APNs). Apple vyžaduje, aby odesílací klíč zůstal u vývojáře,
 a proto předávací server existuje.
 
@@ -95,16 +95,16 @@ připojení k tvému vlastnímu počítači, aby si aplikace mohla všimnout zá
 
 ## Třetí strany
 
-Kumanda neobsahuje žádné SDK třetích stran pro analytiku, reklamu ani sledování. Kumanda komunikuje
+League Remote neobsahuje žádné SDK třetích stran pro analytiku, reklamu ani sledování. League Remote komunikuje
 jen s klientem League na tvém počítači, s místním rozhraním Live Client Data API hry, s GitHubem a
 CommunityDragon (viz výše „Internetová připojení“) a, jen pokud zapneš oznámení na iPhonu, s push
-předávacím serverem Kumanda (hostovaným na Cloudflare Workers) a se službou Apple APNs. Na tvé používání
+předávacím serverem League Remote (hostovaným na Cloudflare Workers) a se službou Apple APNs. Na tvé používání
 League of Legends se vztahují vlastní podmínky a zásady ochrany osobních údajů společnosti Riot
 Games.
 
 ## Děti
 
-Kumanda vědomě neshromažďuje žádná data od nikoho, včetně dětí.
+League Remote vědomě neshromažďuje žádná data od nikoho, včetně dětí.
 
 ## Změny
 
@@ -117,6 +117,6 @@ Dotazy nebo žádosti: založ issue na
 <https://github.com/duhanayan/kumanda-server/issues>. Aktuální verze těchto zásad je na
 <https://leagueremote.com/privacy.html>.
 
-*Kumanda není podporována společností Riot Games a nevyjadřuje názory ani stanoviska společnosti Riot Games ani
+*Aplikace League Remote není podporována společností Riot Games a nevyjadřuje názory ani stanoviska společnosti Riot Games ani
 nikoho, kdo se oficiálně podílí na vytváření nebo správě vlastnictví Riot Games. Riot Games a všechna
 související vlastnictví jsou ochranné známky nebo registrované ochranné známky společnosti Riot Games, Inc.*
