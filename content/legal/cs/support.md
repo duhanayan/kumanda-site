@@ -7,7 +7,7 @@
    - **Mac:** rozbal archiv, přesuň `Kumanda.app` do složky Aplikace a při prvním spuštění na ni klikni pravým tlačítkem a zvol **Otevřít**.
 2. Otevři klienta League of Legends a přihlas se.
 3. Ujisti se, že telefon a počítač jsou připojené ke **stejné Wi-Fi**.
-4. Otevři aplikaci v telefonu. Pokud se tvůj počítač zobrazí v části **Nalezeno v této síti**, klepni na **Spárovat**. Pokud počítač zobrazí žádost o připojení, zvol tam **Povolit**. Nebo klepni na **Naskenovat QR kód** a naskenuj QR kód v okně League Remote na počítači. Když stejný QR kód naskenuješ přímo fotoaparátem telefonu, otevře se aplikace, nebo App Store, pokud aplikace ještě není nainstalovaná. Chceš-li používat League Remote v prohlížeči bez instalace aplikace, naskenuj fotoaparátem telefonu kód v části **Připojit z prohlížeče** v tomtéž okně.
+4. Otevři aplikaci v telefonu. Pokud se tvůj počítač zobrazí v části **Nalezeno v této síti**, klepni na **Spárovat**. Pokud počítač zobrazí žádost o připojení, zvol tam **Povolit**. Nebo klepni na **Naskenovat QR kód** a naskenuj QR kód v okně League Remote na počítači. Když stejný QR kód naskenuješ přímo fotoaparátem telefonu, otevře se aplikace, nebo App Store, pokud aplikace ještě není nainstalovaná.
 
 ## Časté problémy
 

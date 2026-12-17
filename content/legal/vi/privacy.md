@@ -1,31 +1,32 @@
 # Chính sách quyền riêng tư
 
-**League Remote**: điều khiển Liên Minh Huyền Thoại bằng điện thoại (ứng dụng máy tính, ứng dụng iOS/Android và giao diện web)
+**League Remote**: điều khiển Liên Minh Huyền Thoại bằng điện thoại (ứng dụng máy tính và ứng dụng iOS/Android)
 
-Ngày có hiệu lực: **2026-12-09**
+Ngày có hiệu lực: **2026-12-17**
 
 *Đây là bản dịch. Nếu có khác biệt so với [bản tiếng Anh](../privacy.html), bản tiếng Anh sẽ được áp dụng.*
 
 ## Tóm tắt
 
-League Remote không thu thập, bán hay chia sẻ bất kỳ dữ liệu cá nhân nào. Không có tài khoản, không có phân tích,
-không có quảng cáo và không có theo dõi. Dữ liệu trò chơi của bạn chỉ nằm giữa điện thoại và máy tính của chính bạn
-trong mạng cục bộ. Ngoại lệ duy nhất là thông báo iPhone tùy chọn, vốn đi qua một máy chủ chuyển tiếp nhỏ không lưu
-lại gì (xem mục "Thông báo đẩy" bên dưới).
+League Remote không bán hay chia sẻ dữ liệu cá nhân. Không có tài khoản và không có quảng cáo. Dữ liệu trò chơi
+của bạn chỉ nằm giữa điện thoại và máy tính của chính bạn trong mạng cục bộ. Thông báo iPhone tùy chọn đi qua
+một máy chủ chuyển tiếp nhỏ không lưu lại gì (xem mục "Thông báo đẩy" bên dưới), còn các ứng dụng gửi báo cáo
+chẩn đoán không chứa Riot ID, trò chuyện, bạn bè hay thông tin cá nhân nào khác và có thể tắt bất cứ lúc nào
+(xem mục "Báo cáo chẩn đoán" bên dưới).
 
 ## Cách League Remote hoạt động
 
 - **Ứng dụng máy tính** chạy trên máy tính của chính bạn. Ứng dụng giao tiếp với client Liên Minh Huyền Thoại đang
   chạy trên cùng máy tính đó (qua API cục bộ của client tại `127.0.0.1`) và cung cấp giao diện League Remote
   trong mạng cục bộ của bạn.
-- **Ứng dụng điện thoại** và **giao diện web** kết nối trực tiếp với ứng dụng máy tính đó qua mạng cục bộ
+- **Ứng dụng điện thoại** kết nối trực tiếp với ứng dụng máy tính đó qua mạng cục bộ
   của bạn (Wi-Fi). Không có dữ liệu nào đi qua máy chủ do nhà phát triển vận hành, ngoại trừ
   thông báo iPhone tùy chọn (xem mục "Thông báo đẩy" bên dưới).
 
 ## Dữ liệu chúng tôi thu thập
 
-**Không có.** Nhà phát triển không thu thập hay lưu trữ bất kỳ dữ liệu nào từ League Remote: không có tên, không có Riot ID, không có lịch sử
-đấu, không có mã định danh thiết bị, không có thống kê sử dụng và không có báo cáo sự cố. Máy chủ chuyển tiếp thông báo được mô tả
+**Chỉ có báo cáo chẩn đoán.** Nhà phát triển không thu thập tên, Riot ID, lịch sử đấu, bạn bè hay trò chuyện.
+Báo cáo chẩn đoán được mô tả trong mục "Báo cáo chẩn đoán" bên dưới. Máy chủ chuyển tiếp thông báo được mô tả
 bên dưới chỉ chuyển tin nhắn tới Apple và không giữ lại gì.
 
 ## Dữ liệu được xử lý trên thiết bị của chính bạn
@@ -56,9 +57,29 @@ máy chủ mà bạn kết nối tới:
   (`raw.communitydragon.org`), một bản sao công khai của dữ liệu trò chơi Liên Minh Huyền Thoại, theo ngôn ngữ
   của điện thoại.
 
-Ứng dụng điện thoại và giao diện web chỉ kết nối với máy tính của chính bạn; phông chữ được đóng gói sẵn và hình ảnh trò chơi
+Ứng dụng điện thoại chỉ kết nối với máy tính của chính bạn; phông chữ được đóng gói sẵn và hình ảnh trò chơi
 lấy từ máy tính của bạn. Ngoại lệ duy nhất là chế độ demo của ứng dụng điện thoại, chế độ này tải
 hình ảnh tướng và biểu tượng từ CommunityDragon.
+
+## Báo cáo chẩn đoán
+
+Để tìm và khắc phục lỗi cũng như những chỗ chạy chậm, ứng dụng điện thoại và ứng dụng máy tính gửi báo cáo chẩn
+đoán tới máy chủ báo cáo của nhà phát triển (`reports.leagueremote.com`). Cloudflare lưu trữ máy chủ này với tư
+cách nhà cung cấp dịch vụ và có thể xử lý dữ liệu bên ngoài quốc gia của bạn.
+
+- **Những gì được gửi:** báo cáo lỗi (loại lỗi, vị trí xảy ra lỗi trong mã ứng dụng, màn hình bạn đang mở và các
+  dòng nhật ký gần đây của ứng dụng) và bản tóm tắt hiệu năng (các màn hình chạy mượt đến đâu, pin và nhiệt độ,
+  tốc độ, mức dùng bộ nhớ), kèm theo phiên bản ứng dụng, hệ điều hành, mẫu thiết bị và một mã cài đặt ngẫu nhiên
+  không liên kết với bạn hay tài khoản Riot của bạn.
+- **Những gì không bao giờ được gửi:** Riot ID, tên người chơi, bạn bè, trò chuyện, chi tiết trận đấu, khóa truy
+  cập của bạn, mật khẩu hay địa chỉ email. Địa chỉ IP của bạn không được lưu lại.
+- **Mục đích và cơ sở pháp lý:** giữ cho các ứng dụng hoạt động tốt và nhanh, đây là lợi ích hợp pháp của nhà
+  phát triển (GDPR của EU, KVKK của Thổ Nhĩ Kỳ). Báo cáo không được dùng để quảng cáo hay lập hồ sơ người dùng,
+  cũng không được bán hay chia sẻ.
+- **Thời gian lưu:** báo cáo được tự động xóa sau tối đa 180 ngày.
+- **Cách tắt:** có một công tắc cho báo cáo lỗi và một công tắc cho thống kê hiệu năng, trong ứng dụng điện
+  thoại tại **Hồ sơ → Chẩn đoán** và trong cửa sổ ứng dụng máy tính tại **Chẩn đoán**. Tắt công tắc sẽ dừng gửi
+  ngay lập tức.
 
 ## Quyền truy cập
 
@@ -92,14 +113,15 @@ khi tìm thấy trận hoặc đến lượt bạn; dịch vụ này chỉ kết
 
 ## Bên thứ ba
 
-League Remote không tích hợp SDK phân tích, quảng cáo hay theo dõi của bên thứ ba. League Remote chỉ giao tiếp
-với client Liên Minh trên máy tính của bạn, Live Client Data API cục bộ của trò chơi, GitHub và
-CommunityDragon (xem mục "Kết nối Internet" ở trên), và, chỉ khi bạn bật thông báo iPhone, máy chủ chuyển tiếp thông báo đẩy của League Remote (chạy trên Cloudflare Workers) cùng Apple APNs. Việc bạn sử dụng Liên Minh Huyền Thoại tuân theo các điều khoản
-và chính sách quyền riêng tư riêng của Riot Games.
+League Remote không tích hợp SDK quảng cáo hay theo dõi của bên thứ ba. Ngoài client Liên Minh trên máy tính của
+bạn và Live Client Data API cục bộ của trò chơi, League Remote giao tiếp với GitHub và CommunityDragon (xem mục
+"Kết nối Internet" ở trên), máy chủ báo cáo của nhà phát triển (chạy trên Cloudflare) và, nếu bạn bật thông báo
+iPhone, máy chủ chuyển tiếp thông báo đẩy của League Remote (chạy trên Cloudflare Workers) cùng Apple APNs. Việc
+bạn sử dụng Liên Minh Huyền Thoại tuân theo các điều khoản và chính sách quyền riêng tư riêng của Riot Games.
 
 ## Trẻ em
 
-League Remote không cố ý thu thập bất kỳ dữ liệu nào từ bất kỳ ai, kể cả trẻ em.
+League Remote không hướng đến trẻ em và không cố ý thu thập dữ liệu cá nhân của trẻ em.
 
 ## Thay đổi
 
