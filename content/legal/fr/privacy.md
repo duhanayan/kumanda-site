@@ -2,16 +2,18 @@
 
 **League Remote** : télécommande sur téléphone pour League of Legends (application de bureau, application iOS/Android et interface web)
 
-Date d'entrée en vigueur : **2026-12-09**
+Date d'entrée en vigueur : **2026-12-17**
 
 *Ceci est une traduction. En cas de divergence avec la [version anglaise](../privacy.html), la version anglaise prévaut.*
 
 ## Résumé
 
-League Remote ne collecte, ne vend et ne partage aucune donnée personnelle. Il n'y a ni compte, ni outil d'analyse,
-ni publicité, ni suivi. Vos données de jeu restent entre votre téléphone et votre propre ordinateur, sur votre
-réseau local. La seule exception concerne les notifications iPhone facultatives, qui passent par un petit relais
-qui ne stocke rien (voir « Notifications push » ci-dessous).
+League Remote ne vend et ne partage aucune donnée personnelle. Il n'y a ni compte ni publicité. Vos données de
+jeu restent entre votre téléphone et votre propre ordinateur, sur votre réseau local. Les notifications iPhone
+facultatives passent par un petit relais qui ne stocke rien (voir « Notifications push » ci-dessous), et les
+applications envoient des rapports de diagnostic qui ne contiennent ni Riot ID, ni chat, ni amis, ni aucune
+autre information personnelle, et que vous pouvez désactiver à tout moment (voir « Rapports de diagnostic »
+ci-dessous).
 
 ## Fonctionnement de League Remote
 
@@ -24,9 +26,10 @@ qui ne stocke rien (voir « Notifications push » ci-dessous).
 
 ## Données que nous collectons
 
-**Aucune.** Le développeur ne collecte ni ne stocke aucune donnée de League Remote : ni nom, ni Riot ID, ni historique
-de parties, ni identifiant d'appareil, ni statistique d'utilisation, ni rapport de plantage. Le relais de notifications
-décrit ci-dessous se contente de transmettre les messages à Apple et ne conserve rien.
+**Uniquement des rapports de diagnostic.** Le développeur ne collecte ni nom, ni Riot ID, ni historique de
+parties, ni amis, ni chat. Les rapports de diagnostic sont décrits ci-dessous dans « Rapports de diagnostic ».
+Le relais de notifications décrit ci-dessous se contente de transmettre les messages à Apple et ne conserve
+rien.
 
 ## Données traitées sur vos propres appareils
 
@@ -59,6 +62,27 @@ serveur auquel vous vous connectez :
 L'application mobile et l'interface web se connectent uniquement à votre propre ordinateur ; les polices sont intégrées et les
 images du jeu proviennent de votre ordinateur. La seule exception est le mode démo de l'application mobile, qui charge
 les images des champions et des icônes depuis CommunityDragon.
+
+## Rapports de diagnostic
+
+Pour trouver et corriger les erreurs et les lenteurs, l'application mobile et l'application de bureau envoient
+des rapports de diagnostic au serveur de rapports du développeur (`reports.leagueremote.com`). Cloudflare
+l'héberge en tant que prestataire de services et peut traiter les données en dehors de votre pays.
+
+- **Ce qui est envoyé :** des rapports d'erreur (le type d'erreur, l'endroit du code de l'application où elle
+  s'est produite, l'écran sur lequel vous étiez et les dernières lignes du journal de l'application) et des
+  résumés de performances (fluidité des écrans, batterie et chauffe, vitesse, utilisation de la mémoire),
+  accompagnés de la version de l'application, du système d'exploitation, du modèle de l'appareil et d'un
+  identifiant d'installation aléatoire qui n'est lié ni à vous ni à votre compte Riot.
+- **Ce qui n'est jamais envoyé :** les Riot ID, les noms de joueurs, les amis, le chat, les détails des parties,
+  votre clé d'accès, les mots de passe et les adresses e-mail. Votre adresse IP n'est pas conservée.
+- **Finalité et base légale :** garder les applications fonctionnelles et rapides, ce qui constitue l'intérêt
+  légitime du développeur (RGPD de l'UE, KVKK turque). Les rapports ne servent ni à la publicité ni au
+  profilage, et ne sont ni vendus ni partagés.
+- **Durée de conservation :** les rapports sont supprimés automatiquement au bout de 180 jours au maximum.
+- **Pour les désactiver :** il y a un interrupteur pour les rapports d'erreur et un autre pour les statistiques
+  de performances, dans l'application mobile sous **Profil → Diagnostic** et dans la fenêtre de l'application de
+  bureau sous **Diagnostic**. Désactiver un interrupteur arrête immédiatement l'envoi.
 
 ## Autorisations
 
@@ -94,15 +118,16 @@ une partie ou votre tour ; il se connecte uniquement à votre ordinateur.
 
 ## Tiers
 
-League Remote n'intègre aucun SDK tiers d'analyse, de publicité ou de suivi. League Remote communique
-uniquement avec le client League sur votre ordinateur, l'API locale Live Client Data du jeu, GitHub et
-CommunityDragon (voir « Connexions Internet » ci-dessus), ainsi que, uniquement si vous activez les notifications
-iPhone, avec le relais push de League Remote (hébergé sur Cloudflare Workers) et Apple APNs. Votre utilisation de League of Legends
-est régie par les conditions et la politique de confidentialité propres à Riot Games.
+League Remote n'intègre aucun SDK tiers de publicité ou de suivi. Outre le client League sur votre ordinateur et
+l'API locale Live Client Data du jeu, il communique avec GitHub et CommunityDragon (voir « Connexions Internet »
+ci-dessus), avec le serveur de rapports du développeur (hébergé sur Cloudflare) et, si vous activez les
+notifications iPhone, avec le relais push de League Remote (hébergé sur Cloudflare Workers) et Apple APNs. Votre
+utilisation de League of Legends est régie par les conditions et la politique de confidentialité propres à Riot
+Games.
 
 ## Enfants
 
-League Remote ne collecte sciemment aucune donnée auprès de quiconque, y compris les enfants.
+League Remote ne s'adresse pas aux enfants et ne collecte pas sciemment de données personnelles auprès d'eux.
 
 ## Modifications
 

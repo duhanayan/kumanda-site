@@ -2,16 +2,18 @@
 
 **League Remote**: telecomandă pe telefon pentru League of Legends (aplicație desktop, aplicație iOS/Android și interfață web)
 
-Data intrării în vigoare: **2026-12-09**
+Data intrării în vigoare: **2026-12-17**
 
 *Aceasta este o traducere. Dacă diferă de [versiunea în engleză](../privacy.html), se aplică versiunea în engleză.*
 
 ## Rezumat
 
-League Remote nu colectează, nu vinde și nu partajează date personale. Nu există conturi, analize,
-publicitate sau urmărire. Datele tale de joc rămân între telefonul tău și propriul tău computer, în
-rețeaua ta locală. Singura excepție sunt notificările opționale pe iPhone, care trec printr-un mic
-releu ce nu stochează nimic (vezi „Notificări push” mai jos).
+League Remote nu vinde și nu partajează date personale. Nu există conturi și nici publicitate.
+Datele tale de joc rămân între telefonul tău și propriul tău computer, în rețeaua ta locală.
+Notificările opționale pe iPhone trec printr-un mic releu ce nu stochează nimic (vezi „Notificări
+push” mai jos), iar aplicațiile trimit rapoarte de diagnosticare care nu conțin Riot ID, chat,
+prieteni sau alte date personale și care pot fi dezactivate oricând (vezi „Rapoarte de
+diagnosticare” mai jos).
 
 ## Cum funcționează League Remote
 
@@ -24,10 +26,10 @@ releu ce nu stochează nimic (vezi „Notificări push” mai jos).
 
 ## Datele pe care le colectăm
 
-**Niciunele.** Dezvoltatorul nu colectează și nu stochează nicio dată de la League Remote: niciun nume,
-niciun Riot ID, niciun istoric de meciuri, niciun identificator de dispozitiv, nicio statistică de
-utilizare și niciun raport de eroare. Releul de notificări descris mai jos doar transmite mesajele
-mai departe către Apple și nu păstrează nimic.
+**Doar rapoarte de diagnosticare.** Dezvoltatorul nu colectează nume, Riot ID-uri, istoricul
+meciurilor, prieteni sau chat. Rapoartele de diagnosticare sunt descrise mai jos la „Rapoarte de
+diagnosticare”. Releul de notificări descris mai jos doar transmite mesajele mai departe către Apple
+și nu păstrează nimic.
 
 ## Date prelucrate pe propriile tale dispozitive
 
@@ -60,6 +62,28 @@ serverului la care te conectezi:
 Aplicația pentru telefon și interfața web se conectează doar la propriul tău computer; fonturile sunt incluse, iar imaginile
 din joc provin de pe computerul tău. Singura excepție este modul demo al aplicației pentru telefon, care încarcă
 imagini cu campioni și pictograme de pe CommunityDragon.
+
+## Rapoarte de diagnosticare
+
+Pentru a găsi și remedia erorile și punctele lente, aplicația pentru telefon și aplicația desktop
+trimit rapoarte de diagnosticare către serverul de rapoarte al dezvoltatorului
+(`reports.leagueremote.com`). Cloudflare îl găzduiește în calitate de furnizor de servicii și poate
+prelucra datele în afara țării tale.
+
+- **Ce se trimite:** rapoarte de eroare (tipul erorii, locul din codul aplicației în care a apărut,
+  ecranul pe care te aflai și ultimele linii din jurnalul aplicației) și rezumate de performanță
+  (cât de fluid rulează ecranele, baterie și încălzire, viteză, utilizarea memoriei), împreună cu
+  versiunea aplicației, sistemul de operare, modelul dispozitivului și un ID de instalare aleatoriu
+  care nu este legat de tine sau de contul tău Riot.
+- **Ce nu se trimite niciodată:** Riot ID-uri, nume de jucători, prieteni, chat, detalii despre
+  meciuri, cheia ta de acces, parole sau adrese de e-mail. Adresa ta IP nu este stocată.
+- **Scop și temei juridic:** menținerea aplicațiilor funcționale și rapide, ceea ce reprezintă
+  interesul legitim al dezvoltatorului (GDPR în UE, KVKK în Turcia). Rapoartele nu sunt folosite
+  pentru publicitate sau profilare și nu sunt vândute sau partajate.
+- **Cât timp:** rapoartele sunt șterse automat după cel mult 180 de zile.
+- **Dezactivare:** există un comutator pentru rapoartele de eroare și unul pentru statisticile de
+  performanță, în aplicația pentru telefon la **Profil → Diagnosticare** și în fereastra aplicației
+  desktop la **Diagnosticare**. Dezactivarea unui comutator oprește imediat trimiterea.
 
 ## Permisiuni
 
@@ -96,15 +120,17 @@ poată observa un meci sau rândul tău; se conectează doar la computerul tău.
 
 ## Terți
 
-League Remote nu include SDK-uri terțe de analiză, publicitate sau urmărire. League Remote comunică doar cu
-clientul League de pe computerul tău, cu Live Client Data API-ul local al jocului, cu GitHub și cu
-CommunityDragon (vezi „Conexiuni la internet” mai sus) și, doar dacă activezi notificările pe
-iPhone, cu releul push League Remote (găzduit pe Cloudflare Workers) și cu Apple APNs. Utilizarea League of
-Legends este guvernată de termenii și politica de confidențialitate proprii ale Riot Games.
+League Remote nu include SDK-uri terțe de publicitate sau urmărire. Pe lângă clientul League de pe
+computerul tău și Live Client Data API-ul local al jocului, comunică cu GitHub și cu CommunityDragon
+(vezi „Conexiuni la internet” mai sus), cu serverul de rapoarte al dezvoltatorului (găzduit pe
+Cloudflare) și, dacă activezi notificările pe iPhone, cu releul push League Remote (găzduit pe
+Cloudflare Workers) și cu Apple APNs. Utilizarea League of Legends este guvernată de termenii și
+politica de confidențialitate proprii ale Riot Games.
 
 ## Copii
 
-League Remote nu colectează în mod intenționat date de la nimeni, inclusiv de la copii.
+League Remote nu se adresează copiilor și nu colectează cu bună știință date personale de la
+aceștia.
 
 ## Modificări
 

@@ -6,15 +6,17 @@ Static site for League Remote (formerly Kumanda), the League of Legends phone re
 
 - `index.html` (English) and one folder per language (`tr/`, `de/`, …), each with the landing page and
   `privacy.html`, `terms.html`, `support.html`. All generated.
-- Legal pages come from `content/*.md` (English, then a Turkish part after a `---` line). Other
-  languages show the English text with a short "English only" note.
+- Legal pages come from `content/*.md` (English, then a Turkish part after a `---` line) and, for the
+  other 20 languages, from `content/legal/<language>/*.md`. A language without its own file shows the
+  English text with a short "English only" note.
 - The language picked in the menu is saved in `localStorage` (`kumandaLang`); pages in the root folder
   forward to it, or to the browser's language on a first visit.
 - `style.css`, `img/`, `fonts/` (Inter and Marcellus, subset to woff2, SIL OFL; licenses alongside).
 
 ## Editing
 
-1. Change copy in `i18n.py` (landing page, every language) or `content/*.md` (legal pages).
+1. Change copy in `content/landing/<language>.json` (landing page), `i18n.py` (shared strings) or
+   `content/*.md` and `content/legal/` (legal pages). A change to a legal page goes into every language.
 2. Run `python3 build.py` and commit the generated files.
 
 The product name is "League Remote" in every language. "Kumanda" stays only in technical names: the

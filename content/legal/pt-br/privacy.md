@@ -2,16 +2,18 @@
 
 **League Remote**: controle remoto de League of Legends no celular (app para desktop, app para iOS/Android e interface web)
 
-Data de vigência: **2026-12-09**
+Data de vigência: **2026-12-17**
 
 *Esta é uma tradução. Se houver diferença em relação à [versão em inglês](../privacy.html), vale a versão em inglês.*
 
 ## Resumo
 
-O League Remote não coleta, vende nem compartilha nenhum dado pessoal. Não há contas, análises,
-publicidade nem rastreamento. Os dados do seu jogo ficam entre o seu celular e o seu próprio
-computador, na sua rede local. A única exceção são as notificações opcionais do iPhone, que passam
-por um pequeno retransmissor que não armazena nada (veja "Notificações push" abaixo).
+O League Remote não vende nem compartilha dados pessoais. Não há contas nem publicidade. Os dados do
+seu jogo ficam entre o seu celular e o seu próprio computador, na sua rede local. As notificações
+opcionais do iPhone passam por um pequeno retransmissor que não armazena nada (veja "Notificações
+push" abaixo), e os apps enviam relatórios de diagnóstico que não contêm Riot ID, chat, amigos nem
+outros dados pessoais e que podem ser desativados a qualquer momento (veja "Relatórios de
+diagnóstico" abaixo).
 
 ## Como o League Remote funciona
 
@@ -24,10 +26,10 @@ por um pequeno retransmissor que não armazena nada (veja "Notificações push" 
 
 ## Dados que coletamos
 
-**Nenhum.** O desenvolvedor não coleta nem armazena nenhum dado do League Remote: nenhum nome, Riot ID,
-histórico de partidas, identificador de dispositivo, estatística de uso ou relatório de falhas. O
-retransmissor de notificações descrito abaixo apenas repassa mensagens para a Apple e não guarda
-nada.
+**Apenas relatórios de diagnóstico.** O desenvolvedor não coleta nomes, Riot IDs, histórico de
+partidas, amigos nem chat. Os relatórios de diagnóstico são descritos em "Relatórios de diagnóstico"
+abaixo. O retransmissor de notificações descrito abaixo apenas repassa mensagens para a Apple e não
+guarda nada.
 
 ## Dados processados nos seus próprios dispositivos
 
@@ -60,6 +62,27 @@ servidor ao qual você se conecta:
 O app para celular e a interface web se conectam apenas ao seu próprio computador; as fontes vêm incluídas e as imagens
 do jogo vêm do seu computador. A única exceção é o modo demonstração do app para celular, que carrega
 imagens de campeões e ícones do CommunityDragon.
+
+## Relatórios de diagnóstico
+
+Para encontrar e corrigir erros e pontos de lentidão, o app para celular e o app para desktop enviam
+relatórios de diagnóstico ao servidor de relatórios do desenvolvedor (`reports.leagueremote.com`). A
+Cloudflare o hospeda como prestadora de serviços e pode processar os dados fora do seu país.
+
+- **O que é enviado:** relatórios de erro (o tipo de erro, em que ponto do código do app ele
+  ocorreu, a tela em que você estava e as linhas de log recentes do app) e resumos de desempenho (a
+  fluidez das telas, bateria e aquecimento, velocidade, uso de memória), junto com a versão do app,
+  o sistema operacional, o modelo do dispositivo e um ID de instalação aleatório que não está
+  vinculado a você nem à sua conta Riot.
+- **O que nunca é enviado:** Riot IDs, nomes de jogadores, amigos, chat, detalhes de partidas, a sua
+  chave de acesso, senhas ou endereços de e-mail. O seu endereço IP não é armazenado.
+- **Finalidade e base legal:** manter os apps funcionando e rápidos, o que constitui interesse
+  legítimo do desenvolvedor (GDPR da UE, KVKK da Turquia). Os relatórios não são usados para
+  publicidade nem para criação de perfis e não são vendidos nem compartilhados.
+- **Por quanto tempo:** os relatórios são excluídos automaticamente após no máximo 180 dias.
+- **Como desativar:** há uma chave para os relatórios de erro e outra para as estatísticas de
+  desempenho, no app para celular em **Perfil → Diagnóstico** e na janela do app para desktop em
+  **Diagnóstico**. Desligar uma chave interrompe o envio imediatamente.
 
 ## Permissões
 
@@ -96,16 +119,16 @@ para que o app perceba uma partida ou a sua vez; ele se conecta apenas ao seu co
 
 ## Terceiros
 
-O League Remote não inclui SDKs de terceiros para análises, publicidade ou rastreamento. O League Remote se
-comunica apenas com o cliente de League no seu computador, a Live Client Data API local do jogo, o
-GitHub e o CommunityDragon (veja "Conexões com a internet" acima) e, só se você ativar as
-notificações do iPhone, o retransmissor push do League Remote (hospedado no Cloudflare Workers) e o Apple APNs. O
-seu uso de League of Legends é regido pelos termos e pela política de privacidade da própria Riot
-Games.
+O League Remote não inclui SDKs de terceiros para publicidade ou rastreamento. Além do cliente de
+League no seu computador e da Live Client Data API local do jogo, ele se comunica com o GitHub e o
+CommunityDragon (veja "Conexões com a internet" acima), com o servidor de relatórios do
+desenvolvedor (hospedado na Cloudflare) e, se você ativar as notificações do iPhone, com o
+retransmissor push do League Remote (hospedado no Cloudflare Workers) e o Apple APNs. O seu uso de
+League of Legends é regido pelos termos e pela política de privacidade da própria Riot Games.
 
 ## Crianças
 
-O League Remote não coleta intencionalmente nenhum dado de ninguém, incluindo crianças.
+O League Remote não é direcionado a crianças e não coleta intencionalmente dados pessoais delas.
 
 ## Alterações
 

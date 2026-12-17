@@ -2,16 +2,17 @@
 
 **League Remote**: Handy-Fernbedienung für League of Legends (Desktop-App, iOS/Android-App und Weboberfläche)
 
-Gültig ab: **2026-12-09**
+Gültig ab: **2026-12-17**
 
 *Dies ist eine Übersetzung. Weicht sie von der [englischen Fassung](../privacy.html) ab, gilt die englische Fassung.*
 
 ## Zusammenfassung
 
-League Remote erhebt, verkauft oder teilt keine personenbezogenen Daten. Es gibt keine Konten, keine Analyse,
-keine Werbung und kein Tracking. Deine Spieldaten bleiben zwischen deinem Handy und deinem eigenen Computer
-in deinem lokalen Netzwerk. Die einzige Ausnahme sind optionale iPhone-Benachrichtigungen, die über ein
-kleines Relay laufen, das nichts speichert (siehe „Push-Benachrichtigungen“ unten).
+League Remote verkauft oder teilt keine personenbezogenen Daten. Es gibt keine Konten und keine Werbung. Deine
+Spieldaten bleiben zwischen deinem Handy und deinem eigenen Computer in deinem lokalen Netzwerk. Optionale
+iPhone-Benachrichtigungen laufen über ein kleines Relay, das nichts speichert (siehe „Push-Benachrichtigungen“
+unten), und die Apps senden Diagnoseberichte, die keine Riot ID, keinen Chat, keine Freunde und keine anderen
+persönlichen Angaben enthalten und sich jederzeit abschalten lassen (siehe „Diagnoseberichte“ unten).
 
 ## So funktioniert League Remote
 
@@ -24,8 +25,8 @@ kleines Relay laufen, das nichts speichert (siehe „Push-Benachrichtigungen“ 
 
 ## Welche Daten wir erheben
 
-**Keine.** Der Entwickler erhebt oder speichert keinerlei Daten von League Remote: keine Namen, keine Riot IDs, keinen
-Matchverlauf, keine Gerätekennungen, keine Nutzungsstatistiken und keine Absturzberichte. Das unten beschriebene
+**Nur Diagnoseberichte.** Der Entwickler erhebt keine Namen, keine Riot IDs, keinen Matchverlauf, keine Freunde
+und keinen Chat. Diagnoseberichte werden unten unter „Diagnoseberichte“ beschrieben. Das unten beschriebene
 Benachrichtigungs-Relay leitet Nachrichten nur an Apple weiter und behält nichts.
 
 ## Daten, die auf deinen eigenen Geräten verarbeitet werden
@@ -59,6 +60,27 @@ Server mitgeteilt, mit dem du dich verbindest:
 Die Handy-App und die Weboberfläche verbinden sich nur mit deinem eigenen Computer. Schriftarten sind mitgeliefert und
 Spielbilder kommen von deinem Computer. Die einzige Ausnahme ist der Demomodus der Handy-App, der Champion- und
 Symbolbilder von CommunityDragon lädt.
+
+## Diagnoseberichte
+
+Um Fehler und langsame Stellen zu finden und zu beheben, senden die Handy-App und die Desktop-App
+Diagnoseberichte an den Berichtsserver des Entwicklers (`reports.leagueremote.com`). Cloudflare hostet ihn als
+Dienstleister und kann die Daten außerhalb deines Landes verarbeiten.
+
+- **Was gesendet wird:** Fehlerberichte (die Art des Fehlers, die Stelle im Code der App, an der er aufgetreten
+  ist, der Bildschirm, auf dem du gerade warst, und die letzten Logzeilen der App) und Leistungsübersichten (wie
+  flüssig die Bildschirme laufen, Akku und Wärme, Geschwindigkeit, Speichernutzung), zusammen mit der
+  App-Version, dem Betriebssystem, dem Gerätemodell und einer zufälligen Installations-ID, die nicht mit dir
+  oder deinem Riot-Konto verknüpft ist.
+- **Was nie gesendet wird:** Riot IDs, Spielernamen, Freunde, Chat, Matchdetails, dein Zugangsschlüssel,
+  Passwörter oder E-Mail-Adressen. Deine IP-Adresse wird nicht gespeichert.
+- **Zweck und Rechtsgrundlage:** Die Apps sollen funktionieren und schnell bleiben, das ist das berechtigte
+  Interesse des Entwicklers (EU-DSGVO, türkisches KVKK). Berichte werden nicht für Werbung oder Profilbildung
+  verwendet und weder verkauft noch geteilt.
+- **Wie lange:** Berichte werden nach höchstens 180 Tagen automatisch gelöscht.
+- **Abschalten:** Es gibt einen Schalter für Fehlerberichte und einen für Leistungsstatistiken, in der Handy-App
+  unter **Profil → Diagnose** und im Fenster der Desktop-App unter **Diagnose**. Wenn du einen Schalter
+  ausschaltest, wird sofort nichts mehr gesendet.
 
 ## Berechtigungen
 
@@ -94,15 +116,16 @@ deinen Zug bemerken kann; er verbindet sich nur mit deinem Computer.
 
 ## Dritte
 
-League Remote enthält keine SDKs von Drittanbietern für Analyse, Werbung oder Tracking. League Remote kommuniziert
-nur mit dem League Client auf deinem Computer, der lokalen Live Client Data API des Spiels, GitHub und
-CommunityDragon (siehe „Internetverbindungen“ oben) sowie, nur wenn du iPhone-Benachrichtigungen aktivierst, mit dem
-League-Remote-Push-Relay (gehostet auf Cloudflare Workers) und Apple APNs. Für deine Nutzung von League of Legends gelten die eigenen
-Nutzungsbedingungen und die Datenschutzerklärung von Riot Games.
+League Remote enthält keine Werbe- oder Tracking-SDKs von Drittanbietern. Neben dem League Client auf deinem
+Computer und der lokalen Live Client Data API des Spiels kommuniziert es mit GitHub und CommunityDragon (siehe
+„Internetverbindungen“ oben), mit dem Berichtsserver des Entwicklers (gehostet auf Cloudflare) und, wenn du
+iPhone-Benachrichtigungen aktivierst, mit dem League-Remote-Push-Relay (gehostet auf Cloudflare Workers) und
+Apple APNs. Für deine Nutzung von League of Legends gelten die eigenen Nutzungsbedingungen und die
+Datenschutzerklärung von Riot Games.
 
 ## Kinder
 
-League Remote erhebt wissentlich keine Daten von irgendjemandem, auch nicht von Kindern.
+League Remote richtet sich nicht an Kinder und erhebt wissentlich keine personenbezogenen Daten von ihnen.
 
 ## Änderungen
 
