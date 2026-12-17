@@ -1,6 +1,6 @@
 # Política de privacidad
 
-**League Remote**: control remoto para League of Legends desde el celular (app de escritorio, app para iOS/Android e interfaz web)
+**League Remote**: control remoto para League of Legends desde el celular (app de escritorio y app para iOS/Android)
 
 Fecha de entrada en vigor: **2026-12-17**
 
@@ -19,7 +19,7 @@ desactivar en cualquier momento (consulta "Informes de diagnóstico" más abajo)
 - La **app de escritorio** se ejecuta en tu propia computadora. Se comunica con el cliente de League of Legends que
   está abierto en esa misma computadora (a través de la API local del cliente en `127.0.0.1`) y ofrece la
   interfaz de League Remote en tu red local.
-- La **app para celular** y la **interfaz web** se conectan directamente a esa app de escritorio a través de tu red
+- La **app para celular** se conecta directamente a esa app de escritorio a través de tu red
   local (Wi-Fi). Nada pasa por servidores operados por el desarrollador, excepto las notificaciones opcionales de
   iPhone (consulta "Notificaciones push" más abajo).
 
@@ -57,7 +57,7 @@ servidor al que te conectas:
   (`raw.communitydragon.org`), un espejo público de los datos del juego League of Legends, en el idioma de tu
   celular.
 
-La app para celular y la interfaz web se conectan solo a tu propia computadora; las fuentes vienen incluidas y las imágenes
+La app para celular se conecta solo a tu propia computadora; las fuentes vienen incluidas y las imágenes
 del juego provienen de tu computadora. La única excepción es el modo demo de la app para celular, que carga
 imágenes de campeones e íconos desde CommunityDragon.
 

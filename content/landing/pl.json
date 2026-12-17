@@ -92,7 +92,7 @@
   "q4": "Czy telefon i komputer muszą być w tej samej sieci Wi-Fi?",
   "a4": "Tak. Łączą się bezpośrednio w twojej sieci domowej, więc dane z twojej gry nigdy nie przechodzą przez internet. Powiadomienia przechodzą przez mały przekaźnik, który niczego nie przechowuje.",
   "q5": "Czy działa na Androidzie?",
-  "a5": "Aplikacja na Androida pojawi się wkrótce. Do tego czasu telefony z Androidem mogą używać League Remote w przeglądarce: zeskanuj aparatem kod QR dla przeglądarki w oknie League Remote.",
+  "a5": "Aplikacja na Androida pojawi się wkrótce.",
   "stage_hero": "League Remote na telefonie podczas wyboru bohatera",
   "stage_ready": "Ekran znalezionego meczu z przyciskiem Akceptuj",
   "stage_champ": "Ekran wyboru bohatera na telefonie",

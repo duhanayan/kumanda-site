@@ -1,6 +1,6 @@
 # Politique de confidentialité
 
-**League Remote** : télécommande sur téléphone pour League of Legends (application de bureau, application iOS/Android et interface web)
+**League Remote** : télécommande sur téléphone pour League of Legends (application de bureau et application iOS/Android)
 
 Date d'entrée en vigueur : **2026-12-17**
 
@@ -20,7 +20,7 @@ ci-dessous).
 - L'**application de bureau** s'exécute sur votre propre ordinateur. Elle communique avec le client League of Legends qui
   s'exécute sur le même ordinateur (via l'API locale du client sur `127.0.0.1`) et fournit l'interface League Remote
   sur votre réseau local.
-- L'**application mobile** et l'**interface web** se connectent directement à cette application de bureau via votre réseau
+- L'**application mobile** se connecte directement à cette application de bureau via votre réseau
   local (Wi-Fi). Rien ne transite par des serveurs exploités par le développeur, à l'exception des notifications
   iPhone facultatives (voir « Notifications push » ci-dessous).
 
@@ -59,7 +59,7 @@ serveur auquel vous vous connectez :
   (`raw.communitydragon.org`), un miroir public des données de jeu de League of Legends, pour la langue de votre
   téléphone.
 
-L'application mobile et l'interface web se connectent uniquement à votre propre ordinateur ; les polices sont intégrées et les
+L'application mobile se connecte uniquement à votre propre ordinateur ; les polices sont intégrées et les
 images du jeu proviennent de votre ordinateur. La seule exception est le mode démo de l'application mobile, qui charge
 les images des champions et des icônes depuis CommunityDragon.
 

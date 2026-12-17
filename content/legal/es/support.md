@@ -7,7 +7,7 @@
    - **Mac:** descomprime el archivo, mueve `Kumanda.app` a la carpeta Aplicaciones y, la primera vez que lo abras, haz clic derecho sobre él y elige **Abrir**.
 2. Abre el cliente de League of Legends e inicia sesión.
 3. Asegúrate de que tu móvil y tu ordenador estén en la **misma red wifi**.
-4. Abre la aplicación móvil. Si tu ordenador aparece en **Encontrado en esta red**, toca **Vincular**. Si el ordenador muestra una solicitud de conexión, elige **Permitir** allí. O toca **Escanear código QR** y escanea el código QR de la ventana de League Remote en tu ordenador. Si escaneas ese mismo código QR con la cámara del móvil, se abre la aplicación, o el App Store si aún no está instalada. Para usar League Remote en el navegador sin instalar la aplicación, escanea con la cámara del móvil el código que aparece en **Conectar desde el navegador** en esa misma ventana.
+4. Abre la aplicación móvil. Si tu ordenador aparece en **Encontrado en esta red**, toca **Vincular**. Si el ordenador muestra una solicitud de conexión, elige **Permitir** allí. O toca **Escanear código QR** y escanea el código QR de la ventana de League Remote en tu ordenador. Si escaneas ese mismo código QR con la cámara del móvil, se abre la aplicación, o el App Store si aún no está instalada.
 
 ## Problemas frecuentes
 

@@ -92,7 +92,7 @@
   "q4": "Müssen Handy und PC im selben WLAN sein?",
   "a4": "Ja. Sie sprechen direkt in deinem Heimnetz miteinander, deine Spieldaten laufen also nie über das Internet. Benachrichtigungen gehen über ein kleines Relay, das nichts speichert.",
   "q5": "Funktioniert es auf Android?",
-  "a5": "Die Android-App kommt bald. Bis dahin können Android-Handys League Remote im Browser nutzen: Scanne einfach den Browser-QR-Code im League-Remote-Fenster mit deiner Kamera.",
+  "a5": "Die Android-App kommt bald.",
   "stage_hero": "League Remote auf einem Handy während der Championauswahl",
   "stage_ready": "Match-gefunden-Bildschirm mit dem Annehmen-Button",
   "stage_champ": "Championauswahl auf dem Handy",

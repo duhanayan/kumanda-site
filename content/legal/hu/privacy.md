@@ -1,6 +1,6 @@
 # Adatvédelmi irányelvek
 
-**League Remote**: telefonos távirányító a League of Legendshez (asztali alkalmazás, iOS/Android alkalmazás és webes felület)
+**League Remote**: telefonos távirányító a League of Legendshez (asztali alkalmazás és iOS/Android alkalmazás)
 
 Hatálybalépés dátuma: **2026-12-17**
 
@@ -20,7 +20,7 @@ tartalmaznak Riot ID-t, chatet, barátokat vagy más személyes adatot, és bár
 - Az **asztali alkalmazás** a saját számítógépeden fut. Kommunikál az ugyanazon a számítógépen futó
   League of Legends klienssel (a kliens helyi API-ján keresztül, a `127.0.0.1` címen), és a helyi hálózatodon
   elérhetővé teszi a League Remote felületét.
-- A **telefonos alkalmazás** és a **webes felület** közvetlenül ehhez az asztali alkalmazáshoz
+- A **telefonos alkalmazás** közvetlenül ehhez az asztali alkalmazáshoz
   csatlakozik a helyi hálózatodon (Wi-Fi) keresztül. Az opcionális iPhone-értesítések kivételével
   semmi sem halad át a fejlesztő által üzemeltetett szervereken (lásd lent a „Push-értesítések”
   részt).
@@ -60,7 +60,7 @@ annak a szervernek, amelyhez csatlakozol:
   (`raw.communitydragon.org`), a League of Legends játékadatainak nyilvános tükréről töltődnek le, a telefonod
   nyelvén.
 
-A telefonos alkalmazás és a webes felület csak a saját számítógépedhez csatlakozik; a betűtípusok be vannak építve, a játékbeli
+A telefonos alkalmazás csak a saját számítógépedhez csatlakozik; a betűtípusok be vannak építve, a játékbeli
 képek pedig a számítógépedről származnak. Az egyetlen kivétel a telefonos alkalmazás demó módja, amely
 a hősök és ikonok képeit a CommunityDragonról tölti be.
 

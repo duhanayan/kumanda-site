@@ -1,6 +1,6 @@
 # Política de privacidad
 
-**League Remote**: mando a distancia en el móvil para League of Legends (aplicación de escritorio, aplicación para iOS/Android e interfaz web)
+**League Remote**: mando a distancia en el móvil para League of Legends (aplicación de escritorio y aplicación para iOS/Android)
 
 Fecha de entrada en vigor: **2026-12-17**
 
@@ -19,7 +19,7 @@ desactivar en cualquier momento (consulta "Informes de diagnóstico" más abajo)
 - La **aplicación de escritorio** se ejecuta en tu propio ordenador. Se comunica con el cliente de League of Legends que
   se ejecuta en ese mismo ordenador (a través de la API local del cliente en `127.0.0.1`) y ofrece la interfaz de League Remote
   en tu red local.
-- La **aplicación móvil** y la **interfaz web** se conectan directamente a esa aplicación de escritorio a través de tu red
+- La **aplicación móvil** se conecta directamente a esa aplicación de escritorio a través de tu red
   local (wifi). Nada pasa por servidores gestionados por el desarrollador, salvo las notificaciones opcionales del
   iPhone (consulta "Notificaciones push" más abajo).
 
@@ -57,7 +57,7 @@ servidor al que te conectas:
   (`raw.communitydragon.org`), un espejo público de los datos de juego de League of Legends, en el idioma de tu
   móvil.
 
-La aplicación móvil y la interfaz web se conectan solo a tu propio ordenador; las fuentes van incluidas y las imágenes
+La aplicación móvil se conecta solo a tu propio ordenador; las fuentes van incluidas y las imágenes
 del juego vienen de tu ordenador. La única excepción es el modo demo de la aplicación móvil, que carga
 imágenes de campeones e iconos desde CommunityDragon.
 

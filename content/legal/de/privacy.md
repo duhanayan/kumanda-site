@@ -1,6 +1,6 @@
 # Datenschutzerklärung
 
-**League Remote**: Handy-Fernbedienung für League of Legends (Desktop-App, iOS/Android-App und Weboberfläche)
+**League Remote**: Handy-Fernbedienung für League of Legends (Desktop-App und iOS/Android-App)
 
 Gültig ab: **2026-12-17**
 
@@ -19,7 +19,7 @@ persönlichen Angaben enthalten und sich jederzeit abschalten lassen (siehe „D
 - Die **Desktop-App** läuft auf deinem eigenen Computer. Sie kommuniziert mit dem League of Legends Client, der
   auf demselben Computer läuft (über die lokale API des Clients auf `127.0.0.1`), und stellt die League-Remote-Oberfläche
   in deinem lokalen Netzwerk bereit.
-- Die **Handy-App** und die **Weboberfläche** verbinden sich über dein lokales Netzwerk (WLAN) direkt mit dieser
+- Die **Handy-App** verbindet sich über dein lokales Netzwerk (WLAN) direkt mit dieser
   Desktop-App. Nichts wird über Server geleitet, die der Entwickler betreibt, außer optionalen
   iPhone-Benachrichtigungen (siehe „Push-Benachrichtigungen“ unten).
 
@@ -57,7 +57,7 @@ Server mitgeteilt, mit dem du dich verbindest:
   CommunityDragon (`raw.communitydragon.org`) heruntergeladen, einem öffentlichen Spiegel der Spieldaten von
   League of Legends.
 
-Die Handy-App und die Weboberfläche verbinden sich nur mit deinem eigenen Computer. Schriftarten sind mitgeliefert und
+Die Handy-App verbindet sich nur mit deinem eigenen Computer. Schriftarten sind mitgeliefert und
 Spielbilder kommen von deinem Computer. Die einzige Ausnahme ist der Demomodus der Handy-App, der Champion- und
 Symbolbilder von CommunityDragon lädt.
 

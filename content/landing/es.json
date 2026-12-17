@@ -92,7 +92,7 @@
   "q4": "¿El móvil y el ordenador tienen que estar en la misma red wifi?",
   "a4": "Sí. Se comunican directamente en tu red doméstica, así que tus datos de juego nunca pasan por internet. Las notificaciones pasan por un pequeño relé que no guarda nada.",
   "q5": "¿Funciona en Android?",
-  "a5": "La app de Android llegará pronto. Mientras tanto, los móviles Android pueden usar League Remote en el navegador: escanea con la cámara el código QR del navegador que aparece en la ventana de League Remote.",
+  "a5": "La app de Android llegará pronto.",
   "stage_hero": "League Remote en un móvil durante la selección de campeón",
   "stage_ready": "Pantalla de partida encontrada con el botón Aceptar",
   "stage_champ": "Selección de campeón en el móvil",

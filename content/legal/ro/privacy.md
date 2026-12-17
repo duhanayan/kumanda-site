@@ -1,6 +1,6 @@
 # Politica de confidențialitate
 
-**League Remote**: telecomandă pe telefon pentru League of Legends (aplicație desktop, aplicație iOS/Android și interfață web)
+**League Remote**: telecomandă pe telefon pentru League of Legends (aplicație desktop și aplicație iOS/Android)
 
 Data intrării în vigoare: **2026-12-17**
 
@@ -20,7 +20,7 @@ diagnosticare” mai jos).
 - **Aplicația desktop** rulează pe propriul tău computer. Comunică cu clientul League of Legends care
   rulează pe același computer (prin API-ul local al clientului, la `127.0.0.1`) și oferă interfața
   League Remote în rețeaua ta locală.
-- **Aplicația pentru telefon** și **interfața web** se conectează direct la acea aplicație desktop
+- **Aplicația pentru telefon** se conectează direct la acea aplicație desktop
   prin rețeaua ta locală (Wi-Fi). Nimic nu trece prin servere operate de dezvoltator, cu excepția
   notificărilor opționale pe iPhone (vezi „Notificări push” mai jos).
 
@@ -59,7 +59,7 @@ serverului la care te conectezi:
   (`raw.communitydragon.org`), o oglindă publică a datelor jocului League of Legends, în limba
   telefonului tău.
 
-Aplicația pentru telefon și interfața web se conectează doar la propriul tău computer; fonturile sunt incluse, iar imaginile
+Aplicația pentru telefon se conectează doar la propriul tău computer; fonturile sunt incluse, iar imaginile
 din joc provin de pe computerul tău. Singura excepție este modul demo al aplicației pentru telefon, care încarcă
 imagini cu campioni și pictograme de pe CommunityDragon.
 

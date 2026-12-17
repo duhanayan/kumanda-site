@@ -1,6 +1,6 @@
 # Chính sách quyền riêng tư
 
-**League Remote**: điều khiển Liên Minh Huyền Thoại bằng điện thoại (ứng dụng máy tính, ứng dụng iOS/Android và giao diện web)
+**League Remote**: điều khiển Liên Minh Huyền Thoại bằng điện thoại (ứng dụng máy tính và ứng dụng iOS/Android)
 
 Ngày có hiệu lực: **2026-12-17**
 
@@ -19,7 +19,7 @@ chẩn đoán không chứa Riot ID, trò chuyện, bạn bè hay thông tin cá
 - **Ứng dụng máy tính** chạy trên máy tính của chính bạn. Ứng dụng giao tiếp với client Liên Minh Huyền Thoại đang
   chạy trên cùng máy tính đó (qua API cục bộ của client tại `127.0.0.1`) và cung cấp giao diện League Remote
   trong mạng cục bộ của bạn.
-- **Ứng dụng điện thoại** và **giao diện web** kết nối trực tiếp với ứng dụng máy tính đó qua mạng cục bộ
+- **Ứng dụng điện thoại** kết nối trực tiếp với ứng dụng máy tính đó qua mạng cục bộ
   của bạn (Wi-Fi). Không có dữ liệu nào đi qua máy chủ do nhà phát triển vận hành, ngoại trừ
   thông báo iPhone tùy chọn (xem mục "Thông báo đẩy" bên dưới).
 
@@ -57,7 +57,7 @@ máy chủ mà bạn kết nối tới:
   (`raw.communitydragon.org`), một bản sao công khai của dữ liệu trò chơi Liên Minh Huyền Thoại, theo ngôn ngữ
   của điện thoại.
 
-Ứng dụng điện thoại và giao diện web chỉ kết nối với máy tính của chính bạn; phông chữ được đóng gói sẵn và hình ảnh trò chơi
+Ứng dụng điện thoại chỉ kết nối với máy tính của chính bạn; phông chữ được đóng gói sẵn và hình ảnh trò chơi
 lấy từ máy tính của bạn. Ngoại lệ duy nhất là chế độ demo của ứng dụng điện thoại, chế độ này tải
 hình ảnh tướng và biểu tượng từ CommunityDragon.
 

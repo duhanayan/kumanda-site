@@ -1,6 +1,6 @@
 # Kebijakan Privasi
 
-**League Remote**: remote ponsel untuk League of Legends (aplikasi desktop, aplikasi iOS/Android, dan antarmuka web)
+**League Remote**: remote ponsel untuk League of Legends (aplikasi desktop dan aplikasi iOS/Android)
 
 Tanggal berlaku: **2026-12-17**
 
@@ -19,7 +19,7 @@ kapan saja (lihat "Laporan diagnostik" di bawah).
 - **Aplikasi desktop** berjalan di komputer Anda sendiri. Aplikasi ini berkomunikasi dengan klien League of Legends yang
   berjalan di komputer yang sama (melalui API lokal klien di `127.0.0.1`) dan menyediakan antarmuka League Remote
   di jaringan lokal Anda.
-- **Aplikasi ponsel** dan **antarmuka web** terhubung langsung ke aplikasi desktop tersebut melalui jaringan lokal
+- **Aplikasi ponsel** terhubung langsung ke aplikasi desktop tersebut melalui jaringan lokal
   Anda (Wi-Fi). Tidak ada yang dialirkan melalui server yang dioperasikan oleh pengembang, kecuali
   notifikasi iPhone opsional (lihat "Notifikasi push" di bawah).
 
@@ -57,7 +57,7 @@ server yang Anda hubungi:
   (`raw.communitydragon.org`), cermin publik data game League of Legends, sesuai bahasa
   ponsel Anda.
 
-Aplikasi ponsel dan antarmuka web hanya terhubung ke komputer Anda sendiri; font sudah disertakan dan gambar game
+Aplikasi ponsel hanya terhubung ke komputer Anda sendiri; font sudah disertakan dan gambar game
 berasal dari komputer Anda. Satu-satunya pengecualian adalah mode demo aplikasi ponsel, yang memuat
 gambar champion dan ikon dari CommunityDragon.
 

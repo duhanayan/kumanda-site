@@ -1,6 +1,6 @@
 # Zásady ochrany osobních údajů
 
-**League Remote**: dálkový ovladač pro League of Legends v telefonu (desktopová aplikace, aplikace pro iOS/Android a webové rozhraní)
+**League Remote**: dálkový ovladač pro League of Legends v telefonu (desktopová aplikace a aplikace pro iOS/Android)
 
 Datum účinnosti: **2026-12-17**
 
@@ -19,7 +19,7 @@ jiné osobní údaje a která lze kdykoli vypnout (viz níže „Diagnostická h
 - **Desktopová aplikace** běží na tvém vlastním počítači. Komunikuje s klientem League of Legends, který
   běží na stejném počítači (přes místní API klienta na `127.0.0.1`), a poskytuje rozhraní League Remote
   ve tvé místní síti.
-- **Aplikace pro telefon** a **webové rozhraní** se k této desktopové aplikaci připojují přímo přes
+- **Aplikace pro telefon** se k této desktopové aplikaci připojuje přímo přes
   tvou místní síť (Wi-Fi). Nic neprochází přes servery provozované vývojářem, s výjimkou volitelných
   oznámení na iPhonu (viz níže „Push oznámení“).
 
@@ -56,7 +56,7 @@ serveru, ke kterému se připojuješ:
 - **Názvy herních režimů:** oficiální překlady názvů herních režimů se pro jazyk tvého telefonu stahují z CommunityDragon
   (`raw.communitydragon.org`), veřejného zrcadla herních dat League of Legends.
 
-Aplikace pro telefon a webové rozhraní se připojují jen k tvému vlastnímu počítači; písma jsou součástí aplikace a herní
+Aplikace pro telefon se připojuje jen k tvému vlastnímu počítači; písma jsou součástí aplikace a herní
 obrázky pocházejí z tvého počítače. Jedinou výjimkou je ukázkový režim aplikace pro telefon, který načítá
 obrázky šampionů a ikon z CommunityDragon.
 

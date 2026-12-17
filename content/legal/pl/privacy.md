@@ -1,6 +1,6 @@
 # Polityka prywatności
 
-**League Remote**: pilot do League of Legends na telefonie (aplikacja na komputer, aplikacja na iOS/Android i interfejs webowy)
+**League Remote**: pilot do League of Legends na telefonie (aplikacja na komputer i aplikacja na iOS/Android)
 
 Data wejścia w życie: **2026-12-17**
 
@@ -20,7 +20,7 @@ ID, czatu, znajomych ani innych danych osobowych i które można w każdej chwil
 - **Aplikacja na komputer** działa na twoim własnym komputerze. Komunikuje się z klientem League of Legends
   uruchomionym na tym samym komputerze (przez lokalne API klienta pod adresem `127.0.0.1`) i udostępnia interfejs
   League Remote w twojej sieci lokalnej.
-- **Aplikacja na telefon** i **interfejs webowy** łączą się bezpośrednio z tą aplikacją na komputer
+- **Aplikacja na telefon** łączy się bezpośrednio z tą aplikacją na komputer
   przez twoją sieć lokalną (Wi-Fi). Nic nie przechodzi przez serwery prowadzone przez dewelopera, z
   wyjątkiem opcjonalnych powiadomień na iPhonie (zob. „Powiadomienia push” poniżej).
 
@@ -58,7 +58,7 @@ serwerowi, z którym się łączysz:
   (`raw.communitydragon.org`), publicznego mirrora danych gry League of Legends, w języku twojego
   telefonu.
 
-Aplikacja na telefon i interfejs webowy łączą się tylko z twoim własnym komputerem; czcionki są dołączone, a obrazy
+Aplikacja na telefon łączy się tylko z twoim własnym komputerem; czcionki są dołączone, a obrazy
 z gry pochodzą z twojego komputera. Jedynym wyjątkiem jest tryb demo aplikacji na telefon, który wczytuje
 obrazy bohaterów i ikon z CommunityDragon.
 

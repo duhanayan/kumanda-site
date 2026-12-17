@@ -7,7 +7,7 @@
    - **Mac:** descomprímelo, mueve `Kumanda.app` a Aplicaciones y, la primera vez que lo abras, haz clic derecho sobre él y elige **Abrir**.
 2. Abre el cliente de League of Legends e inicia sesión.
 3. Asegúrate de que tu celular y tu computadora estén en la **misma red Wi-Fi**.
-4. Abre la app para celular. Si tu computadora aparece en **Encontrada en esta red**, toca **Vincular**. Si la computadora muestra una solicitud de conexión, elige **Permitir** ahí. O toca **Escanear código QR** y escanea el código QR de la ventana de League Remote en tu computadora. Si escaneas ese mismo código QR con la cámara del celular, se abre la app, o el App Store si todavía no está instalada. Para usar League Remote en el navegador sin instalar la app, escanea con la cámara de tu celular el código que aparece en **Conectar desde el navegador** en esa misma ventana.
+4. Abre la app para celular. Si tu computadora aparece en **Encontrada en esta red**, toca **Vincular**. Si la computadora muestra una solicitud de conexión, elige **Permitir** ahí. O toca **Escanear código QR** y escanea el código QR de la ventana de League Remote en tu computadora. Si escaneas ese mismo código QR con la cámara del celular, se abre la app, o el App Store si todavía no está instalada.
 
 ## Problemas comunes
 

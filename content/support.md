@@ -9,7 +9,7 @@ A Turkish version is provided at the end: [Türkçe](#destek).
    - **Mac:** unzip, move `Kumanda.app` to Applications and, on first launch, right-click it and choose **Open**.
 2. Open the League of Legends client and sign in.
 3. Make sure your phone and computer are on the **same Wi-Fi**.
-4. Open the phone app. If your computer appears under **Found on this network**, tap **Pair**. If the computer shows a connection request, choose **Allow** there. Or tap **Scan QR code** and scan the QR code in the League Remote window on your computer. Scanned with the phone's own camera, the same QR code opens the app, or the App Store if the app isn't installed yet. To use League Remote in the browser without installing the app, scan the code under **Connect from the browser** in that window with your phone's camera.
+4. Open the phone app. If your computer appears under **Found on this network**, tap **Pair**. If the computer shows a connection request, choose **Allow** there. Or tap **Scan QR code** and scan the QR code in the League Remote window on your computer. Scanned with the phone's own camera, the same QR code opens the app, or the App Store if the app isn't installed yet.
 
 ## Common problems
 
@@ -33,7 +33,7 @@ Report a problem or ask a question by opening an issue on [GitHub](https://githu
    - **Mac:** zip'i aç, `Kumanda.app`'i Uygulamalar klasörüne taşı ve ilk açılışta sağ tıklayıp **Aç**'ı seç.
 2. League of Legends istemcisini aç ve giriş yap.
 3. Telefonun ve bilgisayarın **aynı Wi-Fi** ağında olduğundan emin ol.
-4. Telefon uygulamasını aç. Bilgisayarın **Aynı ağda bulundu** altında görünürse **Eşle**'ye dokun. Bilgisayarda bağlantı isteği açılırsa orada **İzin ver**'i seç. Ya da **QR kodu tara**'ya dokunup bilgisayarındaki League Remote penceresinde görünen QR kodu tara. Aynı QR kodu telefonun kendi kamerasıyla okutursan uygulama açılır; uygulama henüz yüklü değilse App Store açılır. Uygulama kurmadan tarayıcıda kullanmak için aynı penceredeki **Tarayıcıdan bağlan** bölümündeki kodu telefonunun kamerasıyla tara.
+4. Telefon uygulamasını aç. Bilgisayarın **Aynı ağda bulundu** altında görünürse **Eşle**'ye dokun. Bilgisayarda bağlantı isteği açılırsa orada **İzin ver**'i seç. Ya da **QR kodu tara**'ya dokunup bilgisayarındaki League Remote penceresinde görünen QR kodu tara. Aynı QR kodu telefonun kendi kamerasıyla okutursan uygulama açılır; uygulama henüz yüklü değilse App Store açılır.
 
 ### Sık karşılaşılan sorunlar
 
