@@ -2,7 +2,7 @@
 
 **League Remote**: League of Legends phone remote (desktop app, iOS/Android app and web interface)
 
-Effective date: **2026-12-09**
+Effective date: **2026-12-17**
 
 A Turkish translation is provided at the end: [Turkish translation (Türkçe)](#turkish-translation-türkçe).
 
@@ -28,7 +28,7 @@ details and can be turned off at any time (see "Error reports and performance st
 
 **Only diagnostic reports, and only while they are switched on.** The developer does not collect
 names, Riot IDs, match history, friends or chat. What the apps send when something goes wrong (error
-reports) and, if you turn it on, how well they run (performance statistics) is described under
+reports) and how well they run (performance statistics) is described under
 "Error reports and performance statistics" below. The notification relay described below only passes
 messages on to Apple and keeps nothing.
 
@@ -197,7 +197,7 @@ zaman kapatılabilir (aşağıdaki "Hata raporları ve performans istatistikleri
 
 **Yalnız tanılama raporları, o da yalnız açıkken.** Geliştirici ad, Riot ID, maç geçmişi,
 arkadaş veya sohbet toplamaz. Uygulamaların bir sorun çıktığında gönderdikleri (hata raporları) ve
-açarsan ne kadar iyi çalıştıkları (performans istatistikleri) aşağıda "Hata raporları ve performans
+ne kadar iyi çalıştıkları (performans istatistikleri) aşağıda "Hata raporları ve performans
 istatistikleri" bölümünde anlatılır. Aşağıda anlatılan bildirim rölesi mesajları yalnız Apple'a
 iletir ve hiçbir şey tutmaz.
 
