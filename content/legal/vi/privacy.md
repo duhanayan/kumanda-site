@@ -2,7 +2,7 @@
 
 **League Remote**: điều khiển Liên Minh Huyền Thoại bằng điện thoại (ứng dụng máy tính và ứng dụng iOS/Android)
 
-Ngày có hiệu lực: **2026-12-17**
+Ngày có hiệu lực: **2026-12-19**
 
 *Đây là bản dịch. Nếu có khác biệt so với [bản tiếng Anh](../privacy.html), bản tiếng Anh sẽ được áp dụng.*
 
@@ -10,9 +10,10 @@ Ngày có hiệu lực: **2026-12-17**
 
 League Remote không bán hay chia sẻ dữ liệu cá nhân. Không có tài khoản và không có quảng cáo. Dữ liệu trò chơi
 của bạn chỉ nằm giữa điện thoại và máy tính của chính bạn trong mạng cục bộ. Thông báo iPhone tùy chọn đi qua
-một máy chủ chuyển tiếp nhỏ không lưu lại gì (xem mục "Thông báo đẩy" bên dưới), còn các ứng dụng gửi báo cáo
-chẩn đoán không chứa Riot ID, trò chuyện, bạn bè hay thông tin cá nhân nào khác và có thể tắt bất cứ lúc nào
-(xem mục "Báo cáo chẩn đoán" bên dưới).
+một máy chủ chuyển tiếp nhỏ không lưu lại gì (xem mục "Thông báo đẩy" bên dưới), các ứng dụng gửi báo cáo chẩn
+đoán, còn ứng dụng điện thoại gửi thống kê sử dụng ẩn danh qua Google Analytics for Firebase. Cả hai đều không
+chứa Riot ID, trò chuyện, bạn bè hay thông tin cá nhân nào khác và đều có thể tắt bất cứ lúc nào (xem mục "Báo
+cáo chẩn đoán" và "Thống kê sử dụng" bên dưới).
 
 ## Cách League Remote hoạt động
 
@@ -25,9 +26,9 @@ chẩn đoán không chứa Riot ID, trò chuyện, bạn bè hay thông tin cá
 
 ## Dữ liệu chúng tôi thu thập
 
-**Chỉ có báo cáo chẩn đoán.** Nhà phát triển không thu thập tên, Riot ID, lịch sử đấu, bạn bè hay trò chuyện.
-Báo cáo chẩn đoán được mô tả trong mục "Báo cáo chẩn đoán" bên dưới. Máy chủ chuyển tiếp thông báo được mô tả
-bên dưới chỉ chuyển tin nhắn tới Apple và không giữ lại gì.
+**Chỉ có báo cáo chẩn đoán và thống kê sử dụng ẩn danh.** Nhà phát triển không thu thập tên, Riot ID, lịch sử
+đấu, bạn bè hay trò chuyện. Cả hai được mô tả trong mục "Báo cáo chẩn đoán" và "Thống kê sử dụng" bên dưới. Máy
+chủ chuyển tiếp thông báo được mô tả bên dưới chỉ chuyển tin nhắn tới Apple và không giữ lại gì.
 
 ## Dữ liệu được xử lý trên thiết bị của chính bạn
 
@@ -81,6 +82,26 @@ cách nhà cung cấp dịch vụ và có thể xử lý dữ liệu bên ngoài
   thoại tại **Hồ sơ → Chẩn đoán** và trong cửa sổ ứng dụng máy tính tại **Chẩn đoán**. Tắt công tắc sẽ dừng gửi
   ngay lập tức.
 
+## Thống kê sử dụng (ứng dụng điện thoại)
+
+Để biết tính năng nào được dùng và chỗ nào trong ứng dụng khó dùng, ứng dụng điện thoại gửi thống kê sử dụng ẩn
+danh tới Google Analytics for Firebase (Google đóng vai trò nhà cung cấp dịch vụ và có thể xử lý dữ liệu bên
+ngoài quốc gia của bạn).
+
+- **Những gì được gửi:** bạn mở màn hình và thẻ nào và trong bao lâu, bạn dùng nút và lệnh nào (ví dụ "Tìm
+  Trận", "Khóa", "Ghép nối"), chế độ chơi và mã tướng liên quan, mã lỗi, số lần và thời lượng, kèm theo phiên
+  bản ứng dụng, hệ điều hành, mẫu thiết bị, ngôn ngữ, quốc gia ước tính (do Google suy ra từ địa chỉ IP, Google
+  không lưu địa chỉ này) và một mã phiên bản ứng dụng ngẫu nhiên không liên kết với bạn hay tài khoản Riot của
+  bạn.
+- **Những gì không bao giờ được gửi:** Riot ID, tên người chơi hay bạn bè, nội dung trò chuyện, mã tài khoản,
+  tên hay địa chỉ của máy tính, khóa truy cập của bạn, mật khẩu hay địa chỉ email. Mã nhận dạng quảng cáo không
+  được thu thập, và dữ liệu không được dùng để quảng cáo, theo dõi giữa các ứng dụng hay lập hồ sơ người dùng.
+- **Mục đích và cơ sở pháp lý:** cải thiện ứng dụng, đây là lợi ích hợp pháp của nhà phát triển (GDPR của EU,
+  KVKK của Thổ Nhĩ Kỳ).
+- **Thời gian lưu:** Google lưu dữ liệu sự kiện trong 2 tháng.
+- **Cách tắt:** trong ứng dụng điện thoại tại **Hồ sơ → Chẩn đoán → Chia sẻ thống kê sử dụng**. Tắt đi sẽ dừng
+  gửi ngay lập tức. Chế độ demo chỉ ghi lại việc chế độ này được bắt đầu và kết thúc.
+
 ## Quyền truy cập
 
 - **Máy ảnh:** chỉ dùng để quét mã QR ghép nối do ứng dụng máy tính hiển thị. Không có ảnh hay video nào được
@@ -113,11 +134,13 @@ khi tìm thấy trận hoặc đến lượt bạn; dịch vụ này chỉ kết
 
 ## Bên thứ ba
 
-League Remote không tích hợp SDK quảng cáo hay theo dõi của bên thứ ba. Ngoài client Liên Minh trên máy tính của
-bạn và Live Client Data API cục bộ của trò chơi, League Remote giao tiếp với GitHub và CommunityDragon (xem mục
-"Kết nối Internet" ở trên), máy chủ báo cáo của nhà phát triển (chạy trên Cloudflare) và, nếu bạn bật thông báo
-iPhone, máy chủ chuyển tiếp thông báo đẩy của League Remote (chạy trên Cloudflare Workers) cùng Apple APNs. Việc
-bạn sử dụng Liên Minh Huyền Thoại tuân theo các điều khoản và chính sách quyền riêng tư riêng của Riot Games.
+League Remote không tích hợp SDK quảng cáo hay theo dõi giữa các ứng dụng. Ứng dụng điện thoại tích hợp Google
+Analytics for Firebase để thu thống kê sử dụng ẩn danh (xem mục "Thống kê sử dụng" ở trên). Ngoài client Liên
+Minh trên máy tính của bạn và Live Client Data API cục bộ của trò chơi, League Remote giao tiếp với GitHub và
+CommunityDragon (xem mục "Kết nối Internet" ở trên), máy chủ báo cáo của nhà phát triển (chạy trên Cloudflare),
+Google Analytics for Firebase và, nếu bạn bật thông báo iPhone, máy chủ chuyển tiếp thông báo đẩy của League
+Remote (chạy trên Cloudflare Workers) cùng Apple APNs. Việc bạn sử dụng Liên Minh Huyền Thoại tuân theo các điều
+khoản và chính sách quyền riêng tư riêng của Riot Games.
 
 ## Trẻ em
 

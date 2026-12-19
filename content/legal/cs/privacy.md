@@ -2,7 +2,7 @@
 
 **League Remote**: dálkový ovladač pro League of Legends v telefonu (desktopová aplikace a aplikace pro iOS/Android)
 
-Datum účinnosti: **2026-12-17**
+Datum účinnosti: **2026-12-19**
 
 *Toto je překlad. Pokud se liší od [anglické verze](../privacy.html), platí anglická verze.*
 
@@ -11,8 +11,10 @@ Datum účinnosti: **2026-12-17**
 League Remote neprodává ani nesdílí osobní údaje. Nejsou zde žádné účty ani žádná reklama. Tvoje
 herní data zůstávají mezi tvým telefonem a tvým vlastním počítačem v tvé místní síti. Volitelná
 oznámení na iPhonu procházejí malým předávacím serverem, jenž nic neukládá (viz níže „Push
-oznámení“), a aplikace odesílají diagnostická hlášení, která neobsahují Riot ID, chat, přátele ani
-jiné osobní údaje a která lze kdykoli vypnout (viz níže „Diagnostická hlášení“).
+oznámení“), aplikace odesílají diagnostická hlášení a aplikace pro telefon odesílá anonymní
+statistiky používání prostřednictvím Google Analytics for Firebase. Ani jedno neobsahuje Riot ID,
+chat, přátele ani jiné osobní údaje a obojí lze kdykoli vypnout (viz níže „Diagnostická hlášení“ a
+„Statistiky používání“).
 
 ## Jak League Remote funguje
 
@@ -25,9 +27,10 @@ jiné osobní údaje a která lze kdykoli vypnout (viz níže „Diagnostická h
 
 ## Údaje, které shromažďujeme
 
-**Jen diagnostická hlášení.** Vývojář neshromažďuje jména, Riot ID, historii zápasů, přátele ani
-chat. Diagnostická hlášení jsou popsána níže v části „Diagnostická hlášení“. Předávací server
-oznámení popsaný níže jen předává zprávy společnosti Apple a nic si neponechává.
+**Jen diagnostická hlášení a anonymní statistiky používání.** Vývojář neshromažďuje jména, Riot ID,
+historii zápasů, přátele ani chat. Obojí je popsáno níže v částech „Diagnostická hlášení“ a
+„Statistiky používání“. Předávací server oznámení popsaný níže jen předává zprávy společnosti Apple
+a nic si neponechává.
 
 ## Údaje zpracovávané na tvých vlastních zařízeních
 
@@ -80,6 +83,27 @@ ho společnost Cloudflare jako poskytovatel služeb a může data zpracovávat m
   aplikaci pro telefon v části **Profil → Diagnostika** a v okně desktopové aplikace v části
   **Diagnostika**. Vypnutím přepínače se odesílání okamžitě zastaví.
 
+## Statistiky používání (aplikace pro telefon)
+
+Aby bylo vidět, které funkce se používají a kde je aplikace obtížně ovladatelná, odesílá aplikace
+pro telefon anonymní statistiky používání do Google Analytics for Firebase (Google vystupuje jako
+poskytovatel služeb a může data zpracovávat mimo tvou zemi).
+
+- **Co se odesílá:** které obrazovky a karty otevíráš a na jak dlouho, která tlačítka a příkazy
+  používáš (například „najít zápas“, „potvrdit“, „spárovat“), příslušný herní režim a ID šampionů,
+  chybové kódy, počty a doby trvání, spolu s verzí aplikace, operačním systémem, modelem zařízení,
+  jazykem, přibližnou zemí (Google ji odvozuje z IP adresy, kterou neukládá) a náhodným ID instance
+  aplikace, které není spojeno s tebou ani s tvým účtem Riot.
+- **Co se nikdy neodesílá:** Riot ID, jména hráčů ani přátel, text chatu, ID účtů, název ani adresa
+  počítače, tvůj přístupový klíč, hesla ani e-mailové adresy. Reklamní ID se neshromažďuje a data se
+  nepoužívají k reklamě, sledování napříč aplikacemi ani profilování.
+- **Účel a právní základ:** zlepšování aplikace, což je oprávněný zájem vývojáře (GDPR v EU, turecký
+  KVKK).
+- **Jak dlouho:** Google uchovává data o událostech 2 měsíce.
+- **Vypnutí:** v aplikaci pro telefon v části **Profil → Diagnostika → Sdílet statistiky
+  používání**. Vypnutím se odesílání okamžitě zastaví. V ukázkovém režimu se zaznamená jen jeho
+  spuštění a ukončení.
+
 ## Oprávnění
 
 - **Fotoaparát:** používá se jen ke skenování párovacího QR kódu zobrazeného desktopovou aplikací. Žádné fotky ani videa se
@@ -115,12 +139,14 @@ připojení k tvému vlastnímu počítači, aby si aplikace mohla všimnout zá
 
 ## Třetí strany
 
-League Remote neobsahuje žádné SDK třetích stran pro reklamu ani sledování. Kromě klienta League na
-tvém počítači a místního rozhraní Live Client Data API hry komunikuje s GitHubem a CommunityDragon
-(viz výše „Internetová připojení“), s vývojářovým serverem pro hlášení (hostovaným na Cloudflare) a,
-pokud zapneš oznámení na iPhonu, s push předávacím serverem League Remote (hostovaným na Cloudflare
-Workers) a se službou Apple APNs. Na tvé používání League of Legends se vztahují vlastní podmínky a
-zásady ochrany osobních údajů společnosti Riot Games.
+League Remote neobsahuje žádné SDK pro reklamu ani sledování napříč aplikacemi. Aplikace pro telefon
+obsahuje Google Analytics for Firebase pro anonymní statistiky používání (viz výše „Statistiky
+používání“). Kromě klienta League na tvém počítači a místního rozhraní Live Client Data API hry
+komunikuje s GitHubem a CommunityDragon (viz výše „Internetová připojení“), s vývojářovým serverem
+pro hlášení (hostovaným na Cloudflare), s Google Analytics for Firebase a, pokud zapneš oznámení na
+iPhonu, s push předávacím serverem League Remote (hostovaným na Cloudflare Workers) a se službou
+Apple APNs. Na tvé používání League of Legends se vztahují vlastní podmínky a zásady ochrany
+osobních údajů společnosti Riot Games.
 
 ## Děti
 

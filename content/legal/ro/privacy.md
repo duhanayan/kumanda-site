@@ -2,7 +2,7 @@
 
 **League Remote**: telecomandă pe telefon pentru League of Legends (aplicație desktop și aplicație iOS/Android)
 
-Data intrării în vigoare: **2026-12-17**
+Data intrării în vigoare: **2026-12-19**
 
 *Aceasta este o traducere. Dacă diferă de [versiunea în engleză](../privacy.html), se aplică versiunea în engleză.*
 
@@ -11,9 +11,10 @@ Data intrării în vigoare: **2026-12-17**
 League Remote nu vinde și nu partajează date personale. Nu există conturi și nici publicitate.
 Datele tale de joc rămân între telefonul tău și propriul tău computer, în rețeaua ta locală.
 Notificările opționale pe iPhone trec printr-un mic releu ce nu stochează nimic (vezi „Notificări
-push” mai jos), iar aplicațiile trimit rapoarte de diagnosticare care nu conțin Riot ID, chat,
-prieteni sau alte date personale și care pot fi dezactivate oricând (vezi „Rapoarte de
-diagnosticare” mai jos).
+push” mai jos), aplicațiile trimit rapoarte de diagnosticare, iar aplicația pentru telefon trimite
+statistici de utilizare anonime prin Google Analytics for Firebase. Niciunele nu conțin Riot ID,
+chat, prieteni sau alte date personale și ambele pot fi dezactivate oricând (vezi „Rapoarte de
+diagnosticare” și „Statistici de utilizare” mai jos).
 
 ## Cum funcționează League Remote
 
@@ -26,10 +27,10 @@ diagnosticare” mai jos).
 
 ## Datele pe care le colectăm
 
-**Doar rapoarte de diagnosticare.** Dezvoltatorul nu colectează nume, Riot ID-uri, istoricul
-meciurilor, prieteni sau chat. Rapoartele de diagnosticare sunt descrise mai jos la „Rapoarte de
-diagnosticare”. Releul de notificări descris mai jos doar transmite mesajele mai departe către Apple
-și nu păstrează nimic.
+**Doar rapoarte de diagnosticare și statistici de utilizare anonime.** Dezvoltatorul nu colectează
+nume, Riot ID-uri, istoricul meciurilor, prieteni sau chat. Ambele sunt descrise mai jos la
+„Rapoarte de diagnosticare” și „Statistici de utilizare”. Releul de notificări descris mai jos doar
+transmite mesajele mai departe către Apple și nu păstrează nimic.
 
 ## Date prelucrate pe propriile tale dispozitive
 
@@ -85,6 +86,29 @@ prelucra datele în afara țării tale.
   performanță, în aplicația pentru telefon la **Profil → Diagnosticare** și în fereastra aplicației
   desktop la **Diagnosticare**. Dezactivarea unui comutator oprește imediat trimiterea.
 
+## Statistici de utilizare (aplicația pentru telefon)
+
+Pentru a vedea ce funcții sunt folosite și unde aplicația e greu de folosit, aplicația pentru
+telefon trimite statistici de utilizare anonime către Google Analytics for Firebase (Google
+acționează în calitate de furnizor de servicii și poate prelucra datele în afara țării tale).
+
+- **Ce se trimite:** ce ecrane și file deschizi și pentru cât timp, ce butoane și comenzi folosești
+  (de exemplu „Găsește meci”, „Confirmă”, „Asociază”), modul de joc și ID-urile campionilor
+  implicați, coduri de eroare, numărători și durate, împreună cu versiunea aplicației, sistemul de
+  operare, modelul dispozitivului, limba, țara aproximativă (dedusă de Google din adresa IP, pe care
+  Google nu o stochează) și un ID aleatoriu de instanță a aplicației care nu este legat de tine sau
+  de contul tău Riot.
+- **Ce nu se trimite niciodată:** Riot ID-uri, nume de jucători sau de prieteni, text din chat,
+  ID-uri de cont, numele sau adresa computerului, cheia ta de acces, parole sau adrese de e-mail.
+  ID-ul de publicitate nu este colectat, iar datele nu sunt folosite pentru publicitate, urmărire
+  între aplicații sau profilare.
+- **Scop și temei juridic:** îmbunătățirea aplicației, ceea ce reprezintă interesul legitim al
+  dezvoltatorului (GDPR în UE, KVKK în Turcia).
+- **Cât timp:** Google păstrează datele despre evenimente timp de 2 luni.
+- **Dezactivare:** în aplicația pentru telefon la **Profil → Diagnosticare → Trimite statistici de
+  utilizare**. Dezactivarea oprește imediat trimiterea. În modul demo se înregistrează doar pornirea
+  și oprirea acestuia.
+
 ## Permisiuni
 
 - **Cameră:** folosită doar pentru a scana codul QR de asociere afișat de aplicația desktop. Nu se fac, nu se
@@ -120,10 +144,12 @@ poată observa un meci sau rândul tău; se conectează doar la computerul tău.
 
 ## Terți
 
-League Remote nu include SDK-uri terțe de publicitate sau urmărire. Pe lângă clientul League de pe
-computerul tău și Live Client Data API-ul local al jocului, comunică cu GitHub și cu CommunityDragon
-(vezi „Conexiuni la internet” mai sus), cu serverul de rapoarte al dezvoltatorului (găzduit pe
-Cloudflare) și, dacă activezi notificările pe iPhone, cu releul push League Remote (găzduit pe
+League Remote nu include SDK-uri de publicitate sau de urmărire între aplicații. Aplicația pentru
+telefon include Google Analytics for Firebase pentru statisticile de utilizare anonime (vezi
+„Statistici de utilizare” mai sus). Pe lângă clientul League de pe computerul tău și Live Client
+Data API-ul local al jocului, comunică cu GitHub și cu CommunityDragon (vezi „Conexiuni la internet”
+mai sus), cu serverul de rapoarte al dezvoltatorului (găzduit pe Cloudflare), cu Google Analytics
+for Firebase și, dacă activezi notificările pe iPhone, cu releul push League Remote (găzduit pe
 Cloudflare Workers) și cu Apple APNs. Utilizarea League of Legends este guvernată de termenii și
 politica de confidențialitate proprii ale Riot Games.
 

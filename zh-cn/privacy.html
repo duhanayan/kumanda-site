@@ -36,14 +36,14 @@ d.className+=' js os-'+os})();
 <main class="doc">
 <h1 id="隐私政策">隐私政策</h1>
 <p><strong>League Remote</strong>：英雄联盟手机遥控器（桌面应用和 iOS/Android 应用）</p>
-<p>生效日期：<strong>2026-12-17</strong></p>
+<p>生效日期：<strong>2026-12-19</strong></p>
 <p><em>本文为译文。如与<a href="../privacy.html" hreflang="en" data-lang="">英文版</a>有出入，以英文版为准。</em></p>
 <h2 id="摘要">摘要</h2>
-<p>League Remote 不出售也不共享个人数据。没有账户，也没有广告。 你的游戏数据只在本地网络中你的手机和你自己的电脑之间传输。可选的 iPhone 通知会经过一个不存储任何内容的小型中继 （见下文“推送通知”）；应用还会发送诊断报告，其中不包含 Riot ID、聊天、好友或其他个人信息，并且可以随时关闭 （见下文“诊断报告”）。</p>
+<p>League Remote 不出售也不共享个人数据。没有账户，也没有广告。 你的游戏数据只在本地网络中你的手机和你自己的电脑之间传输。可选的 iPhone 通知会经过一个不存储任何内容的小型中继 （见下文“推送通知”）；应用会发送诊断报告，手机应用还会通过 Google Analytics for Firebase 发送匿名使用统计。 两者都不包含 Riot ID、聊天、好友或其他个人信息，并且都可以随时关闭（见下文“诊断报告”和“使用统计”）。</p>
 <h2 id="league-remote-的工作方式">League Remote 的工作方式</h2>
 <ul><li><strong>桌面应用</strong>运行在你自己的电脑上。它与同一台电脑上运行的英雄联盟客户端通信（通过客户端在 <code>127.0.0.1</code> 上的本地 API）， 并在你的本地网络中提供 League Remote 界面。</li><li><strong>手机应用</strong>通过你的本地网络（Wi-Fi）直接连接到该桌面应用。除可选的 iPhone 通知外， 任何数据都不会经过开发者运营的服务器（见下文“推送通知”）。</li></ul>
 <h2 id="我们收集的数据">我们收集的数据</h2>
-<p><strong>只有诊断报告。</strong> 开发者不收集姓名、Riot ID、对局历史、好友或聊天内容。诊断报告的说明见下文“诊断报告”。 下文所述的通知中继只会把消息转交给 Apple，不保留任何内容。</p>
+<p><strong>只有诊断报告和匿名使用统计。</strong> 开发者不收集姓名、Riot ID、对局历史、好友或聊天内容。两者的说明见下文“诊断报告”和“使用统计”。 下文所述的通知中继只会把消息转交给 Apple，不保留任何内容。</p>
 <h2 id="在你自己的设备上处理的数据">在你自己的设备上处理的数据</h2>
 <p>为了正常工作，League Remote 会在本地处理一些数据。除下文“推送通知”中所述的情况外，这些数据绝不会离开你的设备或网络：</p>
 <ul><li><strong>League 客户端数据</strong>（大厅、英雄选择、好友、聊天、对局信息）从你电脑上的 League 客户端读取，并显示在你的手机上。 手机应用不会在显示所需之外存储这些数据。</li><li><strong>访问密钥：</strong> 配对时会生成一个随机访问密钥，保存在你的电脑（<code>.kumanda_key</code>）和手机上， 因此只有已配对的设备才能控制桌面应用。</li><li>语言、电脑地址、自动驾驶预设等<strong>设置</strong>保存在你的手机或电脑本地。</li><li><strong>可选的调试日志</strong>（如有）只写入你电脑上的 League Remote 数据文件夹，绝不会上传。</li></ul>
@@ -54,6 +54,9 @@ d.className+=' js os-'+os})();
 <h2 id="诊断报告">诊断报告</h2>
 <p>为了发现并修复错误和运行缓慢的地方，手机应用和桌面应用会向开发者的报告服务器（<code>reports.leagueremote.com</code>）发送诊断报告。 该服务器由 Cloudflare 作为服务提供商托管，数据可能会在你所在的国家之外处理。</p>
 <ul><li><strong>发送的内容：</strong> 错误报告（错误类型、错误在应用代码中发生的位置、你当时所在的界面以及应用最近的日志行）和性能摘要 （界面运行的流畅程度、电量与发热、速度、内存占用），以及应用版本、操作系统、设备型号和一个随机的安装 ID， 该 ID 不与你或你的 Riot 账户关联。</li><li><strong>绝不会发送的内容：</strong> Riot ID、玩家名称、好友、聊天、对局详情、你的访问密钥、密码或电子邮件地址。不会存储你的 IP 地址。</li><li><strong>目的和法律依据：</strong> 让应用保持正常、快速地运行，这属于开发者的正当利益（欧盟 GDPR、土耳其 KVKK）。 报告不会用于广告或用户画像，也不会被出售或共享。</li><li><strong>保留时间：</strong> 报告最多保留 180 天，之后会自动删除。</li><li><strong>如何关闭：</strong> 错误报告和性能统计各有一个开关，在手机应用中位于<strong>资料 → 诊断</strong>，在桌面应用的窗口中位于<strong>诊断</strong>。 关闭开关后会立即停止发送。</li></ul>
+<h2 id="使用统计手机应用">使用统计（手机应用）</h2>
+<p>为了了解哪些功能被使用、应用的哪些地方不好用，手机应用会向 Google Analytics for Firebase 发送匿名使用统计 （Google 作为服务提供商进行处理，数据可能会在你所在的国家之外处理）。</p>
+<ul><li><strong>发送的内容：</strong> 你打开了哪些界面和标签页以及停留多久、使用了哪些按钮和命令（例如“寻找对局”“锁定”“配对”）、 相关的游戏模式和英雄 ID、错误代码、次数和时长，以及应用版本、操作系统、设备型号、语言、大致所在国家 （由 Google 根据 IP 地址推断，Google 不存储该 IP 地址）和一个随机的应用实例 ID，该 ID 不与你或你的 Riot 账户关联。</li><li><strong>绝不会发送的内容：</strong> Riot ID、玩家或好友名称、聊天文字、账户 ID、电脑的名称或地址、你的访问密钥、密码或电子邮件地址。 不收集广告标识符，数据也不会用于广告、跨应用跟踪或用户画像。</li><li><strong>目的和法律依据：</strong> 改进应用，这属于开发者的正当利益（欧盟 GDPR、土耳其 KVKK）。</li><li><strong>保留时间：</strong> Google 将事件数据保留 2 个月。</li><li><strong>如何关闭：</strong> 在手机应用中位于<strong>资料 → 诊断 → 共享使用统计</strong>。关闭后会立即停止发送。演示模式只记录其开始和结束。</li></ul>
 <h2 id="权限">权限</h2>
 <ul><li><strong>相机：</strong> 仅用于扫描桌面应用显示的配对二维码。不会拍摄、存储或发送任何照片或视频。</li><li><strong>本地网络：</strong> 用于在你自己的网络中查找并连接 League Remote 桌面应用。</li><li><strong>通知（可选）：</strong> 用于在找到对局或轮到你选择或禁用英雄时提醒你。你可以随时拒绝或撤销此权限。</li></ul>
 <h2 id="推送通知可选iphone">推送通知（可选，iPhone）</h2>
@@ -61,7 +64,7 @@ d.className+=' js os-'+os})();
 <p>每个中继请求只包含：推送令牌、事件（例如“找到对局”或“轮到你了”）、队列名称、你所选英雄的名称、当前阶段及其计时器， 以及你电脑的本地网络地址（以便点按通知时打开正确的电脑）。请求中不包含你的 Riot ID、召唤师名、聊天、好友或对局历史。 通知文本是应用内置的固定语句。</p>
 <p>中继是无状态的：它不存储也不记录请求，把通知交给 Apple 后不保留任何内容。中继运行在 Cloudflare Workers 上，该平台可能会根据 其自身的隐私政策保留标准技术日志（例如 IP 地址）。如果你在电脑上配置了自己的 APNs 密钥，通知会直接从你的电脑发送到 Apple， 不会使用中继。在应用中关闭通知或设置 <code>KUMANDA_PUSH_RELAY=off</code> 会停止所有中继请求。 在 Android 上，通知由应用自身生成，不使用任何推送服务。通知开启期间， 后台服务会保持与你自己电脑的连接，以便应用察觉到对局或轮到你的时刻；它只连接你的电脑。</p>
 <h2 id="第三方">第三方</h2>
-<p>League Remote 不包含任何第三方广告或跟踪 SDK。除了你电脑上的 League 客户端和游戏的本地 Live Client Data API 之外， 它还会与 GitHub 和 CommunityDragon（见上文“互联网连接”）、开发者的报告服务器（托管于 Cloudflare）通信；如果你开启了 iPhone 通知，还会与 League Remote 推送中继（托管于 Cloudflare Workers）和 Apple APNs 通信。你对英雄联盟的使用受 Riot Games 自身的条款和隐私政策约束。</p>
+<p>League Remote 不包含任何广告或跨应用跟踪 SDK。手机应用包含 Google Analytics for Firebase，用于匿名使用统计（见上文“使用统计”）。 除了你电脑上的 League 客户端和游戏的本地 Live Client Data API 之外，它还会与 GitHub 和 CommunityDragon（见上文“互联网连接”）、 开发者的报告服务器（托管于 Cloudflare）、Google Analytics for Firebase 通信；如果你开启了 iPhone 通知，还会与 League Remote 推送中继（托管于 Cloudflare Workers）和 Apple APNs 通信。你对英雄联盟的使用受 Riot Games 自身的条款和隐私政策约束。</p>
 <h2 id="儿童">儿童</h2>
 <p>League Remote 并非面向儿童，也不会故意收集儿童的个人数据。</p>
 <h2 id="变更">变更</h2>

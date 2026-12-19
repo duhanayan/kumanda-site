@@ -2,7 +2,7 @@
 
 **League Remote**: control remoto para League of Legends desde el celular (app de escritorio y app para iOS/Android)
 
-Fecha de entrada en vigor: **2026-12-17**
+Fecha de entrada en vigor: **2026-12-19**
 
 *Esta es una traducción. Si difiere de la [versión en inglés](../privacy.html), prevalece la versión en inglés.*
 
@@ -10,9 +10,10 @@ Fecha de entrada en vigor: **2026-12-17**
 
 League Remote no vende ni comparte datos personales. No hay cuentas ni publicidad. Los datos de tu juego se
 quedan entre tu celular y tu propia computadora, en tu red local. Las notificaciones opcionales de iPhone pasan
-por un pequeño relay que no guarda nada (consulta "Notificaciones push" más abajo), y las apps envían informes
-de diagnóstico que no contienen tu Riot ID, el chat, tus amigos ni ningún otro dato personal y que puedes
-desactivar en cualquier momento (consulta "Informes de diagnóstico" más abajo).
+por un pequeño relay que no guarda nada (consulta "Notificaciones push" más abajo), las apps envían informes de
+diagnóstico y la app para celular envía estadísticas de uso anónimas a través de Google Analytics for Firebase.
+Ninguno de los dos contiene tu Riot ID, el chat, tus amigos ni ningún otro dato personal, y puedes desactivar
+ambos en cualquier momento (consulta "Informes de diagnóstico" y "Estadísticas de uso" más abajo).
 
 ## Cómo funciona League Remote
 
@@ -25,9 +26,10 @@ desactivar en cualquier momento (consulta "Informes de diagnóstico" más abajo)
 
 ## Datos que recopilamos
 
-**Solo informes de diagnóstico.** El desarrollador no recopila nombres, Riot IDs, historial de partidas, amigos
-ni chat. Los informes de diagnóstico se describen más abajo en "Informes de diagnóstico". El relay de
-notificaciones que se describe más abajo solo reenvía los mensajes a Apple y no guarda nada.
+**Solo informes de diagnóstico y estadísticas de uso anónimas.** El desarrollador no recopila nombres, Riot IDs,
+historial de partidas, amigos ni chat. Ambos se describen más abajo en "Informes de diagnóstico" y "Estadísticas
+de uso". El relay de notificaciones que se describe más abajo solo reenvía los mensajes a Apple y no guarda
+nada.
 
 ## Datos procesados en tus propios dispositivos
 
@@ -82,6 +84,27 @@ proveedor de servicios y puede procesar los datos fuera de tu país.
   rendimiento, en la app para celular en **Perfil → Diagnóstico** y en la ventana de la app de escritorio en
   **Diagnóstico**. Al desactivar un interruptor, el envío se detiene de inmediato.
 
+## Estadísticas de uso (app para celular)
+
+Para saber qué funciones se usan y en qué partes la app es difícil de usar, la app para celular envía
+estadísticas de uso anónimas a Google Analytics for Firebase (Google actúa como proveedor de servicios y puede
+procesar los datos fuera de tu país).
+
+- **Qué se envía:** qué pantallas y pestañas abres y por cuánto tiempo, qué botones y comandos usas (por ejemplo
+  "buscar partida", "fijar", "vincular"), el modo de juego y los ids de campeones involucrados, códigos de
+  error, conteos y duraciones, junto con la versión de la app, el sistema operativo, el modelo del dispositivo,
+  el idioma, el país aproximado (que Google deduce de la dirección IP, sin guardarla) y un identificador de
+  instancia de la app aleatorio que no está vinculado a ti ni a tu cuenta de Riot.
+- **Qué nunca se envía:** Riot IDs, nombres de jugadores o de amigos, texto del chat, ids de cuenta, el nombre o
+  la dirección de la computadora, tu clave de acceso, contraseñas ni direcciones de correo electrónico. No se
+  recopila el identificador de publicidad, y los datos no se usan para publicidad, rastreo entre apps ni
+  creación de perfiles.
+- **Finalidad y base legal:** mejorar la app, lo cual es el interés legítimo del desarrollador (RGPD de la UE,
+  KVKK de Turquía).
+- **Por cuánto tiempo:** Google conserva los datos de eventos durante 2 meses.
+- **Cómo desactivarlas:** en la app para celular en **Perfil → Diagnóstico → Compartir estadísticas de uso**. Al
+  desactivarlo, el envío se detiene de inmediato. En el modo demo solo se registra que se inició y que terminó.
+
 ## Permisos
 
 - **Cámara:** se usa solo para escanear el código QR de vinculación que muestra la app de escritorio. No se toman,
@@ -115,11 +138,13 @@ partida o tu turno; se conecta solo a tu computadora.
 
 ## Terceros
 
-League Remote no incluye SDK de terceros de publicidad ni de rastreo. Además del cliente de League en tu
-computadora y la Live Client Data API local del juego, se comunica con GitHub y CommunityDragon (consulta
-"Conexiones a internet" más arriba), con el servidor de informes del desarrollador (alojado en Cloudflare) y, si
-activas las notificaciones de iPhone, con el relay push de League Remote (alojado en Cloudflare Workers) y Apple
-APNs. Tu uso de League of Legends se rige por los términos y la política de privacidad propios de Riot Games.
+League Remote no incluye SDK de publicidad ni de rastreo entre apps. La app para celular incluye Google
+Analytics for Firebase para las estadísticas de uso anónimas (consulta "Estadísticas de uso" más arriba). Además
+del cliente de League en tu computadora y la Live Client Data API local del juego, se comunica con GitHub y
+CommunityDragon (consulta "Conexiones a internet" más arriba), con el servidor de informes del desarrollador
+(alojado en Cloudflare), con Google Analytics for Firebase y, si activas las notificaciones de iPhone, con el
+relay push de League Remote (alojado en Cloudflare Workers) y Apple APNs. Tu uso de League of Legends se rige
+por los términos y la política de privacidad propios de Riot Games.
 
 ## Menores
 

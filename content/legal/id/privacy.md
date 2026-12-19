@@ -2,7 +2,7 @@
 
 **League Remote**: remote ponsel untuk League of Legends (aplikasi desktop dan aplikasi iOS/Android)
 
-Tanggal berlaku: **2026-12-17**
+Tanggal berlaku: **2026-12-19**
 
 *Ini adalah terjemahan. Jika terdapat perbedaan dengan [versi bahasa Inggris](../privacy.html), versi bahasa Inggris yang berlaku.*
 
@@ -10,9 +10,10 @@ Tanggal berlaku: **2026-12-17**
 
 League Remote tidak menjual atau membagikan data pribadi. Tidak ada akun dan tidak ada iklan. Data game Anda
 tetap berada di antara ponsel Anda dan komputer Anda sendiri di jaringan lokal Anda. Notifikasi iPhone opsional
-melewati relay kecil yang tidak menyimpan apa pun (lihat "Notifikasi push" di bawah), dan aplikasi mengirim
-laporan diagnostik yang tidak berisi Riot ID, obrolan, teman, atau detail pribadi lainnya serta dapat dimatikan
-kapan saja (lihat "Laporan diagnostik" di bawah).
+melewati relay kecil yang tidak menyimpan apa pun (lihat "Notifikasi push" di bawah), aplikasi mengirim laporan
+diagnostik, dan aplikasi ponsel mengirim statistik penggunaan anonim melalui Google Analytics for Firebase.
+Keduanya tidak berisi Riot ID, obrolan, teman, atau detail pribadi lainnya, dan keduanya dapat dimatikan kapan
+saja (lihat "Laporan diagnostik" dan "Statistik penggunaan" di bawah).
 
 ## Cara kerja League Remote
 
@@ -25,9 +26,10 @@ kapan saja (lihat "Laporan diagnostik" di bawah).
 
 ## Data yang kami kumpulkan
 
-**Hanya laporan diagnostik.** Pengembang tidak mengumpulkan nama, Riot ID, riwayat pertandingan, teman, atau
-obrolan. Laporan diagnostik dijelaskan di bagian "Laporan diagnostik" di bawah. Relay notifikasi yang dijelaskan
-di bawah hanya meneruskan pesan ke Apple dan tidak menyimpan apa pun.
+**Hanya laporan diagnostik dan statistik penggunaan anonim.** Pengembang tidak mengumpulkan nama, Riot ID,
+riwayat pertandingan, teman, atau obrolan. Keduanya dijelaskan di bagian "Laporan diagnostik" dan "Statistik
+penggunaan" di bawah. Relay notifikasi yang dijelaskan di bawah hanya meneruskan pesan ke Apple dan tidak
+menyimpan apa pun.
 
 ## Data yang diproses di perangkat Anda sendiri
 
@@ -81,6 +83,26 @@ meng-hosting server ini sebagai penyedia layanan dan dapat memproses data terseb
   ponsel pada **Profil → Diagnostik** dan di jendela aplikasi desktop pada **Diagnostik**. Mematikan tombol
   langsung menghentikan pengiriman.
 
+## Statistik penggunaan (aplikasi ponsel)
+
+Untuk melihat fitur mana yang digunakan dan bagian mana dari aplikasi yang sulit digunakan, aplikasi ponsel
+mengirim statistik penggunaan anonim ke Google Analytics for Firebase (Google bertindak sebagai penyedia layanan
+dan dapat memproses data tersebut di luar negara Anda).
+
+- **Yang dikirim:** layar dan tab mana yang Anda buka dan berapa lama, tombol dan perintah mana yang Anda
+  gunakan (misalnya "Cari match", "Lock In", "Pasangkan"), mode game dan ID champion yang terkait, kode
+  kesalahan, jumlah dan durasi, beserta versi aplikasi, sistem operasi, model perangkat, bahasa, perkiraan
+  negara (diturunkan oleh Google dari alamat IP, yang tidak disimpan oleh Google), dan ID instans aplikasi acak
+  yang tidak terhubung dengan Anda atau akun Riot Anda.
+- **Yang tidak pernah dikirim:** Riot ID, nama pemain atau teman, teks obrolan, ID akun, nama atau alamat
+  komputer, kunci akses Anda, kata sandi, atau alamat email. ID iklan tidak dikumpulkan, dan data tidak
+  digunakan untuk iklan, pelacakan lintas aplikasi, atau pembuatan profil.
+- **Tujuan dan dasar hukum:** meningkatkan aplikasi, yang merupakan kepentingan sah pengembang (GDPR Uni Eropa,
+  KVKK Turki).
+- **Berapa lama:** Google menyimpan data peristiwa selama 2 bulan.
+- **Cara mematikannya:** di aplikasi ponsel pada **Profil → Diagnostik → Bagikan statistik penggunaan**.
+  Mematikannya langsung menghentikan pengiriman. Mode demo hanya mencatat bahwa mode itu dimulai dan diakhiri.
+
 ## Izin
 
 - **Kamera:** hanya digunakan untuk memindai kode QR pemasangan yang ditampilkan oleh aplikasi desktop. Tidak ada foto atau video yang
@@ -113,11 +135,13 @@ pertandingan atau giliran Anda; layanan ini hanya terhubung ke komputer Anda.
 
 ## Pihak ketiga
 
-League Remote tidak menyertakan SDK iklan atau pelacakan pihak ketiga. Selain dengan klien League di komputer
-Anda dan Live Client Data API lokal milik game, League Remote berkomunikasi dengan GitHub dan CommunityDragon
-(lihat "Koneksi internet" di atas), server laporan milik pengembang (di-hosting di Cloudflare), serta, jika Anda
-mengaktifkan notifikasi iPhone, relay push League Remote (di-hosting di Cloudflare Workers) dan Apple APNs.
-Penggunaan League of Legends oleh Anda diatur oleh ketentuan dan kebijakan privasi Riot Games sendiri.
+League Remote tidak menyertakan SDK iklan atau pelacakan lintas aplikasi. Aplikasi ponsel menyertakan Google
+Analytics for Firebase untuk statistik penggunaan anonim (lihat "Statistik penggunaan" di atas). Selain dengan
+klien League di komputer Anda dan Live Client Data API lokal milik game, League Remote berkomunikasi dengan
+GitHub dan CommunityDragon (lihat "Koneksi internet" di atas), server laporan milik pengembang (di-hosting di
+Cloudflare), Google Analytics for Firebase, serta, jika Anda mengaktifkan notifikasi iPhone, relay push League
+Remote (di-hosting di Cloudflare Workers) dan Apple APNs. Penggunaan League of Legends oleh Anda diatur oleh
+ketentuan dan kebijakan privasi Riot Games sendiri.
 
 ## Anak-anak
 
