@@ -1,35 +1,38 @@
 # Adatvédelmi irányelvek
 
-**League Remote**: telefonos távirányító a League of Legendshez (asztali alkalmazás, iOS/Android alkalmazás és webes felület)
+**League Remote**: telefonos távirányító a League of Legendshez (asztali alkalmazás és iOS/Android alkalmazás)
 
-Hatálybalépés dátuma: **2026-12-09**
+Hatálybalépés dátuma: **2026-12-19**
 
 *Ez egy fordítás. Ha eltér az [angol változattól](../privacy.html), az angol változat az irányadó.*
 
 ## Összefoglaló
 
-A League Remote nem gyűjt, nem ad el és nem oszt meg semmilyen személyes adatot. Nincsenek fiókok, nincs
-analitika, nincs reklám és nincs követés. A játékadataid a telefonod és a saját számítógéped között
-maradnak, a helyi hálózatodon. Az egyetlen kivételt az opcionális iPhone-értesítések jelentik,
-amelyek egy kis, semmit sem tároló továbbítószerveren haladnak át (lásd lent a „Push-értesítések”
-részt).
+A League Remote nem ad el és nem oszt meg személyes adatokat. Nincsenek fiókok, és nincs reklám. A
+játékadataid a telefonod és a saját számítógéped között maradnak, a helyi hálózatodon. Az opcionális
+iPhone-értesítések egy kis, semmit sem tároló továbbítószerveren haladnak át (lásd lent a
+„Push-értesítések” részt), az alkalmazások diagnosztikai jelentéseket küldenek, a telefonos
+alkalmazás pedig névtelen használati statisztikákat küld a Google Analytics for Firebase
+segítségével. Egyik sem tartalmaz Riot ID-t, chatet, barátokat vagy más személyes adatot, és
+mindkettő bármikor kikapcsolható (lásd lent a „Diagnosztikai jelentések” és a „Használati
+statisztikák” részt).
 
 ## Hogyan működik a League Remote
 
 - Az **asztali alkalmazás** a saját számítógépeden fut. Kommunikál az ugyanazon a számítógépen futó
   League of Legends klienssel (a kliens helyi API-ján keresztül, a `127.0.0.1` címen), és a helyi hálózatodon
   elérhetővé teszi a League Remote felületét.
-- A **telefonos alkalmazás** és a **webes felület** közvetlenül ehhez az asztali alkalmazáshoz
+- A **telefonos alkalmazás** közvetlenül ehhez az asztali alkalmazáshoz
   csatlakozik a helyi hálózatodon (Wi-Fi) keresztül. Az opcionális iPhone-értesítések kivételével
   semmi sem halad át a fejlesztő által üzemeltetett szervereken (lásd lent a „Push-értesítések”
   részt).
 
 ## Az általunk gyűjtött adatok
 
-**Semmi.** A fejlesztő semmilyen adatot nem gyűjt és nem tárol a League Remote-ból: sem neveket, sem Riot
-ID-ket, sem meccselőzményeket, sem eszközazonosítókat, sem használati statisztikákat, sem
-összeomlási jelentéseket. Az alább leírt értesítési továbbítószerver csak továbbítja az üzeneteket
-az Apple felé, és semmit sem őriz meg.
+**Csak diagnosztikai jelentéseket és névtelen használati statisztikákat.** A fejlesztő nem gyűjt
+neveket, Riot ID-ket, meccselőzményeket, barátokat vagy chatet. Mindkettőről lent, a „Diagnosztikai
+jelentések” és a „Használati statisztikák” részben olvashatsz. Az alább leírt értesítési
+továbbítószerver csak továbbítja az üzeneteket az Apple felé, és semmit sem őriz meg.
 
 ## A saját eszközeiden kezelt adatok
 
@@ -59,9 +62,55 @@ annak a szervernek, amelyhez csatlakozol:
   (`raw.communitydragon.org`), a League of Legends játékadatainak nyilvános tükréről töltődnek le, a telefonod
   nyelvén.
 
-A telefonos alkalmazás és a webes felület csak a saját számítógépedhez csatlakozik; a betűtípusok be vannak építve, a játékbeli
+A telefonos alkalmazás csak a saját számítógépedhez csatlakozik; a betűtípusok be vannak építve, a játékbeli
 képek pedig a számítógépedről származnak. Az egyetlen kivétel a telefonos alkalmazás demó módja, amely
 a hősök és ikonok képeit a CommunityDragonról tölti be.
+
+## Diagnosztikai jelentések
+
+A hibák és a lassú részek megtalálásához és kijavításához a telefonos alkalmazás és az asztali
+alkalmazás diagnosztikai jelentéseket küld a fejlesztő jelentésszerverére
+(`reports.leagueremote.com`). A szervert a Cloudflare üzemelteti szolgáltatóként, és az adatokat az
+országodon kívül is kezelheti.
+
+- **Mit küld el:** hibajelentéseket (a hiba fajtáját, azt, hogy az alkalmazás kódjában hol történt,
+  azt, hogy melyik képernyőn voltál, és az alkalmazás legutóbbi naplósorait) és
+  teljesítmény-összefoglalókat (mennyire gördülékenyen futnak a képernyők, akkumulátor és melegedés,
+  sebesség, memóriahasználat), az alkalmazás verziójával, az operációs rendszerrel, az eszköz
+  típusával és egy véletlenszerű telepítési azonosítóval együtt, amely nem kapcsolódik hozzád vagy a
+  Riot-fiókodhoz.
+- **Mit nem küld el soha:** Riot ID-ket, játékosneveket, barátokat, chatet, meccsrészleteket, a
+  hozzáférési kulcsodat, jelszavakat vagy e-mail-címeket. Az IP-címed nem kerül tárolásra.
+- **Cél és jogalap:** az alkalmazások működőképességének és gyorsaságának fenntartása, ami a
+  fejlesztő jogos érdeke (uniós GDPR, török KVKK). A jelentések nem szolgálnak reklám- vagy
+  profilalkotási célt, és nem kerülnek eladásra vagy megosztásra.
+- **Mennyi ideig:** a jelentések legfeljebb 180 nap után automatikusan törlődnek.
+- **Kikapcsolás:** egy kapcsoló tartozik a hibajelentésekhez és egy a teljesítménystatisztikákhoz, a
+  telefonos alkalmazásban a **Profil → Diagnosztika** alatt, az asztali alkalmazás ablakában pedig a
+  **Diagnosztika** alatt. Egy kapcsoló kikapcsolása azonnal leállítja a küldést.
+
+## Használati statisztikák (telefonos alkalmazás)
+
+Hogy látható legyen, mely funkciókat használják és hol nehéz használni az alkalmazást, a telefonos
+alkalmazás névtelen használati statisztikákat küld a Google Analytics for Firebase szolgáltatásnak
+(a Google szolgáltatóként jár el, és az adatokat az országodon kívül is kezelheti).
+
+- **Mit küld el:** mely képernyőket és lapokat nyitod meg és mennyi ideig, mely gombokat és
+  parancsokat használod (például „Meccs keresése”, „Rögzítés”, „Párosítás”), az érintett játékmódot
+  és bajnokazonosítókat, hibakódokat, darabszámokat és időtartamokat, az alkalmazás verziójával, az
+  operációs rendszerrel, az eszköz típusával, a nyelvvel, a hozzávetőleges országgal (ezt a Google
+  az IP-címből állapítja meg, amelyet nem tárol) és egy véletlenszerű alkalmazáspéldány-azonosítóval
+  együtt, amely nem kapcsolódik hozzád vagy a Riot-fiókodhoz.
+- **Mit nem küld el soha:** Riot ID-ket, játékos- vagy barátneveket, chatszövegeket,
+  fiókazonosítókat, a számítógép nevét vagy címét, a hozzáférési kulcsodat, jelszavakat vagy
+  e-mail-címeket. A hirdetési azonosító nem kerül gyűjtésre, és az adatok nem szolgálnak reklám-,
+  alkalmazásokon átívelő követési vagy profilalkotási célt.
+- **Cél és jogalap:** az alkalmazás fejlesztése, ami a fejlesztő jogos érdeke (uniós GDPR, török
+  KVKK).
+- **Mennyi ideig:** a Google 2 hónapig őrzi meg az eseményadatokat.
+- **Kikapcsolás:** a telefonos alkalmazásban a **Profil → Diagnosztika → Használati statisztikák
+  megosztása** alatt. A kikapcsolás azonnal leállítja a küldést. Demó módban csak a mód indítása és
+  befejezése kerül rögzítésre.
 
 ## Engedélyek
 
@@ -100,16 +149,19 @@ következel; csak a számítógépedhez csatlakozik.
 
 ## Harmadik felek
 
-A League Remote nem tartalmaz harmadik féltől származó analitikai, reklám- vagy követő SDK-kat. A League Remote
-csak a számítógépeden futó League klienssel, a játék helyi Live Client Data API-jával, a GitHubbal
-és a CommunityDragonnal (lásd fent az „Internetkapcsolatok” részt), valamint, csak ha bekapcsolod az
-iPhone-értesítéseket, a League Remote push-továbbítószerverével (a Cloudflare Workers platformon) és az Apple
-APNs szolgáltatással kommunikál. A League of Legends használatára a Riot Games saját felhasználási
-feltételei és adatvédelmi irányelvei vonatkoznak.
+A League Remote nem tartalmaz reklám- vagy alkalmazásokon átívelő követő SDK-kat. A telefonos
+alkalmazás a névtelen használati statisztikákhoz a Google Analytics for Firebase szolgáltatást
+tartalmazza (lásd fent a „Használati statisztikák” részt). A számítógépeden futó League kliensen és
+a játék helyi Live Client Data API-ján kívül a GitHubbal és a CommunityDragonnal (lásd fent az
+„Internetkapcsolatok” részt), a fejlesztő jelentésszerverével (a Cloudflare üzemelteti), a Google
+Analytics for Firebase szolgáltatással és, ha bekapcsolod az iPhone-értesítéseket, a League Remote
+push-továbbítószerverével (a Cloudflare Workers platformon) és az Apple APNs szolgáltatással
+kommunikál. A League of Legends használatára a Riot Games saját felhasználási feltételei és
+adatvédelmi irányelvei vonatkoznak.
 
 ## Gyermekek
 
-A League Remote tudatosan senkitől sem gyűjt adatot, a gyermekeket is beleértve.
+A League Remote nem gyermekeknek szól, és tudatosan nem gyűjt tőlük személyes adatokat.
 
 ## Változások
 

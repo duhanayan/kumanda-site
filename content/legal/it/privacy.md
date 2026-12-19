@@ -1,33 +1,35 @@
 # Informativa sulla privacy
 
-**League Remote**: telecomando per League of Legends sul telefono (app desktop, app iOS/Android e interfaccia web)
+**League Remote**: telecomando per League of Legends sul telefono (app desktop e app iOS/Android)
 
-Data di entrata in vigore: **2026-12-09**
+Data di entrata in vigore: **2026-12-19**
 
 *Questa è una traduzione. In caso di differenze con la [versione inglese](../privacy.html), prevale la versione inglese.*
 
 ## Riepilogo
 
-League Remote non raccoglie, vende né condivide alcun dato personale. Non ci sono account, analisi,
-pubblicità né tracciamento. I tuoi dati di gioco restano tra il tuo telefono e il tuo computer, sulla tua rete
-locale. L'unica eccezione sono le notifiche facoltative su iPhone, che passano da un piccolo relay che non
-conserva nulla (vedi "Notifiche push" più avanti).
+League Remote non vende né condivide dati personali. Non ci sono account né pubblicità. I tuoi dati di gioco
+restano tra il tuo telefono e il tuo computer, sulla tua rete locale. Le notifiche facoltative su iPhone passano
+da un piccolo relay che non conserva nulla (vedi "Notifiche push" più avanti), le app inviano rapporti di
+diagnostica e l'app per telefono invia statistiche di utilizzo anonime tramite Google Analytics for Firebase.
+Nessuno dei due contiene Riot ID, chat, amici o altri dati personali, ed entrambi si possono disattivare in
+qualsiasi momento (vedi "Rapporti di diagnostica" e "Statistiche di utilizzo" più avanti).
 
 ## Come funziona League Remote
 
 - L'**app desktop** viene eseguita sul tuo computer. Comunica con il client di League of Legends in esecuzione
   sullo stesso computer (tramite l'API locale del client su `127.0.0.1`) e rende disponibile l'interfaccia di League Remote
   sulla tua rete locale.
-- L'**app per telefono** e l'**interfaccia web** si collegano direttamente a quell'app desktop tramite la tua rete
+- L'**app per telefono** si collega direttamente a quell'app desktop tramite la tua rete
   locale (Wi-Fi). Nulla passa attraverso server gestiti dallo sviluppatore, tranne le notifiche facoltative su
   iPhone (vedi "Notifiche push" più avanti).
 
 ## Dati che raccogliamo
 
-**Nessuno.** Lo sviluppatore non raccoglie né conserva alcun dato da League Remote: nessun nome, nessun Riot ID, nessuno
-storico delle partite, nessun identificativo del dispositivo, nessuna statistica di utilizzo e nessun rapporto sugli
-arresti anomali. Il relay delle notifiche descritto più avanti si limita a inoltrare i messaggi ad Apple e non conserva
-nulla.
+**Solo rapporti di diagnostica e statistiche di utilizzo anonime.** Lo sviluppatore non raccoglie nomi, Riot ID,
+storico delle partite, amici o chat. Entrambi sono descritti più avanti in "Rapporti di diagnostica" e
+"Statistiche di utilizzo". Il relay delle notifiche descritto più avanti si limita a inoltrare i messaggi ad
+Apple e non conserva nulla.
 
 ## Dati trattati sui tuoi dispositivi
 
@@ -57,9 +59,51 @@ server a cui ti colleghi:
   (`raw.communitydragon.org`), un mirror pubblico dei dati di gioco di League of Legends, nella lingua del tuo
   telefono.
 
-L'app per telefono e l'interfaccia web si collegano solo al tuo computer; i caratteri sono inclusi nell'app e le immagini
+L'app per telefono si collega solo al tuo computer; i caratteri sono inclusi nell'app e le immagini
 del gioco provengono dal tuo computer. L'unica eccezione è la modalità demo dell'app per telefono, che carica
 le immagini dei campioni e delle icone da CommunityDragon.
+
+## Rapporti di diagnostica
+
+Per trovare e correggere errori e rallentamenti, l'app per telefono e l'app desktop inviano rapporti di
+diagnostica al server dei rapporti dello sviluppatore (`reports.leagueremote.com`). Cloudflare lo ospita in
+qualità di fornitore di servizi e può trattare i dati al di fuori del tuo Paese.
+
+- **Cosa viene inviato:** rapporti sugli errori (il tipo di errore, il punto del codice dell'app in cui si è
+  verificato, la schermata in cui ti trovavi e le ultime righe di log dell'app) e riepiloghi delle prestazioni
+  (fluidità delle schermate, batteria e temperatura, velocità, uso della memoria), insieme alla versione
+  dell'app, al sistema operativo, al modello del dispositivo e a un ID di installazione casuale che non è
+  collegato a te né al tuo account Riot.
+- **Cosa non viene mai inviato:** Riot ID, nomi dei giocatori, amici, chat, dettagli delle partite, la tua
+  chiave di accesso, password o indirizzi e-mail. Il tuo indirizzo IP non viene conservato.
+- **Finalità e base giuridica:** mantenere le app funzionanti e veloci, il che costituisce il legittimo
+  interesse dello sviluppatore (GDPR dell'UE, KVKK turca). I rapporti non vengono usati per pubblicità o
+  profilazione e non vengono venduti né condivisi.
+- **Per quanto tempo:** i rapporti vengono eliminati automaticamente dopo al massimo 180 giorni.
+- **Come disattivarli:** c'è un interruttore per i rapporti sugli errori e uno per le statistiche sulle
+  prestazioni, nell'app per telefono in **Profilo → Diagnostica** e nella finestra dell'app desktop in
+  **Diagnostica**. Disattivando un interruttore, l'invio si interrompe subito.
+
+## Statistiche di utilizzo (app per telefono)
+
+Per capire quali funzioni vengono usate e dove l'app è difficile da usare, l'app per telefono invia statistiche
+di utilizzo anonime a Google Analytics for Firebase (Google agisce in qualità di fornitore di servizi e può
+trattare i dati al di fuori del tuo Paese).
+
+- **Cosa viene inviato:** quali schermate e schede apri e per quanto tempo, quali pulsanti e comandi usi (ad
+  esempio "Trova partita", "Conferma", "Abbina"), la modalità di gioco e gli ID dei campioni coinvolti, codici
+  di errore, conteggi e durate, insieme alla versione dell'app, al sistema operativo, al modello del
+  dispositivo, alla lingua, al Paese approssimativo (ricavato da Google dall'indirizzo IP, che Google non
+  conserva) e a un ID di istanza dell'app casuale che non è collegato a te né al tuo account Riot.
+- **Cosa non viene mai inviato:** Riot ID, nomi dei giocatori o degli amici, testo della chat, ID degli account,
+  nome o indirizzo del computer, la tua chiave di accesso, password o indirizzi e-mail. L'ID pubblicitario non
+  viene raccolto e i dati non vengono usati per pubblicità, tracciamento tra app o profilazione.
+- **Finalità e base giuridica:** migliorare l'app, il che costituisce il legittimo interesse dello sviluppatore
+  (GDPR dell'UE, KVKK turca).
+- **Per quanto tempo:** Google conserva i dati degli eventi per 2 mesi.
+- **Come disattivarle:** nell'app per telefono in **Profilo → Diagnostica → Condividi statistiche di utilizzo**.
+  Disattivandolo, l'invio si interrompe subito. In modalità demo viene registrato solo l'avvio e la fine della
+  modalità.
 
 ## Autorizzazioni
 
@@ -93,15 +137,17 @@ partita o del tuo turno; si collega solo al tuo computer.
 
 ## Terze parti
 
-League Remote non include SDK di terze parti per analisi, pubblicità o tracciamento. League Remote comunica
-solo con il client di League sul tuo computer, la Live Client Data API locale del gioco, GitHub e
-CommunityDragon (vedi "Connessioni Internet" sopra) e, solo se attivi le notifiche su iPhone, con il relay push di
-League Remote (ospitato su Cloudflare Workers) e Apple APNs. Il tuo utilizzo di League of Legends è regolato dai termini
-e dall'informativa sulla privacy di Riot Games.
+League Remote non include SDK per pubblicità o tracciamento tra app. L'app per telefono include Google Analytics
+for Firebase per le statistiche di utilizzo anonime (vedi "Statistiche di utilizzo" sopra). Oltre che con il
+client di League sul tuo computer e con la Live Client Data API locale del gioco, comunica con GitHub e
+CommunityDragon (vedi "Connessioni Internet" sopra), con il server dei rapporti dello sviluppatore (ospitato su
+Cloudflare), con Google Analytics for Firebase e, se attivi le notifiche su iPhone, con il relay push di League
+Remote (ospitato su Cloudflare Workers) e Apple APNs. Il tuo utilizzo di League of Legends è regolato dai
+termini e dall'informativa sulla privacy di Riot Games.
 
 ## Minori
 
-League Remote non raccoglie consapevolmente dati da nessuno, inclusi i minori.
+League Remote non è rivolto ai minori e non raccoglie consapevolmente dati personali da loro.
 
 ## Modifiche
 
