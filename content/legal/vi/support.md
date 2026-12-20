@@ -3,7 +3,7 @@
 ## Bắt đầu
 
 1. Tải League Remote cho **Windows** hoặc **macOS** rồi mở ứng dụng.
-   - **Windows:** giải nén tệp zip và chạy `Kumanda.exe`. Nếu bạn thấy "Windows đã bảo vệ PC của bạn", chọn **Thông tin thêm → Vẫn chạy**. Nếu tường lửa hỏi, chọn **Cho phép truy nhập** cho **Mạng riêng**.
+   - **Windows:** chạy `Kumanda-windows-setup.exe`. Tệp này cài đặt League Remote và mở ứng dụng. Nếu bạn thấy "Windows đã bảo vệ PC của bạn", chọn **Thông tin thêm → Vẫn chạy**. Nếu tường lửa hỏi, chọn **Cho phép truy nhập** cho **Mạng riêng**.
    - **Mac:** giải nén, di chuyển `Kumanda.app` vào thư mục Ứng dụng và trong lần mở đầu tiên, nhấp chuột phải vào ứng dụng rồi chọn **Mở**.
 2. Mở client Liên Minh Huyền Thoại và đăng nhập.
 3. Đảm bảo điện thoại và máy tính của bạn dùng **cùng một mạng Wi-Fi**.

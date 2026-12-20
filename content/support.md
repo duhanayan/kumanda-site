@@ -5,7 +5,7 @@ A Turkish version is provided at the end: [Türkçe](#destek).
 ## Getting started
 
 1. Download League Remote for **Windows** or **macOS** and open it.
-   - **Windows:** extract the zip and run `Kumanda.exe`. If you see "Windows protected your PC", choose **More info → Run anyway**. If the firewall asks, choose **Allow access** for **Private networks**.
+   - **Windows:** run `Kumanda-windows-setup.exe`. It installs League Remote for your user and opens it. If you see "Windows protected your PC", choose **More info → Run anyway**. If the firewall asks, choose **Allow access** for **Private networks**.
    - **Mac:** unzip, move `Kumanda.app` to Applications and, on first launch, right-click it and choose **Open**.
 2. Open the League of Legends client and sign in.
 3. Make sure your phone and computer are on the **same Wi-Fi**.
@@ -29,7 +29,7 @@ Report a problem or ask a question by opening an issue on [GitHub](https://githu
 ### Başlarken
 
 1. League Remote'u **Windows** ya da **macOS** için indir ve aç.
-   - **Windows:** zip dosyasını aç ve `Kumanda.exe`'yi çalıştır. "Windows bilgisayarınızı korudu" uyarısı çıkarsa **Ek bilgi → Yine de çalıştır**'ı seç. Güvenlik duvarı sorarsa **Özel ağlar** için **Erişime izin ver**'i seç.
+   - **Windows:** `Kumanda-windows-setup.exe` dosyasını çalıştır. League Remote'u kurar ve açar. "Windows bilgisayarınızı korudu" uyarısı çıkarsa **Ek bilgi → Yine de çalıştır**'ı seç. Güvenlik duvarı sorarsa **Özel ağlar** için **Erişime izin ver**'i seç.
    - **Mac:** zip'i aç, `Kumanda.app`'i Uygulamalar klasörüne taşı ve ilk açılışta sağ tıklayıp **Aç**'ı seç.
 2. League of Legends istemcisini aç ve giriş yap.
 3. Telefonun ve bilgisayarın **aynı Wi-Fi** ağında olduğundan emin ol.

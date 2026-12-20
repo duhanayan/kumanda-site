@@ -20,8 +20,9 @@ ROOT = Path(__file__).resolve().parent
 SITE_URL = "https://leagueremote.com"
 
 RELEASES = "https://github.com/duhanayan/kumanda-server/releases/latest/download"
-# Asset names stay "Kumanda-*.zip": the released desktop updater (kumanda_update.ASSETS) looks for them.
-WINDOWS_URL = f"{RELEASES}/Kumanda-windows.zip"
+# Asset names stay "Kumanda-*": the released desktop updater (kumanda_update.ASSETS) looks for the zips.
+# Windows visitors get the installer; the zip stays for the updater.
+WINDOWS_URL = f"{RELEASES}/Kumanda-windows-setup.exe"
 MAC_URL = f"{RELEASES}/Kumanda-macos.zip"
 # Store listings: set to the store URL once the app is live; None shows a "coming soon" button.
 APP_STORE_URL = "https://apps.apple.com/app/id6844142869"

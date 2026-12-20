@@ -3,7 +3,7 @@
 ## Primeros pasos
 
 1. Descarga League Remote para **Windows** o **macOS** y ábrelo.
-   - **Windows:** extrae el zip y ejecuta `Kumanda.exe`. Si ves "Windows protegió su PC", elige **Más información → Ejecutar de todas formas**. Si el firewall te pregunta, elige **Permitir acceso** para **Redes privadas**.
+   - **Windows:** ejecuta `Kumanda-windows-setup.exe`. Instala League Remote y lo abre. Si ves "Windows protegió su PC", elige **Más información → Ejecutar de todas formas**. Si el firewall te pregunta, elige **Permitir acceso** para **Redes privadas**.
    - **Mac:** descomprímelo, mueve `Kumanda.app` a Aplicaciones y, la primera vez que lo abras, haz clic derecho sobre él y elige **Abrir**.
 2. Abre el cliente de League of Legends e inicia sesión.
 3. Asegúrate de que tu celular y tu computadora estén en la **misma red Wi-Fi**.
