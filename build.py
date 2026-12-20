@@ -124,9 +124,16 @@ def head(t, title, desc, pre, lang_alts="", html_attrs=""):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{SITE_URL}/img/og-icon.png">
-<link rel="icon" href="{pre}img/favicon-32.png" sizes="32x32">
+<meta property="og:site_name" content="League Remote">
+<meta property="og:image" content="{SITE_URL}/img/og-banner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="{pre}img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="{pre}img/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="{pre}img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="{pre}fonts/Marcellus.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{pre}style.css">
 {PLATFORM_JS}
@@ -295,6 +302,24 @@ def scene(name, L, label_key):
             f'data-turn="{esc(L["tag_turn"])}" data-selected="{esc(L["tag_selected"])}"></div>')
 
 
+def structured_data(t, L):
+    """schema.org data for search engines: the site name shown above the result, the logo and the app."""
+    url = f"{SITE_URL}/{t['path'] + '/' if t['path'] else ''}"
+    data = [
+        {"@context": "https://schema.org", "@type": "WebSite", "name": "League Remote",
+         "alternateName": ["LeagueRemote", "leagueremote.com"], "url": f"{SITE_URL}/"},
+        {"@context": "https://schema.org", "@type": "Organization", "name": "League Remote",
+         "url": f"{SITE_URL}/", "logo": f"{SITE_URL}/img/og-icon.png"},
+        {"@context": "https://schema.org", "@type": "MobileApplication", "name": "League Remote",
+         "operatingSystem": "iOS", "applicationCategory": "GameApplication", "inLanguage": t["code"],
+         "url": url, "description": L["meta_desc"], "image": f"{SITE_URL}/img/og-icon.png",
+         "installUrl": "https://apps.apple.com/app/id6844142869",
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+    ]
+    body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{body}</script>\n'
+
+
 def landing(t):
     pre = prefix_for(t["path"])
     L = landing_copy(t)
@@ -334,7 +359,7 @@ def landing(t):
     checks = "".join(f'<div><b>{esc(L[f"c{i}_t"])}</b><small>{esc(L[f"c{i}_p"])}</small></div>' for i in (1, 2, 3, 4))
     faq = "".join(f'<details{" open" if i == 1 else ""}><summary>{esc(L[f"q{i}"])}</summary><p>{esc(L[f"a{i}"])}</p></details>'
                   for i in range(1, 6))
-    return f"""{head(t, L['meta_title'], L['meta_desc'], pre, canonical + alternates(), f' data-img="{pre}img/"')}
+    return f"""{head(t, L['meta_title'], L['meta_desc'], pre, canonical + alternates() + structured_data(t, L), f' data-img="{pre}img/"')}
 <body>
 {header(t, pre, "", L)}
 <main>
