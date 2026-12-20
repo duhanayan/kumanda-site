@@ -3,7 +3,7 @@
 ## Első lépések
 
 1. Töltsd le a League Remote-ot **Windowsra** vagy **macOS-re**, és nyisd meg.
-   - **Windows:** csomagold ki a zipet, és futtasd a `Kumanda.exe` fájlt. Ha „A Windows megvédte a számítógépet” üzenetet látod, válaszd a **További információ → Run anyway** (Futtatás mindenképp) lehetőséget. Ha a tűzfal rákérdez, válaszd a **Hozzáférés engedélyezése** lehetőséget a **Magánhálózatok** számára.
+   - **Windows:** futtasd a `Kumanda-windows-setup.exe` fájlt. Telepíti és megnyitja a League Remote-ot. Ha „A Windows megvédte a számítógépet” üzenetet látod, válaszd a **További információ → Run anyway** (Futtatás mindenképp) lehetőséget. Ha a tűzfal rákérdez, válaszd a **Hozzáférés engedélyezése** lehetőséget a **Magánhálózatok** számára.
    - **Mac:** csomagold ki, helyezd át a `Kumanda.app` fájlt az Alkalmazások mappába, majd az első indításkor kattints rá jobb gombbal, és válaszd a **Megnyitás** lehetőséget.
 2. Nyisd meg a League of Legends klienst, és jelentkezz be.
 3. Győződj meg róla, hogy a telefonod és a számítógéped **ugyanazon a Wi-Fin** van.
