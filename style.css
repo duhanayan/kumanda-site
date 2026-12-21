@@ -231,7 +231,10 @@ section{position:relative}
 .doc .en-only{padding:12px 16px;border:1px solid var(--edge);background:var(--panel);color:var(--muted);font-size:14px}
 .pair{display:flex;flex-direction:column;justify-content:center;gap:28px;max-width:600px;flex:1 0 auto}
 .pair .lead{margin:0;font-size:19px;color:var(--text2)}
+.pair .dl{display:flex;flex-direction:column;gap:12px}
 .pair .row{display:flex;flex-wrap:wrap;gap:12px}
+.pair .row .btn{flex:1 1 0;min-width:0;padding:0 16px}
+.pair .row.one .btn{white-space:normal;text-align:center;height:auto;min-height:54px;padding:12px 16px;line-height:1.35}
 .pair a.btn,.pair span.btn{text-decoration:none}
 .doc a.btn-gold{color:var(--ink)}.doc a.btn-ghost{color:var(--text)}
 .pair .btn-ghost[aria-disabled=true]{opacity:.45;cursor:not-allowed}
