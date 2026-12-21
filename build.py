@@ -308,7 +308,7 @@ def structured_data(t, L):
     url = f"{SITE_URL}/{t['path'] + '/' if t['path'] else ''}"
     data = [
         {"@context": "https://schema.org", "@type": "WebSite", "name": "League Remote",
-         "alternateName": ["LeagueRemote", "leagueremote.com"], "url": f"{SITE_URL}/"},
+         "alternateName": ["LeagueRemote"], "url": f"{SITE_URL}/"},
         {"@context": "https://schema.org", "@type": "Organization", "name": "League Remote",
          "url": f"{SITE_URL}/", "logo": f"{SITE_URL}/img/og-icon.png"},
         {"@context": "https://schema.org", "@type": "MobileApplication", "name": "League Remote",
@@ -570,6 +570,8 @@ var open=document.getElementById('open');
 if(!/(^|&)key=/.test(q)){open.hidden=true;return}
 open.href='kumanda://pair?'+q;
 var ua=navigator.userAgent||'';
+// iPhone: the app would have opened this link (Universal Link), so it is not installed: straight to the App Store.
+if(/iPhone|iPod/i.test(ua)){location.replace(%(appstore)s);return}
 var app=document.querySelector('[data-store=app]'),play=document.querySelector('[data-store=play]');
 if(/Android/i.test(ua)){play.parentNode.insertBefore(play,app);
 location.replace('intent://pair?'+q+'#Intent;scheme=kumanda;package=%(pkg)s;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname)+';end')}
@@ -585,7 +587,8 @@ def pair_page():
         texts[x["path"] or "en"] = {"code": x["code"], "dir": x.get("dir", "ltr"), "h": x["pair_h"], "p": x["pair_p"],
                                     "open": x["pair_open"], "soon": x["soon"]}
     import json
-    js = PAIR_JS % {"texts": json.dumps(texts, ensure_ascii=False), "pkg": ANDROID_PACKAGE}
+    js = PAIR_JS % {"texts": json.dumps(texts, ensure_ascii=False), "pkg": ANDROID_PACKAGE,
+                    "appstore": json.dumps(APP_STORE_URL)}
     app = store_button(APP_STORE_URL, ICON_APPLE, "App Store", t["soon"]).replace("btn-ghost", "btn-gold").replace('<a ', '<a data-store="app" ', 1).replace('<span ', '<span data-store="app" ', 1)
     play = store_button(PLAY_STORE_URL, ICON_PLAY, "Google Play", t["soon"]).replace('<a ', '<a data-store="play" ', 1).replace('<span ', '<span data-store="play" ', 1)
     page = f"""{head(t, "League Remote", t['pair_p'], "").replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)}

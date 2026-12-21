@@ -72,6 +72,8 @@ var open=document.getElementById('open');
 if(!/(^|&)key=/.test(q)){open.hidden=true;return}
 open.href='kumanda://pair?'+q;
 var ua=navigator.userAgent||'';
+// iPhone: the app would have opened this link (Universal Link), so it is not installed: straight to the App Store.
+if(/iPhone|iPod/i.test(ua)){location.replace("https://apps.apple.com/app/id6844142869");return}
 var app=document.querySelector('[data-store=app]'),play=document.querySelector('[data-store=play]');
 if(/Android/i.test(ua)){play.parentNode.insertBefore(play,app);
 location.replace('intent://pair?'+q+'#Intent;scheme=kumanda;package=com.duhanayan.kumanda;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname)+';end')}
