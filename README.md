@@ -20,7 +20,7 @@ Static site for League Remote (formerly Kumanda), the League of Legends phone re
 2. Run `python3 build.py` and commit the generated files.
 
 The product name is "League Remote" in every language, and from desktop 1.7.3 on in file names too
-(`League Remote.exe`, `League Remote.app`, `LeagueRemote-windows-setup.exe`). "Kumanda" stays only in technical
+(`League Remote.exe`, `League Remote.app`, `LeagueRemote-Setup.exe`). "Kumanda" stays only in technical
 names: `KUMANDA_*` variables, the `kumanda://` scheme, the bundle id and the `kumandaLang` storage key. Releases
 still carry `Kumanda-*.zip` for the updater of older desktops; the site never links them.
 

@@ -3,7 +3,7 @@
 ## 入门
 
 1. 下载适用于 **Windows** 或 **macOS** 的 League Remote 并打开。
-   - **Windows：** 运行 `LeagueRemote-windows-setup.exe`，它会安装并打开 League Remote。如果看到“Windows 已保护你的电脑”，请选择 **更多信息 → 仍要运行**。如果防火墙询问，请为 **专用网络** 选择 **允许访问**。
+   - **Windows：** 运行 `LeagueRemote-Setup.exe`，它会安装并打开 League Remote。如果看到“Windows 已保护你的电脑”，请选择 **更多信息 → 仍要运行**。如果防火墙询问，请为 **专用网络** 选择 **允许访问**。
    - **Mac：** 解压后将 `League Remote.app` 移到“应用程序”文件夹；首次启动时，右键点按它并选择 **打开**。
 2. 打开英雄联盟客户端并登录。
 3. 确保手机和电脑连接在**同一个 Wi-Fi** 上。

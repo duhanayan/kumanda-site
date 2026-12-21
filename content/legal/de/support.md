@@ -3,7 +3,7 @@
 ## Erste Schritte
 
 1. Lade League Remote für **Windows** oder **macOS** herunter und öffne es.
-   - **Windows:** Starte `LeagueRemote-windows-setup.exe`. Es installiert League Remote und öffnet es. Wenn „Der Computer wurde durch Windows geschützt“ erscheint, wähle **Weitere Informationen → Trotzdem ausführen**. Wenn die Firewall nachfragt, wähle **Zugriff zulassen** für **Private Netzwerke**.
+   - **Windows:** Starte `LeagueRemote-Setup.exe`. Es installiert League Remote und öffnet es. Wenn „Der Computer wurde durch Windows geschützt“ erscheint, wähle **Weitere Informationen → Trotzdem ausführen**. Wenn die Firewall nachfragt, wähle **Zugriff zulassen** für **Private Netzwerke**.
    - **Mac:** Entpacke die Datei, verschiebe `League Remote.app` in den Ordner „Programme“ und klicke beim ersten Start mit der rechten Maustaste darauf und wähle **Öffnen**.
 2. Öffne den League of Legends Client und melde dich an.
 3. Stelle sicher, dass dein Handy und dein Computer im **selben WLAN** sind.

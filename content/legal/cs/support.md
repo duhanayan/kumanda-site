@@ -3,7 +3,7 @@
 ## Začínáme
 
 1. Stáhni si aplikaci League Remote pro **Windows** nebo **macOS** a otevři ji.
-   - **Windows:** spusť `LeagueRemote-windows-setup.exe`. Nainstaluje League Remote a otevře ho. Pokud uvidíš „Systém Windows ochránil váš počítač“, zvol **Další informace → Přesto spustit**. Pokud se ozve brána firewall, zvol **Povolit přístup** pro **Privátní sítě**.
+   - **Windows:** spusť `LeagueRemote-Setup.exe`. Nainstaluje League Remote a otevře ho. Pokud uvidíš „Systém Windows ochránil váš počítač“, zvol **Další informace → Přesto spustit**. Pokud se ozve brána firewall, zvol **Povolit přístup** pro **Privátní sítě**.
    - **Mac:** rozbal archiv, přesuň `League Remote.app` do složky Aplikace a při prvním spuštění na ni klikni pravým tlačítkem a zvol **Otevřít**.
 2. Otevři klienta League of Legends a přihlas se.
 3. Ujisti se, že telefon a počítač jsou připojené ke **stejné Wi-Fi**.
