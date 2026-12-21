@@ -166,7 +166,7 @@ Dacă această politică se schimbă, versiunea actualizată va fi publicată la
 ## Contact
 
 Întrebări sau solicitări: deschide un issue la
-<https://github.com/duhanayan/kumanda-server/issues>. Versiunea actuală a acestei politici se află la
+<https://github.com/duhanayan/league-remote-desktop/issues>. Versiunea actuală a acestei politici se află la
 <https://leagueremote.com/privacy.html>.
 
 *League Remote nu este susținut de Riot Games și nu reflectă punctele de vedere sau opiniile Riot Games ori ale

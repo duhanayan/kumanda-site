@@ -19,15 +19,16 @@ ROOT = Path(__file__).resolve().parent
 # exists: canonical/hreflang tags need absolute URLs, so they are only written when this is set.
 SITE_URL = "https://leagueremote.com"
 
-RELEASES = "https://github.com/duhanayan/kumanda-server/releases/latest/download"
-# Asset names stay "Kumanda-*": the released desktop updater (kumanda_update.ASSETS) looks for the zips.
-# Windows visitors get the installer; the zip stays for the updater.
-WINDOWS_URL = f"{RELEASES}/Kumanda-windows-setup.exe"
-MAC_URL = f"{RELEASES}/Kumanda-macos.zip"
+RELEASES = "https://github.com/duhanayan/league-remote-desktop/releases/latest/download"
+# Desktop 1.7.3 and later: "LeagueRemote-*" files. Every release also carries the old "Kumanda-*" ones for the
+# updater of older desktops; the site links only the new names.
+# Windows visitors get the installer; the zip is for the updater.
+WINDOWS_URL = f"{RELEASES}/LeagueRemote-windows-setup.exe"
+MAC_URL = f"{RELEASES}/LeagueRemote-macos.zip"
 # Store listings: set to the store URL once the app is live; None shows a "coming soon" button.
 APP_STORE_URL = "https://apps.apple.com/app/id6844142869"
 PLAY_STORE_URL = None
-GITHUB_URL = "https://github.com/duhanayan/kumanda-server"
+GITHUB_URL = "https://github.com/duhanayan/league-remote-desktop"
 
 # Pairing link in the desktop app's QR code: https://kumanda.site/pair#v=1&hosts=...&key=... (older
 # desktops; kumanda.site redirects here, see redirect/) or https://leagueremote.com/pair#...
@@ -308,7 +309,7 @@ def structured_data(t, L):
     url = f"{SITE_URL}/{t['path'] + '/' if t['path'] else ''}"
     data = [
         {"@context": "https://schema.org", "@type": "WebSite", "name": "League Remote",
-         "alternateName": ["LeagueRemote", "leagueremote.com"], "url": f"{SITE_URL}/"},
+         "alternateName": ["LeagueRemote"], "url": f"{SITE_URL}/"},
         {"@context": "https://schema.org", "@type": "Organization", "name": "League Remote",
          "url": f"{SITE_URL}/", "logo": f"{SITE_URL}/img/og-icon.png"},
         {"@context": "https://schema.org", "@type": "MobileApplication", "name": "League Remote",
@@ -570,6 +571,8 @@ var open=document.getElementById('open');
 if(!/(^|&)key=/.test(q)){open.hidden=true;return}
 open.href='kumanda://pair?'+q;
 var ua=navigator.userAgent||'';
+// iPhone: the app would have opened this link (Universal Link), so it is not installed: straight to the App Store.
+if(/iPhone|iPod/i.test(ua)){location.replace(%(appstore)s);return}
 var app=document.querySelector('[data-store=app]'),play=document.querySelector('[data-store=play]');
 if(/Android/i.test(ua)){play.parentNode.insertBefore(play,app);
 location.replace('intent://pair?'+q+'#Intent;scheme=kumanda;package=%(pkg)s;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname)+';end')}
@@ -585,7 +588,8 @@ def pair_page():
         texts[x["path"] or "en"] = {"code": x["code"], "dir": x.get("dir", "ltr"), "h": x["pair_h"], "p": x["pair_p"],
                                     "open": x["pair_open"], "soon": x["soon"]}
     import json
-    js = PAIR_JS % {"texts": json.dumps(texts, ensure_ascii=False), "pkg": ANDROID_PACKAGE}
+    js = PAIR_JS % {"texts": json.dumps(texts, ensure_ascii=False), "pkg": ANDROID_PACKAGE,
+                    "appstore": json.dumps(APP_STORE_URL)}
     app = store_button(APP_STORE_URL, ICON_APPLE, "App Store", t["soon"]).replace("btn-ghost", "btn-gold").replace('<a ', '<a data-store="app" ', 1).replace('<span ', '<span data-store="app" ', 1)
     play = store_button(PLAY_STORE_URL, ICON_PLAY, "Google Play", t["soon"]).replace('<a ', '<a data-store="play" ', 1).replace('<span ', '<span data-store="play" ', 1)
     page = f"""{head(t, "League Remote", t['pair_p'], "").replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)}

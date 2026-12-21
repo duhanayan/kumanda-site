@@ -30,4 +30,4 @@
 
 ## التواصل
 
-للأسئلة: افتح مشكلة (issue) على <https://github.com/duhanayan/kumanda-server/issues>.
+للأسئلة: افتح مشكلة (issue) على <https://github.com/duhanayan/league-remote-desktop/issues>.

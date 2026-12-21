@@ -30,4 +30,4 @@ Ketentuan ini dapat diperbarui. Versi terkini selalu dipublikasikan di halaman i
 
 ## Kontak
 
-Pertanyaan: buka issue di <https://github.com/duhanayan/kumanda-server/issues>.
+Pertanyaan: buka issue di <https://github.com/duhanayan/league-remote-desktop/issues>.

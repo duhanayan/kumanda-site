@@ -146,7 +146,7 @@ League Remote غير موجَّه للأطفال ولا يجمع عن علم ب�
 ## التواصل
 
 للأسئلة أو الطلبات: افتح مشكلة (issue) على
-<https://github.com/duhanayan/kumanda-server/issues>. النسخة الحالية من هذه السياسة متاحة على
+<https://github.com/duhanayan/league-remote-desktop/issues>. النسخة الحالية من هذه السياسة متاحة على
 <https://leagueremote.com/privacy.html>.
 
 *League Remote غير معتمد من Riot Games ولا يعكس آراء أو وجهات نظر Riot Games أو

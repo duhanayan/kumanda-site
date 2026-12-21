@@ -159,7 +159,7 @@ veröffentlicht.
 ## Kontakt
 
 Fragen oder Anliegen: Erstelle ein Issue unter
-<https://github.com/duhanayan/kumanda-server/issues>. Die aktuelle Fassung dieser Erklärung findest du unter
+<https://github.com/duhanayan/league-remote-desktop/issues>. Die aktuelle Fassung dieser Erklärung findest du unter
 <https://leagueremote.com/privacy.html>.
 
 *League Remote wird nicht von Riot Games unterstützt und gibt nicht die Ansichten oder Meinungen von Riot Games oder

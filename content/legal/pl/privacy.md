@@ -165,7 +165,7 @@ w życie.
 ## Kontakt
 
 Pytania lub prośby: otwórz zgłoszenie (issue) pod adresem
-<https://github.com/duhanayan/kumanda-server/issues>. Aktualna wersja tej polityki znajduje się pod adresem
+<https://github.com/duhanayan/league-remote-desktop/issues>. Aktualna wersja tej polityki znajduje się pod adresem
 <https://leagueremote.com/privacy.html>.
 
 *Aplikacja League Remote nie jest wspierana przez Riot Games i nie odzwierciedla poglądów ani opinii Riot Games ani

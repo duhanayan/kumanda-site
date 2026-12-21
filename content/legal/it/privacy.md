@@ -157,7 +157,7 @@ in vigore.
 ## Contatti
 
 Domande o richieste: apri una issue su
-<https://github.com/duhanayan/kumanda-server/issues>. La versione attuale di questa informativa si trova su
+<https://github.com/duhanayan/league-remote-desktop/issues>. La versione attuale di questa informativa si trova su
 <https://leagueremote.com/privacy.html>.
 
 *League Remote non è approvato da Riot Games e non riflette le opinioni o i punti di vista di Riot Games o di

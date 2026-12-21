@@ -30,4 +30,4 @@ Các điều khoản này có thể được cập nhật. Phiên bản hiện h
 
 ## Liên hệ
 
-Câu hỏi: mở một issue tại <https://github.com/duhanayan/kumanda-server/issues>.
+Câu hỏi: mở một issue tại <https://github.com/duhanayan/league-remote-desktop/issues>.

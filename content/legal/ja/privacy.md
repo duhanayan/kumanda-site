@@ -134,7 +134,7 @@ League Remote は子どもを対象としたものではなく、子どもの個
 
 ## お問い合わせ
 
-ご質問やご要望は、<https://github.com/duhanayan/kumanda-server/issues> で issue を作成してください。
+ご質問やご要望は、<https://github.com/duhanayan/league-remote-desktop/issues> で issue を作成してください。
 このポリシーの最新版は <https://leagueremote.com/privacy.html> にあります。
 
 *League Remote は Riot Games の承認を受けたものではなく、Riot Games または Riot Games のプロパティの制作・管理に公式に関与する

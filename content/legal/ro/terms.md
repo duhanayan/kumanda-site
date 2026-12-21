@@ -30,4 +30,4 @@ Acești termeni pot fi actualizați. Versiunea actuală este publicată întotde
 
 ## Contact
 
-Întrebări: deschide un issue la <https://github.com/duhanayan/kumanda-server/issues>.
+Întrebări: deschide un issue la <https://github.com/duhanayan/league-remote-desktop/issues>.

@@ -30,4 +30,4 @@ Tyto podmínky mohou být aktualizovány. Aktuální verze je vždy zveřejněna
 
 ## Kontakt
 
-Dotazy: založ issue na <https://github.com/duhanayan/kumanda-server/issues>.
+Dotazy: založ issue na <https://github.com/duhanayan/league-remote-desktop/issues>.

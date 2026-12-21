@@ -171,7 +171,7 @@ dátummal.
 ## Kapcsolat
 
 Kérdések vagy kérések: nyiss egy issue-t itt:
-<https://github.com/duhanayan/kumanda-server/issues>. Ezen irányelvek aktuális változata itt található:
+<https://github.com/duhanayan/league-remote-desktop/issues>. Ezen irányelvek aktuális változata itt található:
 <https://leagueremote.com/privacy.html>.
 
 *A League Remote-ot a Riot Games nem támogatja, és nem tükrözi a Riot Games vagy a Riot Games tulajdonainak

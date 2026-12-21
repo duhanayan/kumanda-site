@@ -155,7 +155,7 @@ yang baru.
 ## Kontak
 
 Pertanyaan atau permintaan: buka issue di
-<https://github.com/duhanayan/kumanda-server/issues>. Versi terkini kebijakan ini tersedia di
+<https://github.com/duhanayan/league-remote-desktop/issues>. Versi terkini kebijakan ini tersedia di
 <https://leagueremote.com/privacy.html>.
 
 *League Remote tidak didukung oleh Riot Games dan tidak mencerminkan pandangan atau pendapat Riot Games atau

@@ -30,7 +30,7 @@ These terms may be updated. The current version is always published on this page
 
 ## Contact
 
-Questions: open an issue at <https://github.com/duhanayan/kumanda-server/issues>.
+Questions: open an issue at <https://github.com/duhanayan/league-remote-desktop/issues>.
 
 ---
 
@@ -62,4 +62,4 @@ Bu şartlar güncellenebilir. Güncel sürüm her zaman yürürlük tarihiyle bi
 
 ### İletişim
 
-Sorular için: <https://github.com/duhanayan/kumanda-server/issues> adresinde bir issue aç.
+Sorular için: <https://github.com/duhanayan/league-remote-desktop/issues> adresinde bir issue aç.

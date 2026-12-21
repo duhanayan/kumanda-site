@@ -162,7 +162,7 @@ d'entrée en vigueur.
 ## Contact
 
 Questions ou demandes : ouvrez une issue sur
-<https://github.com/duhanayan/kumanda-server/issues>. La version actuelle de cette politique se trouve à l'adresse
+<https://github.com/duhanayan/league-remote-desktop/issues>. La version actuelle de cette politique se trouve à l'adresse
 <https://leagueremote.com/privacy.html>.
 
 *League Remote n'est pas approuvé par Riot Games et ne reflète pas les points de vue ou opinions de Riot Games ou de

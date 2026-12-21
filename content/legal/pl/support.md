@@ -3,8 +3,8 @@
 ## Pierwsze kroki
 
 1. Pobierz League Remote na **Windows** lub **macOS** i uruchom.
-   - **Windows:** uruchom `Kumanda-windows-setup.exe`. Zainstaluje League Remote i go otworzy. Jeśli zobaczysz „System Windows ochronił ten komputer”, wybierz **Więcej informacji → Uruchom mimo to**. Jeśli zapora zapyta, wybierz **Zezwalaj na dostęp** dla **Sieci prywatne**.
-   - **Mac:** rozpakuj, przenieś `Kumanda.app` do folderu Aplikacje i przy pierwszym uruchomieniu kliknij go prawym przyciskiem myszy i wybierz **Otwórz**.
+   - **Windows:** uruchom `LeagueRemote-windows-setup.exe`. Zainstaluje League Remote i go otworzy. Jeśli zobaczysz „System Windows ochronił ten komputer”, wybierz **Więcej informacji → Uruchom mimo to**. Jeśli zapora zapyta, wybierz **Zezwalaj na dostęp** dla **Sieci prywatne**.
+   - **Mac:** rozpakuj, przenieś `League Remote.app` do folderu Aplikacje i przy pierwszym uruchomieniu kliknij go prawym przyciskiem myszy i wybierz **Otwórz**.
 2. Otwórz klienta League of Legends i zaloguj się.
 3. Upewnij się, że telefon i komputer są w **tej samej sieci Wi-Fi**.
 4. Otwórz aplikację na telefonie. Jeśli twój komputer pojawi się w sekcji **Znaleziono w tej sieci**, stuknij **Sparuj**. Jeśli na komputerze pojawi się prośba o połączenie, wybierz tam **Zezwól**. Możesz też stuknąć **Zeskanuj kod QR** i zeskanować kod QR w oknie League Remote na komputerze. Zeskanowany zwykłym aparatem telefonu ten sam kod QR otwiera aplikację, a jeśli nie jest jeszcze zainstalowana, App Store.
@@ -13,9 +13,9 @@
 
 - **Telefon nie znajduje komputera:** sprawdź, czy oba urządzenia są w tej samej sieci Wi-Fi. Sieci dla gości i niektóre routery blokują wzajemną widoczność urządzeń. W systemie Windows League Remote musi mieć zezwolenie w zaporze dla sieci prywatnych.
 - **Zmienił się adres:** jeśli przełączasz się między Wi-Fi a kablem, aplikacja sama próbuje innych adresów z kodu QR. Jeśli nadal nie może się połączyć, zeskanuj kod QR ponownie.
-- **League Remote nie uruchamia się w systemie Windows:** dołącz do zgłoszenia plik `%APPDATA%\Kumanda\crash.log`.
+- **League Remote nie uruchamia się w systemie Windows:** dołącz do zgłoszenia plik `%APPDATA%\League Remote\crash.log`.
 - **Wygenerowano nowy kod parowania:** starsze kody od razu przestają działać; zeskanuj nowy kod QR.
 
 ## Kontakt
 
-Zgłoś problem lub zadaj pytanie, otwierając zgłoszenie (issue) na [GitHubie](https://github.com/duhanayan/kumanda-server/issues). Podaj system operacyjny, wersję League Remote widoczną na dole okna i opisz, co robiłeś lub robiłaś w tym momencie.
+Zgłoś problem lub zadaj pytanie, otwierając zgłoszenie (issue) na [GitHubie](https://github.com/duhanayan/league-remote-desktop/issues). Podaj system operacyjny, wersję League Remote widoczną na dole okna i opisz, co robiłeś lub robiłaś w tym momencie.
