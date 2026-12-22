@@ -30,4 +30,4 @@ League Remote 處理資料的方式詳見[隱私權政策](privacy.html)。
 
 ## 聯絡方式
 
-如有問題，請在 <https://github.com/duhanayan/kumanda-server/issues> 建立 issue。
+如有問題，請在 <https://github.com/duhanayan/league-remote-desktop/issues> 建立 issue。

@@ -30,4 +30,4 @@ Questi termini possono essere aggiornati. La versione attuale è sempre pubblica
 
 ## Contatti
 
-Domande: apri una issue su <https://github.com/duhanayan/kumanda-server/issues>.
+Domande: apri una issue su <https://github.com/duhanayan/league-remote-desktop/issues>.

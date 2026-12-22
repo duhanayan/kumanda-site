@@ -30,4 +30,4 @@ League Remote ให้บริการ "ตามสภาพ" โดยไ�
 
 ## ติดต่อ
 
-คำถาม: เปิด issue ที่ <https://github.com/duhanayan/kumanda-server/issues>
+คำถาม: เปิด issue ที่ <https://github.com/duhanayan/league-remote-desktop/issues>

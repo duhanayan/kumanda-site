@@ -30,4 +30,4 @@ Estos términos pueden actualizarse. La versión vigente siempre se publica en e
 
 ## Contacto
 
-Preguntas: abre un issue en <https://github.com/duhanayan/kumanda-server/issues>.
+Preguntas: abre un issue en <https://github.com/duhanayan/league-remote-desktop/issues>.

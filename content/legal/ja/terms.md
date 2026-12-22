@@ -30,4 +30,4 @@ League Remote によるデータの取り扱いについては、[プライバ�
 
 ## お問い合わせ
 
-ご質問は、<https://github.com/duhanayan/kumanda-server/issues> で issue を作成してください。
+ご質問は、<https://github.com/duhanayan/league-remote-desktop/issues> で issue を作成してください。

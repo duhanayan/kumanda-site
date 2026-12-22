@@ -130,7 +130,7 @@ League Remote는 아동을 대상으로 하지 않으며, 아동의 개인 데�
 
 ## 문의
 
-질문이나 요청은 <https://github.com/duhanayan/kumanda-server/issues>에서 이슈를 열어 주세요.
+질문이나 요청은 <https://github.com/duhanayan/league-remote-desktop/issues>에서 이슈를 열어 주세요.
 이 방침의 최신 버전은 <https://leagueremote.com/privacy.html>에서 확인할 수 있습니다.
 
 *League Remote는 Riot Games의 보증을 받지 않았으며, Riot Games 또는 Riot Games 자산의 제작이나 관리에 공식적으로 관여하는

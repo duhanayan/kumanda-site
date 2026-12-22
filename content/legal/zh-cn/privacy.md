@@ -119,7 +119,7 @@ League Remote 并非面向儿童，也不会故意收集儿童的个人数据。
 
 ## 联系方式
 
-如有问题或请求，请在 <https://github.com/duhanayan/kumanda-server/issues> 提交 issue。本政策的最新版本位于
+如有问题或请求，请在 <https://github.com/duhanayan/league-remote-desktop/issues> 提交 issue。本政策的最新版本位于
 <https://leagueremote.com/privacy.html>。
 
 *League Remote 未获 Riot Games 认可，不代表 Riot Games 或任何正式参与制作或管理 Riot Games 资产的人士的观点或意见。

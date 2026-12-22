@@ -19,15 +19,16 @@ ROOT = Path(__file__).resolve().parent
 # exists: canonical/hreflang tags need absolute URLs, so they are only written when this is set.
 SITE_URL = "https://leagueremote.com"
 
-RELEASES = "https://github.com/duhanayan/kumanda-server/releases/latest/download"
-# Asset names stay "Kumanda-*": the released desktop updater (kumanda_update.ASSETS) looks for the zips.
-# Windows visitors get the installer; the zip stays for the updater.
-WINDOWS_URL = f"{RELEASES}/Kumanda-windows-setup.exe"
-MAC_URL = f"{RELEASES}/Kumanda-macos.zip"
+RELEASES = "https://github.com/duhanayan/league-remote-desktop/releases/latest/download"
+# Desktop 1.7.3 and later: "LeagueRemote-*" files. Every release also carries the old "Kumanda-*" ones for the
+# updater of older desktops; the site links only the new names.
+# Windows visitors get the installer; the zip is for the updater.
+WINDOWS_URL = f"{RELEASES}/LeagueRemote-Setup.exe"
+MAC_URL = f"{RELEASES}/LeagueRemote-macos.zip"
 # Store listings: set to the store URL once the app is live; None shows a "coming soon" button.
 APP_STORE_URL = "https://apps.apple.com/app/id6844142869"
 PLAY_STORE_URL = None
-GITHUB_URL = "https://github.com/duhanayan/kumanda-server"
+GITHUB_URL = "https://github.com/duhanayan/league-remote-desktop"
 
 # Pairing link in the desktop app's QR code: https://kumanda.site/pair#v=1&hosts=...&key=... (older
 # desktops; kumanda.site redirects here, see redirect/) or https://leagueremote.com/pair#...

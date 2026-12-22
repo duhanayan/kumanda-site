@@ -30,4 +30,4 @@ League Remote가 데이터를 처리하는 방법은 [개인정보 처리방침]
 
 ## 문의
 
-질문은 <https://github.com/duhanayan/kumanda-server/issues>에서 이슈를 열어 주세요.
+질문은 <https://github.com/duhanayan/league-remote-desktop/issues>에서 이슈를 열어 주세요.

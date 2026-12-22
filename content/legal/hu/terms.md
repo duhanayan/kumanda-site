@@ -30,4 +30,4 @@ Ezek a feltételek frissülhetnek. Az aktuális változat mindig ezen az oldalon
 
 ## Kapcsolat
 
-Kérdések: nyiss egy issue-t itt: <https://github.com/duhanayan/kumanda-server/issues>.
+Kérdések: nyiss egy issue-t itt: <https://github.com/duhanayan/league-remote-desktop/issues>.

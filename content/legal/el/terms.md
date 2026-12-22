@@ -30,4 +30,4 @@
 
 ## Επικοινωνία
 
-Ερωτήσεις: άνοιξε ένα issue στο <https://github.com/duhanayan/kumanda-server/issues>.
+Ερωτήσεις: άνοιξε ένα issue στο <https://github.com/duhanayan/league-remote-desktop/issues>.

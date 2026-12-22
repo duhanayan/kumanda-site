@@ -160,7 +160,7 @@ Pokud se tyto zásady změní, aktualizovaná verze bude zveřejněna na této a
 ## Kontakt
 
 Dotazy nebo žádosti: založ issue na
-<https://github.com/duhanayan/kumanda-server/issues>. Aktuální verze těchto zásad je na
+<https://github.com/duhanayan/league-remote-desktop/issues>. Aktuální verze těchto zásad je na
 <https://leagueremote.com/privacy.html>.
 
 *Aplikace League Remote není podporována společností Riot Games a nevyjadřuje názory ani stanoviska společnosti Riot Games ani

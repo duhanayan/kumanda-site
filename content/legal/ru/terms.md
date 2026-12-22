@@ -30,4 +30,4 @@ League Remote предоставляется «как есть», без как�
 
 ## Контакты
 
-Вопросы: создай issue на <https://github.com/duhanayan/kumanda-server/issues>.
+Вопросы: создай issue на <https://github.com/duhanayan/league-remote-desktop/issues>.

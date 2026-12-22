@@ -19,15 +19,15 @@ Static site for League Remote (formerly Kumanda), the League of Legends phone re
    `content/*.md` and `content/legal/` (legal pages). A change to a legal page goes into every language.
 2. Run `python3 build.py` and commit the generated files.
 
-The product name is "League Remote" in every language. "Kumanda" stays only in technical names: the
-desktop's file names (`Kumanda.exe`, `Kumanda.app`, `%APPDATA%\Kumanda`, `KUMANDA_*` variables), the release
-asset names `Kumanda-windows.zip` / `Kumanda-macos.zip` (the released desktop updater looks for them), the
-`kumanda://` scheme, the bundle id, repo names and the `kumandaLang` storage key.
+The product name is "League Remote" in every language, and from desktop 1.7.3 on in file names too
+(`League Remote.exe`, `League Remote.app`, `LeagueRemote-Setup.exe`). "Kumanda" stays only in technical
+names: `KUMANDA_*` variables, the `kumanda://` scheme, the bundle id and the `kumandaLang` storage key. Releases
+still carry `Kumanda-*.zip` for the updater of older desktops; the site never links them.
 
 `build.py` also holds the download links, the store links (`None` shows "coming soon") and
 `SITE_URL`, which turns on canonical and hreflang tags once the domain is set.
 
-`content/privacy.md` is a copy of `docs/PRIVACY.md` from kumanda-server; keep them in sync.
+`content/privacy.md` is a copy of `docs/PRIVACY.md` from league-remote-desktop; keep them in sync.
 
 ## Domains
 

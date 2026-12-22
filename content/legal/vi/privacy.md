@@ -154,7 +154,7 @@ mới.
 ## Liên hệ
 
 Câu hỏi hoặc yêu cầu: mở một issue tại
-<https://github.com/duhanayan/kumanda-server/issues>. Phiên bản hiện hành của chính sách này có tại
+<https://github.com/duhanayan/league-remote-desktop/issues>. Phiên bản hiện hành của chính sách này có tại
 <https://leagueremote.com/privacy.html>.
 
 *League Remote không được Riot Games xác nhận và không phản ánh quan điểm hay ý kiến của Riot Games hoặc

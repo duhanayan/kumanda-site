@@ -155,7 +155,7 @@ League Remote ไม่ได้มุ่งเป้าไปที่เด็
 ## ติดต่อ
 
 คำถามหรือคำขอ: เปิด issue ที่
-<https://github.com/duhanayan/kumanda-server/issues> นโยบายฉบับปัจจุบันอยู่ที่
+<https://github.com/duhanayan/league-remote-desktop/issues> นโยบายฉบับปัจจุบันอยู่ที่
 <https://leagueremote.com/privacy.html>
 
 *League Remote ไม่ได้รับการรับรองจาก Riot Games และไม่ได้สะท้อนมุมมองหรือความคิดเห็นของ Riot Games หรือ

@@ -161,7 +161,7 @@ Cloudflare Workers) και το Apple APNs. Η χρήση του League of Legen
 ## Επικοινωνία
 
 Ερωτήσεις ή αιτήματα: άνοιξε ένα issue στο
-<https://github.com/duhanayan/kumanda-server/issues>. Η τρέχουσα έκδοση αυτής της πολιτικής βρίσκεται στο
+<https://github.com/duhanayan/league-remote-desktop/issues>. Η τρέχουσα έκδοση αυτής της πολιτικής βρίσκεται στο
 <https://leagueremote.com/privacy.html>.
 
 *Το League Remote δεν υποστηρίζεται από τη Riot Games και δεν αντικατοπτρίζει τις απόψεις ή τις γνώμες της Riot Games ή
