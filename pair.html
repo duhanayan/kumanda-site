@@ -76,7 +76,7 @@ var ua=navigator.userAgent||'';
 if(/iPhone|iPod/i.test(ua)){location.replace("https://apps.apple.com/app/id6844142869");return}
 var app=document.querySelector('[data-store=app]'),play=document.querySelector('[data-store=play]');
 if(/Android/i.test(ua)){play.parentNode.insertBefore(play,app);
-location.replace('intent://pair?'+q+'#Intent;scheme=kumanda;package=com.duhanayan.kumanda;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname)+';end')}
+location.replace('intent://pair?'+q+'#Intent;scheme=kumanda;package=com.duhanayan.leagueremote;S.browser_fallback_url='+encodeURIComponent(location.origin+location.pathname)+';end')}
 })();
 </script>
 </body>

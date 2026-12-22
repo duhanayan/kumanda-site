@@ -34,7 +34,7 @@ GITHUB_URL = "https://github.com/duhanayan/kumanda-server"
 # With the app installed, iOS (Universal Link) and Android (App Link) open it directly; otherwise
 # /pair.html loads and offers the stores. The details sit after "#", so they never reach the server.
 APPLE_APP_ID = "Q6W9UH774Z.com.duhanayan.kumanda"
-ANDROID_PACKAGE = "com.duhanayan.kumanda"
+ANDROID_PACKAGE = "com.duhanayan.leagueremote"
 # SHA-256 fingerprints ("AB:CD:...", 32 bytes) of the certificates the installed Android app is signed with:
 # Play Console → Test and release → App integrity → App signing → "App signing key certificate" (the key Google
 # signs store installs with) and "Upload key certificate" (for builds sideloaded from the upload key).

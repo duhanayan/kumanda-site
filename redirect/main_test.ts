@@ -37,6 +37,6 @@ Deno.test("the App Link file is served when it has statements, never redirected"
   assertEquals(r.status, 200);
   assertEquals(r.headers.get("content-type"), "application/json");
   const body = await r.json();
-  assertEquals(body[0].target.package_name, "com.duhanayan.kumanda");
+  assertEquals(body[0].target.package_name, "com.duhanayan.leagueremote");
   assertEquals(body[0].relation, ["delegate_permission/common.handle_all_urls"]);
 });
