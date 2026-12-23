@@ -127,7 +127,7 @@ def head(t, title, desc, pre, lang_alts="", html_attrs=""):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="League Remote">
-<meta property="og:image" content="{SITE_URL}/img/og-banner.png">
+<meta property="og:image" content="{SITE_URL}/img/og-banner.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
