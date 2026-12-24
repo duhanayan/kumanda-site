@@ -36,8 +36,9 @@ Worker (`redirect/`) that sends every page to the same path on leagueremote.com 
 `/.well-known/apple-app-site-association` itself: Apple fetches that file without following redirects,
 and phone app 1.6.0 and desktop QR codes from 1.6.4 and earlier only know kumanda.site. `build.py`
 writes the same file to `redirect/aasa.json`. Android's App Link file works the same way:
-`/.well-known/assetlinks.json` is written from `ANDROID_CERT_SHA256` in `build.py` (empty until the app is on
-Google Play, then no file is published) and copied to `redirect/assetlinks.json` for kumanda.site.
+`/.well-known/assetlinks.json` is written from `ANDROID_CERT_SHA256` in `build.py` (the Play app signing
+certificate; with an empty list no file is published) and copied to `redirect/assetlinks.json` for
+kumanda.site, so redeploy the Worker whenever the list changes.
 
 Deploy the redirect from `redirect/` with `npx wrangler deploy` after deleting the GitHub Pages
 records of kumanda.site and www.kumanda.site in Cloudflare (the Worker custom domains replace them).
