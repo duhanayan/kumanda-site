@@ -2,14 +2,14 @@
 
 **League Remote**：英雄联盟手机遥控器（桌面应用和 iOS/Android 应用）
 
-生效日期：**2026-12-19**
+生效日期：**2026-12-24**
 
 *本文为译文。如与[英文版](../privacy.html)有出入，以英文版为准。*
 
 ## 摘要
 
 League Remote 不出售也不共享个人数据。没有账户，也没有广告。
-你的游戏数据只在本地网络中你的手机和你自己的电脑之间传输。可选的 iPhone 通知会经过一个不存储任何内容的小型中继
+你的游戏数据只在本地网络中你的手机和你自己的电脑之间传输。可选的通知会经过一个不存储任何内容的小型中继
 （见下文“推送通知”）；应用会发送诊断报告，手机应用还会通过 Google Analytics for Firebase 发送匿名使用统计。
 两者都不包含 Riot ID、聊天、好友或其他个人信息，并且都可以随时关闭（见下文“诊断报告”和“使用统计”）。
 
@@ -17,13 +17,13 @@ League Remote 不出售也不共享个人数据。没有账户，也没有广告
 
 - **桌面应用**运行在你自己的电脑上。它与同一台电脑上运行的英雄联盟客户端通信（通过客户端在 `127.0.0.1` 上的本地 API），
   并在你的本地网络中提供 League Remote 界面。
-- **手机应用**通过你的本地网络（Wi-Fi）直接连接到该桌面应用。除可选的 iPhone 通知外，
+- **手机应用**通过你的本地网络（Wi-Fi）直接连接到该桌面应用。除可选的通知外，
   任何数据都不会经过开发者运营的服务器（见下文“推送通知”）。
 
 ## 我们收集的数据
 
 **只有诊断报告和匿名使用统计。** 开发者不收集姓名、Riot ID、对局历史、好友或聊天内容。两者的说明见下文“诊断报告”和“使用统计”。
-下文所述的通知中继只会把消息转交给 Apple，不保留任何内容。
+下文所述的通知中继只会把消息转交给 Apple 或 Google，不保留任何内容。
 
 ## 在你自己的设备上处理的数据
 
@@ -84,29 +84,27 @@ League Remote 不出售也不共享个人数据。没有账户，也没有广告
 - **本地网络：** 用于在你自己的网络中查找并连接 League Remote 桌面应用。
 - **通知（可选）：** 用于在找到对局或轮到你选择或禁用英雄时提醒你。你可以随时拒绝或撤销此权限。
 
-## 推送通知（可选，iPhone）
+## 推送通知（可选）
 
-如果你在 iPhone 上开启通知，应用会将 Apple 推送令牌注册到**你自己的**桌面应用。这些令牌只保存在你的电脑上
+如果你开启通知，应用会将其推送令牌（在 iPhone 上由 Apple 签发，在 Android 上由 Google 的 Firebase Cloud Messaging 签发）注册到**你自己的**桌面应用。这些令牌只保存在你的电脑上
 （League Remote 数据文件夹中）。当找到对局、轮到你，或锁屏上的实时活动发生变化时，你的电脑会向 League Remote 推送中继
-（`push.leagueremote.com`）发送一个简短的请求，由中继转发给 Apple Push Notification service（APNs）。Apple 要求发送密钥
+（`push.leagueremote.com`）发送一个简短的请求，由中继针对 iPhone 转发给 Apple Push Notification service（APNs），针对 Android 手机转发给 Firebase Cloud Messaging（FCM）。发送密钥必须
 由开发者保管，这就是中继存在的原因。
 
 每个中继请求只包含：推送令牌、事件（例如“找到对局”或“轮到你了”）、队列名称、你所选英雄的名称、当前阶段及其计时器，
 以及你电脑的本地网络地址（以便点按通知时打开正确的电脑）。请求中不包含你的 Riot ID、召唤师名、聊天、好友或对局历史。
 通知文本是应用内置的固定语句。
 
-中继是无状态的：它不存储也不记录请求，把通知交给 Apple 后不保留任何内容。中继运行在 Cloudflare Workers 上，该平台可能会根据
-其自身的隐私政策保留标准技术日志（例如 IP 地址）。如果你在电脑上配置了自己的 APNs 密钥，通知会直接从你的电脑发送到 Apple，
+中继是无状态的：它不存储也不记录请求，把通知交给 Apple 或 Google 后不保留任何内容。中继运行在 Cloudflare Workers 上，该平台可能会根据
+其自身的隐私政策保留标准技术日志（例如 IP 地址）。如果你在电脑上配置了自己的 APNs 密钥，发往 iPhone 的通知会直接从你的电脑发送到 Apple，
 不会使用中继。在应用中关闭通知或设置 `KUMANDA_PUSH_RELAY=off` 会停止所有中继请求。
-在 Android 上，通知由应用自身生成，不使用任何推送服务。通知开启期间，
-后台服务会保持与你自己电脑的连接，以便应用察觉到对局或轮到你的时刻；它只连接你的电脑。
 
 ## 第三方
 
 League Remote 不包含任何广告或跨应用跟踪 SDK。手机应用包含 Google Analytics for Firebase，用于匿名使用统计（见上文“使用统计”）。
 除了你电脑上的 League 客户端和游戏的本地 Live Client Data API 之外，它还会与 GitHub 和 CommunityDragon（见上文“互联网连接”）、
 开发者的报告服务器（托管于 Cloudflare）、Google Analytics for Firebase 通信；如果你开启了
-iPhone 通知，还会与 League Remote 推送中继（托管于 Cloudflare Workers）和 Apple APNs 通信。你对英雄联盟的使用受
+通知，还会与 League Remote 推送中继（托管于 Cloudflare Workers）和 Apple APNs 或 Google Firebase Cloud Messaging 通信。你对英雄联盟的使用受
 Riot Games 自身的条款和隐私政策约束。
 
 ## 儿童

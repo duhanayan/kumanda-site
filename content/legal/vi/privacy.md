@@ -2,14 +2,14 @@
 
 **League Remote**: điều khiển Liên Minh Huyền Thoại bằng điện thoại (ứng dụng máy tính và ứng dụng iOS/Android)
 
-Ngày có hiệu lực: **2026-12-19**
+Ngày có hiệu lực: **2026-12-24**
 
 *Đây là bản dịch. Nếu có khác biệt so với [bản tiếng Anh](../privacy.html), bản tiếng Anh sẽ được áp dụng.*
 
 ## Tóm tắt
 
 League Remote không bán hay chia sẻ dữ liệu cá nhân. Không có tài khoản và không có quảng cáo. Dữ liệu trò chơi
-của bạn chỉ nằm giữa điện thoại và máy tính của chính bạn trong mạng cục bộ. Thông báo iPhone tùy chọn đi qua
+của bạn chỉ nằm giữa điện thoại và máy tính của chính bạn trong mạng cục bộ. Thông báo tùy chọn đi qua
 một máy chủ chuyển tiếp nhỏ không lưu lại gì (xem mục "Thông báo đẩy" bên dưới), các ứng dụng gửi báo cáo chẩn
 đoán, còn ứng dụng điện thoại gửi thống kê sử dụng ẩn danh qua Google Analytics for Firebase. Cả hai đều không
 chứa Riot ID, trò chuyện, bạn bè hay thông tin cá nhân nào khác và đều có thể tắt bất cứ lúc nào (xem mục "Báo
@@ -22,13 +22,13 @@ cáo chẩn đoán" và "Thống kê sử dụng" bên dưới).
   trong mạng cục bộ của bạn.
 - **Ứng dụng điện thoại** kết nối trực tiếp với ứng dụng máy tính đó qua mạng cục bộ
   của bạn (Wi-Fi). Không có dữ liệu nào đi qua máy chủ do nhà phát triển vận hành, ngoại trừ
-  thông báo iPhone tùy chọn (xem mục "Thông báo đẩy" bên dưới).
+  thông báo tùy chọn (xem mục "Thông báo đẩy" bên dưới).
 
 ## Dữ liệu chúng tôi thu thập
 
 **Chỉ có báo cáo chẩn đoán và thống kê sử dụng ẩn danh.** Nhà phát triển không thu thập tên, Riot ID, lịch sử
 đấu, bạn bè hay trò chuyện. Cả hai được mô tả trong mục "Báo cáo chẩn đoán" và "Thống kê sử dụng" bên dưới. Máy
-chủ chuyển tiếp thông báo được mô tả bên dưới chỉ chuyển tin nhắn tới Apple và không giữ lại gì.
+chủ chuyển tiếp thông báo được mô tả bên dưới chỉ chuyển tin nhắn tới Apple hoặc Google và không giữ lại gì.
 
 ## Dữ liệu được xử lý trên thiết bị của chính bạn
 
@@ -110,12 +110,12 @@ ngoài quốc gia của bạn).
 - **Thông báo (tùy chọn):** dùng để báo cho bạn khi tìm thấy trận hoặc khi đến lượt bạn
   chọn hoặc cấm tướng. Bạn có thể từ chối hoặc thu hồi quyền này bất cứ lúc nào.
 
-## Thông báo đẩy (tùy chọn, iPhone)
+## Thông báo đẩy (tùy chọn)
 
-Nếu bạn bật thông báo trên iPhone, ứng dụng sẽ đăng ký các mã thông báo đẩy của Apple với ứng dụng máy tính **của chính bạn**.
+Nếu bạn bật thông báo, ứng dụng sẽ đăng ký các mã thông báo đẩy của mình (do Apple cấp trên iPhone và do Firebase Cloud Messaging của Google cấp trên Android) với ứng dụng máy tính **của chính bạn**.
 Các mã này chỉ được lưu trên máy tính của bạn (trong thư mục dữ liệu League Remote). Khi tìm thấy trận, khi đến lượt bạn hoặc khi
 Live Activity trên màn hình khóa thay đổi, máy tính của bạn gửi một yêu cầu ngắn tới máy chủ chuyển tiếp thông báo đẩy của League Remote
-(`push.leagueremote.com`), máy chủ này chuyển tiếp yêu cầu tới dịch vụ Apple Push Notification service (APNs). Apple yêu cầu khóa gửi
+(`push.leagueremote.com`), máy chủ này chuyển tiếp yêu cầu tới dịch vụ Apple Push Notification service (APNs) đối với iPhone hoặc tới Firebase Cloud Messaging (FCM) đối với điện thoại Android. Các khóa gửi
 phải nằm trong tay nhà phát triển, vì vậy mới cần máy chủ chuyển tiếp.
 
 Mỗi yêu cầu tới máy chủ chuyển tiếp chỉ chứa: mã thông báo đẩy, sự kiện (ví dụ "đã tìm thấy trận" hoặc "đến lượt bạn"), tên hàng chờ,
@@ -124,13 +124,10 @@ sẽ mở đúng máy tính). Yêu cầu không chứa Riot ID, tên triệu h�
 là các cụm từ cố định được tích hợp sẵn trong ứng dụng.
 
 Máy chủ chuyển tiếp không lưu trạng thái: nó không lưu trữ hay ghi nhật ký yêu cầu và không giữ lại gì sau khi chuyển thông báo
-tới Apple. Máy chủ chạy trên Cloudflare Workers, nền tảng này có thể lưu nhật ký kỹ thuật tiêu chuẩn (như địa chỉ IP) theo chính sách
-quyền riêng tư của riêng họ. Nếu bạn tự thiết lập khóa APNs của mình trên máy tính, thông báo sẽ đi thẳng từ máy tính của bạn
+tới Apple hoặc Google. Máy chủ chạy trên Cloudflare Workers, nền tảng này có thể lưu nhật ký kỹ thuật tiêu chuẩn (như địa chỉ IP) theo chính sách
+quyền riêng tư của riêng họ. Nếu bạn tự thiết lập khóa APNs của mình trên máy tính, thông báo cho iPhone sẽ đi thẳng từ máy tính của bạn
 tới Apple và máy chủ chuyển tiếp không được sử dụng. Tắt thông báo trong ứng dụng hoặc đặt `KUMANDA_PUSH_RELAY=off` sẽ dừng
-mọi yêu cầu tới máy chủ chuyển tiếp. Trên Android,
-thông báo do chính ứng dụng tạo ra; không sử dụng dịch vụ đẩy nào. Khi thông báo
-được bật, một dịch vụ chạy nền giữ kết nối tới máy tính của chính bạn để ứng dụng có thể nhận biết
-khi tìm thấy trận hoặc đến lượt bạn; dịch vụ này chỉ kết nối với máy tính của bạn.
+mọi yêu cầu tới máy chủ chuyển tiếp.
 
 ## Bên thứ ba
 
@@ -138,8 +135,8 @@ League Remote không tích hợp SDK quảng cáo hay theo dõi giữa các ứn
 Analytics for Firebase để thu thống kê sử dụng ẩn danh (xem mục "Thống kê sử dụng" ở trên). Ngoài client Liên
 Minh trên máy tính của bạn và Live Client Data API cục bộ của trò chơi, League Remote giao tiếp với GitHub và
 CommunityDragon (xem mục "Kết nối Internet" ở trên), máy chủ báo cáo của nhà phát triển (chạy trên Cloudflare),
-Google Analytics for Firebase và, nếu bạn bật thông báo iPhone, máy chủ chuyển tiếp thông báo đẩy của League
-Remote (chạy trên Cloudflare Workers) cùng Apple APNs. Việc bạn sử dụng Liên Minh Huyền Thoại tuân theo các điều
+Google Analytics for Firebase và, nếu bạn bật thông báo, máy chủ chuyển tiếp thông báo đẩy của League
+Remote (chạy trên Cloudflare Workers) cùng Apple APNs hoặc Google Firebase Cloud Messaging. Việc bạn sử dụng Liên Minh Huyền Thoại tuân theo các điều
 khoản và chính sách quyền riêng tư riêng của Riot Games.
 
 ## Trẻ em

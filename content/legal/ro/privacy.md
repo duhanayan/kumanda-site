@@ -2,7 +2,7 @@
 
 **League Remote**: telecomandă pe telefon pentru League of Legends (aplicație desktop și aplicație iOS/Android)
 
-Data intrării în vigoare: **2026-12-19**
+Data intrării în vigoare: **2026-12-24**
 
 *Aceasta este o traducere. Dacă diferă de [versiunea în engleză](../privacy.html), se aplică versiunea în engleză.*
 
@@ -10,7 +10,7 @@ Data intrării în vigoare: **2026-12-19**
 
 League Remote nu vinde și nu partajează date personale. Nu există conturi și nici publicitate.
 Datele tale de joc rămân între telefonul tău și propriul tău computer, în rețeaua ta locală.
-Notificările opționale pe iPhone trec printr-un mic releu ce nu stochează nimic (vezi „Notificări
+Notificările opționale trec printr-un mic releu ce nu stochează nimic (vezi „Notificări
 push” mai jos), aplicațiile trimit rapoarte de diagnosticare, iar aplicația pentru telefon trimite
 statistici de utilizare anonime prin Google Analytics for Firebase. Niciunele nu conțin Riot ID,
 chat, prieteni sau alte date personale și ambele pot fi dezactivate oricând (vezi „Rapoarte de
@@ -23,14 +23,14 @@ diagnosticare” și „Statistici de utilizare” mai jos).
   League Remote în rețeaua ta locală.
 - **Aplicația pentru telefon** se conectează direct la acea aplicație desktop
   prin rețeaua ta locală (Wi-Fi). Nimic nu trece prin servere operate de dezvoltator, cu excepția
-  notificărilor opționale pe iPhone (vezi „Notificări push” mai jos).
+  notificărilor opționale (vezi „Notificări push” mai jos).
 
 ## Datele pe care le colectăm
 
 **Doar rapoarte de diagnosticare și statistici de utilizare anonime.** Dezvoltatorul nu colectează
 nume, Riot ID-uri, istoricul meciurilor, prieteni sau chat. Ambele sunt descrise mai jos la
 „Rapoarte de diagnosticare” și „Statistici de utilizare”. Releul de notificări descris mai jos doar
-transmite mesajele mai departe către Apple și nu păstrează nimic.
+transmite mesajele mai departe către Apple sau Google și nu păstrează nimic.
 
 ## Date prelucrate pe propriile tale dispozitive
 
@@ -117,14 +117,14 @@ acționează în calitate de furnizor de servicii și poate prelucra datele în 
 - **Notificări (opțional):** folosite pentru a te anunța când este găsit un meci sau când este rândul tău să
   alegi sau să interzici. Poți refuza sau revoca această permisiune oricând.
 
-## Notificări push (opțional, iPhone)
+## Notificări push (opțional)
 
-Dacă activezi notificările pe iPhone, aplicația înregistrează tokenuri push Apple în **propria ta**
+Dacă activezi notificările, aplicația își înregistrează tokenurile push (emise de Apple pe iPhone și de Firebase Cloud Messaging de la Google pe Android) în **propria ta**
 aplicație desktop. Tokenurile sunt stocate doar pe computerul tău (în folderul de date League Remote).
 Când se găsește un meci, când îți vine rândul sau când se schimbă Activitatea live de pe ecranul de
 blocare, computerul tău trimite o cerere scurtă către releul push League Remote (`push.leagueremote.com`),
-care o redirecționează către serviciul Apple Push Notification (APNs). Apple cere ca cheia de
-trimitere să rămână la dezvoltator, de aceea există releul.
+care o redirecționează către serviciul Apple Push Notification (APNs) pentru un iPhone sau către Firebase Cloud Messaging (FCM) pentru un telefon Android. Cheile de
+trimitere trebuie să rămână la dezvoltator, de aceea există releul.
 
 Fiecare cerere către releu conține doar: tokenul push, evenimentul (de exemplu „meci găsit” sau „e
 rândul tău”), numele cozii, numele campionului ales de tine, faza și cronometrul ei, precum și
@@ -133,14 +133,11 @@ potrivit). Nu conține Riot ID-ul tău, numele de invocator, chatul, prietenii s
 meciurilor. Textele notificărilor sunt fraze fixe incluse în aplicație.
 
 Releul nu păstrează nicio stare: nu stochează și nu înregistrează cererile și nu păstrează nimic
-după ce transmite notificarea către Apple. Rulează pe Cloudflare Workers, a cărui platformă poate păstra
+după ce transmite notificarea către Apple sau Google. Rulează pe Cloudflare Workers, a cărui platformă poate păstra
 jurnale tehnice standard (cum ar fi adrese IP) conform propriei politici de confidențialitate. Dacă
-îți configurezi propria cheie APNs pe computer, notificările merg direct de pe computerul tău la
+îți configurezi propria cheie APNs pe computer, notificările pentru un iPhone merg direct de pe computerul tău la
 Apple și releul nu este folosit. Dezactivarea notificărilor în aplicație sau setarea
-`KUMANDA_PUSH_RELAY=off` oprește toate cererile către releu. Pe Android, notificările sunt generate
-de aplicația însăși; nu se folosește niciun serviciu push. Cât timp notificările sunt activate, un
-serviciu în fundal menține deschisă conexiunea cu propriul tău computer, pentru ca aplicația să
-poată observa un meci sau rândul tău; se conectează doar la computerul tău.
+`KUMANDA_PUSH_RELAY=off` oprește toate cererile către releu.
 
 ## Terți
 
@@ -149,8 +146,8 @@ telefon include Google Analytics for Firebase pentru statisticile de utilizare a
 „Statistici de utilizare” mai sus). Pe lângă clientul League de pe computerul tău și Live Client
 Data API-ul local al jocului, comunică cu GitHub și cu CommunityDragon (vezi „Conexiuni la internet”
 mai sus), cu serverul de rapoarte al dezvoltatorului (găzduit pe Cloudflare), cu Google Analytics
-for Firebase și, dacă activezi notificările pe iPhone, cu releul push League Remote (găzduit pe
-Cloudflare Workers) și cu Apple APNs. Utilizarea League of Legends este guvernată de termenii și
+for Firebase și, dacă activezi notificările, cu releul push League Remote (găzduit pe
+Cloudflare Workers) și cu Apple APNs sau Google Firebase Cloud Messaging. Utilizarea League of Legends este guvernată de termenii și
 politica de confidențialitate proprii ale Riot Games.
 
 ## Copii

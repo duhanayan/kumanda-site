@@ -2,7 +2,7 @@
 
 **League Remote**: controle remoto de League of Legends no celular (app para desktop e app para iOS/Android)
 
-Data de vigência: **2026-12-19**
+Data de vigência: **2026-12-24**
 
 *Esta é uma tradução. Se houver diferença em relação à [versão em inglês](../privacy.html), vale a versão em inglês.*
 
@@ -10,7 +10,7 @@ Data de vigência: **2026-12-19**
 
 O League Remote não vende nem compartilha dados pessoais. Não há contas nem publicidade. Os dados do
 seu jogo ficam entre o seu celular e o seu próprio computador, na sua rede local. As notificações
-opcionais do iPhone passam por um pequeno retransmissor que não armazena nada (veja "Notificações
+opcionais passam por um pequeno retransmissor que não armazena nada (veja "Notificações
 push" abaixo), os apps enviam relatórios de diagnóstico e o app para celular envia estatísticas de
 uso anônimas pelo Google Analytics for Firebase. Nenhum dos dois contém Riot ID, chat, amigos nem
 outros dados pessoais, e ambos podem ser desativados a qualquer momento (veja "Relatórios de
@@ -23,14 +23,14 @@ diagnóstico" e "Estatísticas de uso" abaixo).
   interface do League Remote na sua rede local.
 - O **app para celular** se conecta diretamente a esse app para desktop pela
   sua rede local (Wi-Fi). Nada passa por servidores operados pelo desenvolvedor, exceto as
-  notificações opcionais do iPhone (veja "Notificações push" abaixo).
+  notificações opcionais (veja "Notificações push" abaixo).
 
 ## Dados que coletamos
 
 **Apenas relatórios de diagnóstico e estatísticas de uso anônimas.** O desenvolvedor não coleta
 nomes, Riot IDs, histórico de partidas, amigos nem chat. Ambos são descritos em "Relatórios de
 diagnóstico" e "Estatísticas de uso" abaixo. O retransmissor de notificações descrito abaixo apenas
-repassa mensagens para a Apple e não guarda nada.
+repassa mensagens para a Apple ou para o Google e não guarda nada.
 
 ## Dados processados nos seus próprios dispositivos
 
@@ -116,14 +116,13 @@ serviços e pode processar os dados fora do seu país).
 - **Notificações (opcional):** usadas para avisar você quando uma partida for encontrada ou quando for a sua vez de
   escolher ou banir. Você pode negar ou revogar essa permissão a qualquer momento.
 
-## Notificações push (opcional, iPhone)
+## Notificações push (opcional)
 
-Se você ativar as notificações no iPhone, o app registra tokens push da Apple no **seu próprio** app
+Se você ativar as notificações, o app registra seus tokens push (emitidos pela Apple no iPhone e pelo Firebase Cloud Messaging do Google no Android) no **seu próprio** app
 para desktop. Os tokens ficam armazenados apenas no seu computador (na pasta de dados do League Remote).
 Quando uma partida é encontrada, quando é a sua vez ou quando a Atividade ao Vivo da tela bloqueada
 muda, o seu computador envia uma solicitação curta ao retransmissor push do League Remote
-(`push.leagueremote.com`), que a encaminha ao serviço de notificações push da Apple (APNs). A Apple
-exige que a chave de envio fique com o desenvolvedor, e é por isso que o retransmissor existe.
+(`push.leagueremote.com`), que a encaminha ao serviço de notificações push da Apple (APNs) para um iPhone ou ao Firebase Cloud Messaging (FCM) para um celular Android. As chaves de envio precisam ficar com o desenvolvedor, e é por isso que o retransmissor existe.
 
 Cada solicitação ao retransmissor contém apenas: o token push, o evento (por exemplo "partida
 encontrada" ou "sua vez"), o nome da fila, o nome do campeão que você escolheu, a fase e o seu
@@ -132,14 +131,11 @@ computador certo). Ela não contém o seu Riot ID, nome de invocador, chat, amig
 partidas. Os textos das notificações são frases fixas incluídas no app.
 
 O retransmissor não guarda estado: ele não armazena nem registra as solicitações e não guarda nada
-depois de repassar a notificação à Apple. Ele roda no Cloudflare Workers, cuja plataforma pode manter logs
+depois de repassar a notificação à Apple ou ao Google. Ele roda no Cloudflare Workers, cuja plataforma pode manter logs
 técnicos padrão (como endereços IP) de acordo com a política de privacidade dela. Se você configurar
-a sua própria chave APNs no seu computador, as notificações vão diretamente do seu computador para a
+a sua própria chave APNs no seu computador, as notificações para um iPhone vão diretamente do seu computador para a
 Apple e o retransmissor não é usado. Desativar as notificações no app ou definir
-`KUMANDA_PUSH_RELAY=off` interrompe todas as solicitações ao retransmissor. No Android, as
-notificações são geradas pelo próprio app; nenhum serviço push é usado. Enquanto as notificações
-estiverem ativadas, um serviço em segundo plano mantém aberta a conexão com o seu próprio computador
-para que o app perceba uma partida ou a sua vez; ele se conecta apenas ao seu computador.
+`KUMANDA_PUSH_RELAY=off` interrompe todas as solicitações ao retransmissor.
 
 ## Terceiros
 
@@ -148,8 +144,8 @@ inclui o Google Analytics for Firebase para estatísticas de uso anônimas (veja
 acima). Além do cliente de League no seu computador e da Live Client Data API local do jogo, ele se
 comunica com o GitHub e o CommunityDragon (veja "Conexões com a internet" acima), com o servidor de
 relatórios do desenvolvedor (hospedado na Cloudflare), com o Google Analytics for Firebase e, se
-você ativar as notificações do iPhone, com o retransmissor push do League Remote (hospedado no
-Cloudflare Workers) e o Apple APNs. O seu uso de League of Legends é regido pelos termos e pela
+você ativar as notificações, com o retransmissor push do League Remote (hospedado no
+Cloudflare Workers) e o Apple APNs ou o Google Firebase Cloud Messaging. O seu uso de League of Legends é regido pelos termos e pela
 política de privacidade da própria Riot Games.
 
 ## Crianças
