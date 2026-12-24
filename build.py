@@ -71,6 +71,9 @@ ICON_GLOBE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 # Root-folder (English) pages only: sends the visitor to the language chosen earlier in the
 # language menu, or, if none was chosen yet, to the browser's language. %(page)s is the file
 # name of the current page ("" for the landing page), so /privacy.html goes to /de/privacy.html.
+# The browser's languages are tried in order and the first one the site has wins. English counts
+# as one the site has (it is this page), although it is not in `sup`, the list of language folders:
+# a visitor with ["en-US", "tr"] stays here instead of being sent to /tr/.
 REDIRECT_JS = """<script>
 (function(){try{
 var sup=%(sup)s,page=%(page)s;
@@ -81,7 +84,7 @@ function pick(t){t=(t||'').toLowerCase();
 if(t.indexOf('zh')===0)return /(tw|hk|mo|hant)/.test(t)?'zh-tw':'zh-cn';
 if(t.indexOf('es')===0)return(t==='es'||t==='es-es')?'es':'es-419';
 if(t.indexOf('pt')===0)return'pt-br';
-var b=t.split('-')[0];return sup.indexOf(b)>=0?b:null}
+var b=t.split('-')[0];return b==='en'||sup.indexOf(b)>=0?b:null}
 var ls=navigator.languages||[navigator.language];
 for(var i=0;i<ls.length;i++){var p=pick(ls[i]);if(p===null)continue;if(p!=='en')go(p);return}
 }catch(e){}})();
@@ -219,7 +222,7 @@ def landing_copy(t):
         d = dict(en)
         if f.exists():
             d.update(json.loads(f.read_text(encoding="utf-8")))
-        d["play_small"], d["android_browser"], d["pc_far"] = EXTRA.get(key, EXTRA["en"])
+        d["play_small"], d["pc_far"] = EXTRA.get(key, EXTRA["en"])
         _COPY[key] = d
     return _COPY[key]
 
@@ -289,7 +292,7 @@ def phone_block(t, L, note_cls):
         play = (f'<span class="btn s-badge off" role="link" aria-disabled="true" data-show="android">{ICON_PLAY}'
                 f'<span class="two"><small>{esc(L["play_small"])}</small><b>Google Play</b></span></span>')
         notes = (f'<span class="{note_cls}" data-show="win mac other"><span class="qrhint">{esc(L["qr_hint"])}</span>{esc(L["android_soon"])}</span>'
-                 f'<span class="{note_cls}" data-show="android">{esc(L["android_browser"])}</span>')
+                 f'<span class="{note_cls}" data-show="android">{esc(L["android_soon"])}</span>')
     return ios + play + notes
 
 
