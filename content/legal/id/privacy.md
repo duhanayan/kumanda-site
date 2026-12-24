@@ -2,14 +2,14 @@
 
 **League Remote**: remote ponsel untuk League of Legends (aplikasi desktop dan aplikasi iOS/Android)
 
-Tanggal berlaku: **2026-12-19**
+Tanggal berlaku: **2026-12-24**
 
 *Ini adalah terjemahan. Jika terdapat perbedaan dengan [versi bahasa Inggris](../privacy.html), versi bahasa Inggris yang berlaku.*
 
 ## Ringkasan
 
 League Remote tidak menjual atau membagikan data pribadi. Tidak ada akun dan tidak ada iklan. Data game Anda
-tetap berada di antara ponsel Anda dan komputer Anda sendiri di jaringan lokal Anda. Notifikasi iPhone opsional
+tetap berada di antara ponsel Anda dan komputer Anda sendiri di jaringan lokal Anda. Notifikasi opsional
 melewati relay kecil yang tidak menyimpan apa pun (lihat "Notifikasi push" di bawah), aplikasi mengirim laporan
 diagnostik, dan aplikasi ponsel mengirim statistik penggunaan anonim melalui Google Analytics for Firebase.
 Keduanya tidak berisi Riot ID, obrolan, teman, atau detail pribadi lainnya, dan keduanya dapat dimatikan kapan
@@ -22,13 +22,13 @@ saja (lihat "Laporan diagnostik" dan "Statistik penggunaan" di bawah).
   di jaringan lokal Anda.
 - **Aplikasi ponsel** terhubung langsung ke aplikasi desktop tersebut melalui jaringan lokal
   Anda (Wi-Fi). Tidak ada yang dialirkan melalui server yang dioperasikan oleh pengembang, kecuali
-  notifikasi iPhone opsional (lihat "Notifikasi push" di bawah).
+  notifikasi opsional (lihat "Notifikasi push" di bawah).
 
 ## Data yang kami kumpulkan
 
 **Hanya laporan diagnostik dan statistik penggunaan anonim.** Pengembang tidak mengumpulkan nama, Riot ID,
 riwayat pertandingan, teman, atau obrolan. Keduanya dijelaskan di bagian "Laporan diagnostik" dan "Statistik
-penggunaan" di bawah. Relay notifikasi yang dijelaskan di bawah hanya meneruskan pesan ke Apple dan tidak
+penggunaan" di bawah. Relay notifikasi yang dijelaskan di bawah hanya meneruskan pesan ke Apple atau Google dan tidak
 menyimpan apa pun.
 
 ## Data yang diproses di perangkat Anda sendiri
@@ -111,12 +111,12 @@ dan dapat memproses data tersebut di luar negara Anda).
 - **Notifikasi (opsional):** digunakan untuk memberi tahu Anda saat pertandingan ditemukan atau saat giliran Anda
   memilih atau melarang (ban). Anda dapat menolak atau mencabut izin ini kapan saja.
 
-## Notifikasi push (opsional, iPhone)
+## Notifikasi push (opsional)
 
-Jika Anda mengaktifkan notifikasi di iPhone, aplikasi mendaftarkan token push Apple ke aplikasi desktop **milik Anda sendiri**.
+Jika Anda mengaktifkan notifikasi, aplikasi mendaftarkan token push-nya (yang diterbitkan oleh Apple di iPhone dan oleh Firebase Cloud Messaging milik Google di Android) ke aplikasi desktop **milik Anda sendiri**.
 Token tersebut hanya disimpan di komputer Anda (di folder data League Remote). Saat pertandingan ditemukan, saat tiba giliran Anda, atau
 saat Live Activity di layar kunci berubah, komputer Anda mengirim permintaan singkat ke relay push League Remote (`push.leagueremote.com`),
-yang meneruskannya ke Apple Push Notification service (APNs). Apple mewajibkan kunci pengiriman tetap berada di tangan pengembang,
+yang meneruskannya ke Apple Push Notification service (APNs) untuk iPhone atau ke Firebase Cloud Messaging (FCM) untuk ponsel Android. Kunci pengiriman harus tetap berada di tangan pengembang,
 itulah sebabnya relay ini ada.
 
 Setiap permintaan ke relay hanya berisi: token push, peristiwa (misalnya "pertandingan ditemukan" atau "giliran Anda"), nama antrean,
@@ -125,13 +125,10 @@ komputer yang tepat). Permintaan ini tidak berisi Riot ID, nama Summoner, chat, 
 notifikasi adalah frasa tetap yang sudah tertanam di aplikasi.
 
 Relay ini bersifat stateless: relay tidak menyimpan atau mencatat permintaan dan tidak menyimpan apa pun setelah meneruskan
-notifikasi ke Apple. Relay berjalan di Cloudflare Workers, yang platformnya dapat menyimpan log teknis standar (seperti alamat IP)
-sesuai kebijakan privasinya sendiri. Jika Anda memasang kunci APNs Anda sendiri di komputer, notifikasi dikirim langsung dari
+notifikasi ke Apple atau Google. Relay berjalan di Cloudflare Workers, yang platformnya dapat menyimpan log teknis standar (seperti alamat IP)
+sesuai kebijakan privasinya sendiri. Jika Anda memasang kunci APNs Anda sendiri di komputer, notifikasi untuk iPhone dikirim langsung dari
 komputer Anda ke Apple dan relay tidak digunakan. Mematikan notifikasi di aplikasi atau mengatur `KUMANDA_PUSH_RELAY=off`
-menghentikan semua permintaan ke relay. Di Android,
-notifikasi dibuat oleh aplikasi itu sendiri; tidak ada layanan push yang digunakan. Selama notifikasi
-aktif, sebuah layanan latar belakang menjaga koneksi ke komputer Anda sendiri tetap terbuka agar aplikasi dapat mengetahui
-pertandingan atau giliran Anda; layanan ini hanya terhubung ke komputer Anda.
+menghentikan semua permintaan ke relay.
 
 ## Pihak ketiga
 
@@ -139,8 +136,8 @@ League Remote tidak menyertakan SDK iklan atau pelacakan lintas aplikasi. Aplika
 Analytics for Firebase untuk statistik penggunaan anonim (lihat "Statistik penggunaan" di atas). Selain dengan
 klien League di komputer Anda dan Live Client Data API lokal milik game, League Remote berkomunikasi dengan
 GitHub dan CommunityDragon (lihat "Koneksi internet" di atas), server laporan milik pengembang (di-hosting di
-Cloudflare), Google Analytics for Firebase, serta, jika Anda mengaktifkan notifikasi iPhone, relay push League
-Remote (di-hosting di Cloudflare Workers) dan Apple APNs. Penggunaan League of Legends oleh Anda diatur oleh
+Cloudflare), Google Analytics for Firebase, serta, jika Anda mengaktifkan notifikasi, relay push League
+Remote (di-hosting di Cloudflare Workers) dan Apple APNs atau Google Firebase Cloud Messaging. Penggunaan League of Legends oleh Anda diatur oleh
 ketentuan dan kebijakan privasi Riot Games sendiri.
 
 ## Anak-anak

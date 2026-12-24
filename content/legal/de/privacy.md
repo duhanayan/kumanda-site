@@ -2,7 +2,7 @@
 
 **League Remote**: Handy-Fernbedienung für League of Legends (Desktop-App und iOS/Android-App)
 
-Gültig ab: **2026-12-19**
+Gültig ab: **2026-12-24**
 
 *Dies ist eine Übersetzung. Weicht sie von der [englischen Fassung](../privacy.html) ab, gilt die englische Fassung.*
 
@@ -10,7 +10,7 @@ Gültig ab: **2026-12-19**
 
 League Remote verkauft oder teilt keine personenbezogenen Daten. Es gibt keine Konten und keine Werbung. Deine
 Spieldaten bleiben zwischen deinem Handy und deinem eigenen Computer in deinem lokalen Netzwerk. Optionale
-iPhone-Benachrichtigungen laufen über ein kleines Relay, das nichts speichert (siehe „Push-Benachrichtigungen“
+Benachrichtigungen laufen über ein kleines Relay, das nichts speichert (siehe „Push-Benachrichtigungen“
 unten), die Apps senden Diagnoseberichte, und die Handy-App sendet anonyme Nutzungsstatistiken über Google
 Analytics for Firebase. Beides enthält keine Riot ID, keinen Chat, keine Freunde und keine anderen persönlichen
 Angaben und lässt sich jederzeit abschalten (siehe „Diagnoseberichte“ und „Nutzungsstatistiken“ unten).
@@ -22,14 +22,14 @@ Angaben und lässt sich jederzeit abschalten (siehe „Diagnoseberichte“ und �
   in deinem lokalen Netzwerk bereit.
 - Die **Handy-App** verbindet sich über dein lokales Netzwerk (WLAN) direkt mit dieser
   Desktop-App. Nichts wird über Server geleitet, die der Entwickler betreibt, außer optionalen
-  iPhone-Benachrichtigungen (siehe „Push-Benachrichtigungen“ unten).
+  Benachrichtigungen (siehe „Push-Benachrichtigungen“ unten).
 
 ## Welche Daten wir erheben
 
 **Nur Diagnoseberichte und anonyme Nutzungsstatistiken.** Der Entwickler erhebt keine Namen, keine Riot IDs,
 keinen Matchverlauf, keine Freunde und keinen Chat. Beides wird unten unter „Diagnoseberichte“ und
 „Nutzungsstatistiken“ beschrieben. Das unten beschriebene Benachrichtigungs-Relay leitet Nachrichten nur an
-Apple weiter und behält nichts.
+Apple oder Google weiter und behält nichts.
 
 ## Daten, die auf deinen eigenen Geräten verarbeitet werden
 
@@ -113,13 +113,13 @@ Daten außerhalb deines Landes verarbeiten).
 - **Benachrichtigungen (optional):** Werden verwendet, um dich zu benachrichtigen, wenn ein Match gefunden wurde oder du mit
   Wählen oder Bannen an der Reihe bist. Du kannst das jederzeit ablehnen oder widerrufen.
 
-## Push-Benachrichtigungen (optional, iPhone)
+## Push-Benachrichtigungen (optional)
 
-Wenn du auf dem iPhone Benachrichtigungen aktivierst, registriert die App Apple-Push-Tokens bei **deiner eigenen**
+Wenn du Benachrichtigungen aktivierst, registriert die App ihre Push-Tokens (auf dem iPhone von Apple und unter Android von Googles Firebase Cloud Messaging ausgestellt) bei **deiner eigenen**
 Desktop-App. Die Tokens werden nur auf deinem Computer gespeichert (im League-Remote-Datenordner). Wenn ein Match
 gefunden wurde, du an der Reihe bist oder sich die Live-Aktivität auf dem Sperrbildschirm ändert, sendet dein Computer
-eine kurze Anfrage an das League-Remote-Push-Relay (`push.leagueremote.com`), das sie an den Apple Push Notification Service
-(APNs) weiterleitet. Apple verlangt, dass der Sendeschlüssel beim Entwickler bleibt, deshalb gibt es das Relay.
+eine kurze Anfrage an das League-Remote-Push-Relay (`push.leagueremote.com`), das sie für ein iPhone an den Apple Push Notification Service
+(APNs) oder für ein Android-Handy an Firebase Cloud Messaging (FCM) weiterleitet. Die Sendeschlüssel müssen beim Entwickler bleiben, deshalb gibt es das Relay.
 
 Jede Relay-Anfrage enthält nur: das Push-Token, das Ereignis (zum Beispiel „Match gefunden“ oder „Du bist dran“),
 den Namen der Warteschlange, den Namen des Champions, den du gewählt hast, die Phase und ihren Timer sowie die lokale
@@ -128,14 +128,11 @@ enthält nicht deine Riot ID, deinen Beschwörernamen, Chat, Freunde oder Matchv
 feste, in die App eingebaute Formulierungen.
 
 Das Relay ist zustandslos: Es speichert oder protokolliert keine Anfragen und behält nichts, nachdem es die
-Benachrichtigung an Apple übergeben hat. Es läuft auf Cloudflare Workers; diese Plattform kann nach ihrer eigenen
+Benachrichtigung an Apple oder Google übergeben hat. Es läuft auf Cloudflare Workers; diese Plattform kann nach ihrer eigenen
 Datenschutzerklärung übliche technische Logs (etwa IP-Adressen) aufbewahren. Wenn du auf deinem Computer deinen eigenen
-APNs-Schlüssel einrichtest, gehen Benachrichtigungen direkt von deinem Computer an Apple und das Relay wird nicht
+APNs-Schlüssel einrichtest, gehen Benachrichtigungen für ein iPhone direkt von deinem Computer an Apple und das Relay wird nicht
 verwendet. Wenn du Benachrichtigungen in der App deaktivierst oder `KUMANDA_PUSH_RELAY=off` setzt, werden keine
-Relay-Anfragen mehr gesendet. Unter Android werden
-Benachrichtigungen von der App selbst erzeugt; es wird kein Push-Dienst verwendet. Solange Benachrichtigungen
-aktiviert sind, hält ein Hintergrunddienst die Verbindung zu deinem eigenen Computer offen, damit die App ein Match oder
-deinen Zug bemerken kann; er verbindet sich nur mit deinem Computer.
+Relay-Anfragen mehr gesendet.
 
 ## Dritte
 
@@ -143,8 +140,8 @@ League Remote enthält keine Werbe- oder appübergreifenden Tracking-SDKs. Die H
 for Firebase für anonyme Nutzungsstatistiken (siehe „Nutzungsstatistiken“ oben). Neben dem League Client auf
 deinem Computer und der lokalen Live Client Data API des Spiels kommuniziert es mit GitHub und CommunityDragon
 (siehe „Internetverbindungen“ oben), mit dem Berichtsserver des Entwicklers (gehostet auf Cloudflare), mit
-Google Analytics for Firebase und, wenn du iPhone-Benachrichtigungen aktivierst, mit dem
-League-Remote-Push-Relay (gehostet auf Cloudflare Workers) und Apple APNs. Für deine Nutzung von League of
+Google Analytics for Firebase und, wenn du Benachrichtigungen aktivierst, mit dem
+League-Remote-Push-Relay (gehostet auf Cloudflare Workers) und Apple APNs oder Google Firebase Cloud Messaging. Für deine Nutzung von League of
 Legends gelten die eigenen Nutzungsbedingungen und die Datenschutzerklärung von Riot Games.
 
 ## Kinder

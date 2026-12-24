@@ -2,7 +2,7 @@
 
 **League Remote**: pilot do League of Legends na telefonie (aplikacja na komputer i aplikacja na iOS/Android)
 
-Data wejścia w życie: **2026-12-19**
+Data wejścia w życie: **2026-12-24**
 
 *To jest tłumaczenie. Jeśli różni się od [wersji angielskiej](../privacy.html), obowiązuje wersja angielska.*
 
@@ -10,7 +10,7 @@ Data wejścia w życie: **2026-12-19**
 
 League Remote nie sprzedaje ani nie udostępnia danych osobowych. Nie ma kont ani reklam. Dane z
 twojej gry pozostają między twoim telefonem a twoim własnym komputerem w twojej sieci lokalnej.
-Opcjonalne powiadomienia na iPhonie przechodzą przez mały przekaźnik niczego nieprzechowujący (zob.
+Opcjonalne powiadomienia przechodzą przez mały przekaźnik niczego nieprzechowujący (zob.
 „Powiadomienia push” poniżej), aplikacje wysyłają raporty diagnostyczne, a aplikacja na telefon
 wysyła anonimowe statystyki użycia przez Google Analytics for Firebase. Ani jedne, ani drugie nie
 zawierają Riot ID, czatu, znajomych ani innych danych osobowych i oba można w każdej chwili wyłączyć
@@ -23,13 +23,13 @@ zawierają Riot ID, czatu, znajomych ani innych danych osobowych i oba można w 
   League Remote w twojej sieci lokalnej.
 - **Aplikacja na telefon** łączy się bezpośrednio z tą aplikacją na komputer
   przez twoją sieć lokalną (Wi-Fi). Nic nie przechodzi przez serwery prowadzone przez dewelopera, z
-  wyjątkiem opcjonalnych powiadomień na iPhonie (zob. „Powiadomienia push” poniżej).
+  wyjątkiem opcjonalnych powiadomień (zob. „Powiadomienia push” poniżej).
 
 ## Dane, które zbieramy
 
 **Tylko raporty diagnostyczne i anonimowe statystyki użycia.** Deweloper nie zbiera imion, Riot ID,
 historii meczów, znajomych ani czatu. Oba opisano poniżej w sekcjach „Raporty diagnostyczne” i
-„Statystyki użycia”. Opisany poniżej przekaźnik powiadomień jedynie przekazuje wiadomości do Apple i
+„Statystyki użycia”. Opisany poniżej przekaźnik powiadomień jedynie przekazuje wiadomości do Apple lub Google i
 niczego nie zachowuje.
 
 ## Dane przetwarzane na twoich własnych urządzeniach
@@ -117,14 +117,13 @@ usługodawca i może przetwarzać dane poza twoim krajem).
 - **Powiadomienia (opcjonalne):** używane, aby powiadomić cię, gdy zostanie znaleziony mecz albo gdy przyjdzie twoja kolej
   na wybór lub bana. Możesz w każdej chwili odmówić tego uprawnienia lub je cofnąć.
 
-## Powiadomienia push (opcjonalne, iPhone)
+## Powiadomienia push (opcjonalne)
 
-Jeśli włączysz powiadomienia na iPhonie, aplikacja rejestruje tokeny push Apple w **twojej własnej**
+Jeśli włączysz powiadomienia, aplikacja rejestruje swoje tokeny push (wydawane przez Apple na iPhonie i przez Firebase Cloud Messaging firmy Google na Androidzie) w **twojej własnej**
 aplikacji na komputer. Tokeny są przechowywane tylko na twoim komputerze (w folderze danych
 League Remote). Gdy mecz zostanie znaleziony, gdy nadejdzie twoja kolej lub gdy zmieni się aktywność na
 żywo na ekranie blokady, twój komputer wysyła krótkie żądanie do przekaźnika push League Remote
-(`push.leagueremote.com`), który przekazuje je do usługi Apple Push Notification (APNs). Apple wymaga,
-aby klucz do wysyłania pozostawał u dewelopera, i właśnie dlatego istnieje przekaźnik.
+(`push.leagueremote.com`), który przekazuje je do usługi Apple Push Notification (APNs) dla iPhone'a lub do Firebase Cloud Messaging (FCM) dla telefonu z Androidem. Klucze do wysyłania muszą pozostawać u dewelopera i właśnie dlatego istnieje przekaźnik.
 
 Każde żądanie do przekaźnika zawiera tylko: token push, zdarzenie (na przykład „mecz znaleziony” lub
 „twoja kolej”), nazwę kolejki, nazwę wybranego przez ciebie bohatera, fazę i jej licznik czasu oraz
@@ -133,14 +132,11 @@ Nie zawiera twojego Riot ID, nazwy przywoływacza, czatu, znajomych ani historii
 powiadomień to stałe frazy wbudowane w aplikację.
 
 Przekaźnik jest bezstanowy: nie przechowuje ani nie rejestruje żądań i niczego nie zachowuje po
-przekazaniu powiadomienia do Apple. Działa na Cloudflare Workers, którego platforma może przechowywać
+przekazaniu powiadomienia do Apple lub Google. Działa na Cloudflare Workers, którego platforma może przechowywać
 standardowe logi techniczne (takie jak adresy IP) zgodnie z własną polityką prywatności. Jeśli
-skonfigurujesz własny klucz APNs na swoim komputerze, powiadomienia trafiają bezpośrednio z twojego
+skonfigurujesz własny klucz APNs na swoim komputerze, powiadomienia dla iPhone'a trafiają bezpośrednio z twojego
 komputera do Apple, a przekaźnik nie jest używany. Wyłączenie powiadomień w aplikacji lub ustawienie
-`KUMANDA_PUSH_RELAY=off` zatrzymuje wszystkie żądania do przekaźnika. Na Androidzie powiadomienia są
-generowane przez samą aplikację; nie jest używana żadna usługa push. Gdy powiadomienia są włączone,
-usługa działająca w tle utrzymuje otwarte połączenie z twoim własnym komputerem, aby aplikacja mogła
-zauważyć mecz lub twoją kolej; łączy się tylko z twoim komputerem.
+`KUMANDA_PUSH_RELAY=off` zatrzymuje wszystkie żądania do przekaźnika.
 
 ## Podmioty trzecie
 
@@ -149,8 +145,8 @@ zawiera Google Analytics for Firebase do anonimowych statystyk użycia (zob. „
 powyżej). Oprócz klienta League na twoim komputerze i lokalnego Live Client Data API gry komunikuje
 się z GitHubem i CommunityDragon (zob. „Połączenia z internetem” powyżej), z serwerem raportów
 dewelopera (hostowanym na Cloudflare), z Google Analytics for Firebase oraz, jeśli włączysz
-powiadomienia na iPhonie, z przekaźnikiem push League Remote (hostowanym na Cloudflare Workers) i z
-Apple APNs. Korzystanie z League of Legends podlega własnym warunkom i polityce prywatności Riot
+powiadomienia, z przekaźnikiem push League Remote (hostowanym na Cloudflare Workers) i z
+Apple APNs lub Google Firebase Cloud Messaging. Korzystanie z League of Legends podlega własnym warunkom i polityce prywatności Riot
 Games.
 
 ## Dzieci

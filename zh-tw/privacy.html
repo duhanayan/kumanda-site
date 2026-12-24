@@ -43,14 +43,14 @@ d.className+=' js os-'+os})();
 <main class="doc">
 <h1 id="隱私權政策">隱私權政策</h1>
 <p><strong>League Remote</strong>：英雄聯盟手機遙控器（桌面應用程式及 iOS/Android 應用程式）</p>
-<p>生效日期：<strong>2026-12-19</strong></p>
+<p>生效日期：<strong>2026-12-24</strong></p>
 <p><em>本文為翻譯版本。如與<a href="../privacy.html" hreflang="en" data-lang="">英文版</a>有出入，以英文版為準。</em></p>
 <h2 id="摘要">摘要</h2>
-<p>League Remote 不會出售或分享個人資料。沒有帳號，也沒有廣告。 您的遊戲資料只會在區域網路中您的手機與您自己的電腦之間傳輸。選用的 iPhone 通知會經過一個不儲存任何內容的小型中繼 （見下方「推播通知」）；應用程式會傳送診斷報告，手機應用程式也會透過 Google Analytics for Firebase 傳送匿名使用統計。 兩者都不包含 Riot ID、聊天、好友或其他個人資訊，而且都可以隨時關閉（見下方「診斷報告」與「使用統計」）。</p>
+<p>League Remote 不會出售或分享個人資料。沒有帳號，也沒有廣告。 您的遊戲資料只會在區域網路中您的手機與您自己的電腦之間傳輸。選用的通知會經過一個不儲存任何內容的小型中繼 （見下方「推播通知」）；應用程式會傳送診斷報告，手機應用程式也會透過 Google Analytics for Firebase 傳送匿名使用統計。 兩者都不包含 Riot ID、聊天、好友或其他個人資訊，而且都可以隨時關閉（見下方「診斷報告」與「使用統計」）。</p>
 <h2 id="league-remote-的運作方式">League Remote 的運作方式</h2>
-<ul><li><strong>桌面應用程式</strong>在您自己的電腦上執行。它會與同一台電腦上執行中的英雄聯盟用戶端通訊（透過用戶端在 <code>127.0.0.1</code> 上的本機 API）， 並在您的區域網路中提供 League Remote 介面。</li><li><strong>手機應用程式</strong>會透過您的區域網路（Wi-Fi）直接連線到該桌面應用程式。除選用的 iPhone 通知外， 任何資料都不會經過開發者營運的伺服器（見下方「推播通知」）。</li></ul>
+<ul><li><strong>桌面應用程式</strong>在您自己的電腦上執行。它會與同一台電腦上執行中的英雄聯盟用戶端通訊（透過用戶端在 <code>127.0.0.1</code> 上的本機 API）， 並在您的區域網路中提供 League Remote 介面。</li><li><strong>手機應用程式</strong>會透過您的區域網路（Wi-Fi）直接連線到該桌面應用程式。除選用的通知外， 任何資料都不會經過開發者營運的伺服器（見下方「推播通知」）。</li></ul>
 <h2 id="我們收集的資料">我們收集的資料</h2>
-<p><strong>只有診斷報告與匿名使用統計。</strong> 開發者不會收集姓名、Riot ID、對戰紀錄、好友或聊天內容。兩者的說明見下方「診斷報告」與「使用統計」。 下方所述的通知中繼只會將訊息轉交給 Apple，不保留任何內容。</p>
+<p><strong>只有診斷報告與匿名使用統計。</strong> 開發者不會收集姓名、Riot ID、對戰紀錄、好友或聊天內容。兩者的說明見下方「診斷報告」與「使用統計」。 下方所述的通知中繼只會將訊息轉交給 Apple 或 Google，不保留任何內容。</p>
 <h2 id="在您自己的裝置上處理的資料">在您自己的裝置上處理的資料</h2>
 <p>為了正常運作，League Remote 會在本機處理部分資料。除下方「推播通知」所述情況外，這些資料絕不會離開您的裝置或網路：</p>
 <ul><li><strong>League 用戶端資料</strong>（大廳、英雄選擇、好友、聊天、對戰資訊）會從您電腦上的 League 用戶端讀取，並顯示在您的手機上。 手機應用程式不會在顯示所需範圍之外儲存這些資料。</li><li><strong>存取金鑰：</strong> 配對時會產生一組隨機存取金鑰，儲存在您的電腦（<code>.kumanda_key</code>）和手機上， 因此只有已配對的裝置能控制桌面應用程式。</li><li>語言、電腦位址、自動駕駛預設等<strong>設定</strong>會儲存在您的手機或電腦本機。</li><li><strong>選用的除錯記錄</strong>（如有）只會寫入您電腦上的 League Remote 資料夾，絕不會上傳。</li></ul>
@@ -66,12 +66,12 @@ d.className+=' js os-'+os})();
 <ul><li><strong>傳送的內容：</strong> 您開啟了哪些畫面與分頁以及停留多久、使用了哪些按鈕與指令（例如「尋找對戰」「鎖定」「配對」）、 相關的遊戲模式與英雄 ID、錯誤代碼、次數與時長，連同應用程式版本、作業系統、裝置型號、語言、大致所在國家 （由 Google 依 IP 位址推斷，Google 不會儲存該 IP 位址），以及一組隨機的應用程式執行個體 ID，該 ID 不會與您或您的 Riot 帳號連結。</li><li><strong>絕不會傳送的內容：</strong> Riot ID、玩家或好友名稱、聊天文字、帳號 ID、電腦的名稱或位址、您的存取金鑰、密碼或電子郵件地址。 不會收集廣告識別碼，資料也不會用於廣告、跨應用程式追蹤或剖析。</li><li><strong>目的與法律依據：</strong> 改善應用程式，這屬於開發者的正當利益（歐盟 GDPR、土耳其 KVKK）。</li><li><strong>保留期間：</strong> Google 會將事件資料保留 2 個月。</li><li><strong>如何關閉：</strong> 在手機應用程式中位於<strong>個人 → 診斷 → 分享使用統計</strong>。關閉後會立即停止傳送。示範模式只會記錄其開始與結束。</li></ul>
 <h2 id="權限">權限</h2>
 <ul><li><strong>相機：</strong> 僅用於掃描桌面應用程式顯示的配對 QR 碼。不會拍攝、儲存或傳送任何照片或影片。</li><li><strong>區域網路：</strong> 用於在您自己的網路中尋找並連線到 League Remote 桌面應用程式。</li><li><strong>通知（選用）：</strong> 用於在找到對戰或輪到您選擇或禁用英雄時提醒您。您可以隨時拒絕或撤銷此權限。</li></ul>
-<h2 id="推播通知選用iphone">推播通知（選用，iPhone）</h2>
-<p>如果您在 iPhone 上開啟通知，應用程式會將 Apple 推播權杖註冊到<strong>您自己的</strong>桌面應用程式。這些權杖只會儲存在您的電腦上 （League Remote 資料夾中）。當找到對戰、輪到您，或鎖定畫面上的即時動態有所變化時，您的電腦會向 League Remote 推播中繼 （<code>push.leagueremote.com</code>）傳送一個簡短的請求，由中繼轉發給 Apple Push Notification service（APNs）。Apple 要求傳送金鑰 由開發者保管，這就是中繼存在的原因。</p>
+<h2 id="推播通知選用">推播通知（選用）</h2>
+<p>如果您開啟通知，應用程式會將其推播權杖（在 iPhone 上由 Apple 核發，在 Android 上由 Google 的 Firebase Cloud Messaging 核發）註冊到<strong>您自己的</strong>桌面應用程式。這些權杖只會儲存在您的電腦上 （League Remote 資料夾中）。當找到對戰、輪到您，或鎖定畫面上的即時動態有所變化時，您的電腦會向 League Remote 推播中繼 （<code>push.leagueremote.com</code>）傳送一個簡短的請求，由中繼針對 iPhone 轉發給 Apple Push Notification service（APNs），針對 Android 手機轉發給 Firebase Cloud Messaging（FCM）。傳送金鑰必須 由開發者保管，這就是中繼存在的原因。</p>
 <p>每個中繼請求只包含：推播權杖、事件（例如「找到對戰」或「輪到您了」）、佇列名稱、您所選英雄的名稱、目前階段及其計時器， 以及您電腦的區域網路位址（讓點按通知時能開啟正確的電腦）。請求中不包含您的 Riot ID、召喚師名稱、聊天、好友或對戰紀錄。 通知文字是應用程式內建的固定語句。</p>
-<p>中繼是無狀態的：它不儲存也不記錄請求，將通知交給 Apple 後不保留任何內容。中繼在 Cloudflare Workers 上執行，該平台可能會依據 其本身的隱私權政策保留標準技術記錄（例如 IP 位址）。如果您在電腦上設定了自己的 APNs 金鑰，通知會直接從您的電腦傳送到 Apple， 不會使用中繼。在應用程式中關閉通知或設定 <code>KUMANDA_PUSH_RELAY=off</code> 會停止所有中繼請求。 在 Android 上，通知由應用程式本身產生，不使用任何推播服務。通知開啟期間， 背景服務會維持與您自己電腦的連線，讓應用程式能察覺對戰或輪到您的時刻；它只會連線到您的電腦。</p>
+<p>中繼是無狀態的：它不儲存也不記錄請求，將通知交給 Apple 或 Google 後不保留任何內容。中繼在 Cloudflare Workers 上執行，該平台可能會依據 其本身的隱私權政策保留標準技術記錄（例如 IP 位址）。如果您在電腦上設定了自己的 APNs 金鑰，傳送給 iPhone 的通知會直接從您的電腦傳送到 Apple， 不會使用中繼。在應用程式中關閉通知或設定 <code>KUMANDA_PUSH_RELAY=off</code> 會停止所有中繼請求。</p>
 <h2 id="第三方">第三方</h2>
-<p>League Remote 不包含任何廣告或跨應用程式追蹤 SDK。手機應用程式包含 Google Analytics for Firebase，用於匿名使用統計（見上方「使用統計」）。 除了您電腦上的 League 用戶端與遊戲的本機 Live Client Data API 之外，它還會與 GitHub 和 CommunityDragon（見上方「網際網路連線」）、 開發者的報告伺服器（託管於 Cloudflare）、Google Analytics for Firebase 通訊；如果您開啟了 iPhone 通知，還會與 League Remote 推播中繼（託管於 Cloudflare Workers）和 Apple APNs 通訊。您對英雄聯盟的使用受 Riot Games 本身的條款與隱私權政策規範。</p>
+<p>League Remote 不包含任何廣告或跨應用程式追蹤 SDK。手機應用程式包含 Google Analytics for Firebase，用於匿名使用統計（見上方「使用統計」）。 除了您電腦上的 League 用戶端與遊戲的本機 Live Client Data API 之外，它還會與 GitHub 和 CommunityDragon（見上方「網際網路連線」）、 開發者的報告伺服器（託管於 Cloudflare）、Google Analytics for Firebase 通訊；如果您開啟了 通知，還會與 League Remote 推播中繼（託管於 Cloudflare Workers）和 Apple APNs 或 Google Firebase Cloud Messaging 通訊。您對英雄聯盟的使用受 Riot Games 本身的條款與隱私權政策規範。</p>
 <h2 id="兒童">兒童</h2>
 <p>League Remote 並非以兒童為對象，也不會蓄意收集兒童的個人資料。</p>
 <h2 id="變更">變更</h2>
