@@ -34,7 +34,7 @@ still carry `Kumanda-*.zip` for the updater of older desktops; the site never li
 The site is served at **leagueremote.com** (`CNAME`). The old domain **kumanda.site** is a Cloudflare
 Worker (`redirect/`) that sends every page to the same path on leagueremote.com with a 301, but serves
 `/.well-known/apple-app-site-association` itself: Apple fetches that file without following redirects,
-and phone app 1.6.0 and desktop QR codes from 1.6.4 and earlier only know kumanda.site. `build.py`
+and phone app 1.6.0 and desktop QR codes up to 1.7.2 only know kumanda.site. `build.py`
 writes the same file to `redirect/aasa.json`. Android's App Link file works the same way:
 `/.well-known/assetlinks.json` is written from `ANDROID_CERT_SHA256` in `build.py` (the Play app signing
 certificate; with an empty list no file is published) and copied to `redirect/assetlinks.json` for
