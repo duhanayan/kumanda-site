@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.duhanayan.leagueremote",
+      "sha256_cert_fingerprints": [
+        "38:53:88:20:0B:7D:5C:B3:DE:11:BF:E7:FD:F2:C5:0A:A3:05:9D:2F:01:A7:E2:80:FD:39:5D:24:76:4B:DD:CB"
+      ]
+    }
+  }
+]

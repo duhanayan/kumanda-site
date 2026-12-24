@@ -39,9 +39,12 @@ ANDROID_PACKAGE = "com.duhanayan.leagueremote"
 # SHA-256 fingerprints ("AB:CD:...", 32 bytes) of the certificates the installed Android app is signed with:
 # Play Console → Test and release → App integrity → App signing → "App signing key certificate" (the key Google
 # signs store installs with) and "Upload key certificate" (for builds sideloaded from the upload key).
-# Empty until the Play listing exists: no assetlinks.json is written, so Android falls back to
-# the page, which hands the link to the app through an intent:// URL.
-ANDROID_CERT_SHA256 = []
+# While this list is empty no assetlinks.json is written and Android falls back to the page, which hands
+# the link to the app through an intent:// URL.
+ANDROID_CERT_SHA256 = [
+    # App signing key certificate (Google Play signs every store and test-track install with it).
+    "38:53:88:20:0B:7D:5C:B3:DE:11:BF:E7:FD:F2:C5:0A:A3:05:9D:2F:01:A7:E2:80:FD:39:5D:24:76:4B:DD:CB",
+]
 
 # Riot's required legal notice, kept in its original English wording on every page.
 RIOT_NOTICE = (
